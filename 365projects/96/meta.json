@@ -1,0 +1,7 @@
+{
+  "question": "How compact are a state's congressional districts, how much does that depend on how their boundaries are drawn, and what do the main partisan measures say about the 2022 result?",
+  "finding": "Maryland's 1st district has a Polsby-Popper score of 0.355 on its legal TIGER/Line boundary but 0.055, 0.096 and 0.195 on the Census Bureau's shoreline at 1:500,000, 1:5,000,000 and 1:20,000,000, while its Reock score stays between 0.271 and 0.343.",
+  "limit": "Compactness and partisan measures describe shapes and vote distributions; none of them shows intent, and both can be produced by geography alone.",
+  "sources": ["US Census Bureau", "Federal Election Commission"],
+  "built": "2026-10-29"
+}

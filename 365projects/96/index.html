@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gerrymandering Metrics · 365 projects</title>
+  <meta name="description" content="Pick a state's congressional map from the 2022 election and see each district's compactness (Polsby-Popper, Reock, convex hull) on an equal-area projection, how much it depends on how the boundary is drawn, and four partisan measures of the result with their formulas and weaknesses.">
+  <link rel="preload" href="../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    .d96-jump { gap: 2px 16px; }
+    .d96-jump a { padding: 6px 0; }
+    @media (min-width: 861px) { .d96-jump { display: none; } }
+    #d96-map, #d96-partisan, #d96-table { scroll-margin-top: 12px; }
+    .controls .d96-h, .out .d96-h { font-size: 1.02rem; padding-top: 8px; border-top: 1px solid var(--grid); }
+    .controls .field[hidden] { display: none; }
+    .d96-mapbox { width: 100%; background: #fff; border: 1px solid var(--grid); }
+    .d96-svg { display: block; width: 100%; height: auto; max-height: 70vh; }
+    .d96-district-path { cursor: pointer; }
+    .d96-district-path:hover { stroke: var(--ink); stroke-width: 1.5; }
+    .d96-label { font: 600 11px var(--sans); fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 3px; pointer-events: none; }
+    .d96-legend { display: grid; gap: 4px; }
+    .d96-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 0.84rem; }
+    .d96-key i { display: inline-block; width: 140px; height: 12px; border: 1px solid var(--rule); }
+    .d96-district h3 { font-size: 1rem; margin: 0 0 4px; }
+    .d96-district { display: grid; gap: 8px; }
+    .stat .v { font-size: 1.25rem; }
+    .stat .n { overflow-wrap: anywhere; }
+    /* The two tables: columns when there is room, one short list per row when their own box is narrower. */
+    .tbl.d96-cmp th, .tbl.d96-rt th { white-space: normal; overflow-wrap: anywhere; }
+    .tbl.d96-cmp td, .tbl.d96-rt td { white-space: nowrap; }
+    .tbl.d96-cmp tbody th[scope="row"] { min-width: 12em; }
+    .tbl.d96-cmp tbody th[scope="row"], .tbl.d96-rt tbody th[scope="row"] { font-weight: 600; }
+    .tbl.d96-rt tr.d96-sel th, .tbl.d96-rt tr.d96-sel td { background: #fff7e0; }
+    .d96-cmp-box, .d96-tablebox { container-type: inline-size; }
+    @container (max-width: 640px) {
+      .d96-cmp, .d96-cmp tbody, .d96-cmp tr, .d96-cmp th, .d96-cmp td, .d96-cmp caption,
+      .d96-rt, .d96-rt tbody, .d96-rt tr, .d96-rt th, .d96-rt td, .d96-rt caption { display: block; }
+      .d96-cmp thead, .d96-rt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .d96-cmp tr, .d96-rt tr { padding: 8px 0; border-bottom: 1px solid var(--grid); }
+      .d96-cmp tbody th[scope="row"], .d96-cmp td, .d96-rt tbody th[scope="row"], .d96-rt td { border: 0; padding: 1px 0; }
+      .d96-cmp td, .d96-rt td { display: flex; justify-content: space-between; gap: 14px; text-align: right; white-space: normal; }
+      .d96-cmp tbody th[scope="row"] { min-width: 0; }
+      .d96-cmp td::before, .d96-rt td::before { content: attr(data-label); color: var(--slate); text-align: left; flex: none; max-width: 55%; }
+    }
+    .p-sec .eq { white-space: normal; }
+    .p-sec .refs li { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body class="proj" data-day="96">
+  <main class="wrap">
+    <header class="p-head">
+      <h1>Gerrymandering Metrics</h1>
+      <p class="lede">Pick a state's congressional map from the 2022 election and see how compact each district is, how much that depends on how its boundary is drawn, and what four partisan measures say about the result, with their formulas and their known weaknesses.</p>
+    </header>
+
+    <section class="tool" id="app" aria-label="Congressional district map with compactness and partisan measures">
+      <noscript><p>This tool needs JavaScript to run.</p></noscript>
+    </section>
+
+    <section class="p-sec finding">
+      <h2>One finding</h2>
+      <p>Maryland's 1st district, which opens on load, has a Polsby-Popper score of 0.355 on its legal TIGER/Line boundary, which crosses Chesapeake Bay; on the Census Bureau's shoreline at 1:500,000 the score is 0.055, at 1:5,000,000 0.096 and at 1:20,000,000 0.195. The same district looks six and a half times more or less compact depending only on how its edge is drawn, while its Reock score, which ignores the perimeter, stays between 0.271 and 0.343.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>The idea</h2>
+      <p>Whoever draws district lines can decide elections before a vote is cast: spread the other side's voters thinly across many districts where they narrowly lose ("cracking"), or crowd them into a few they win overwhelmingly ("packing"). In the United States the lines are redrawn after every census, usually by state legislatures. In <em>Rucho v. Common Cause</em> (2019) the Supreme Court held that partisan gerrymandering claims "present political questions beyond the reach of the federal courts", which leaves the question to state courts, state constitutions and commissions, all of which need some way to measure it.</p>
+      <p>Two families of measures have been proposed. <strong>Compactness</strong> scores judge the shapes: a district that sprawls in tendrils may have been drawn to collect or avoid particular voters. <strong>Partisan</strong> measures ignore shape and look at the votes: does one party win its seats narrowly and lose its others by landslides, wasting its opponent's votes? This page computes both for real maps, the ones used for the 2022 House election, so you can see what each measure says and where it breaks.</p>
+      <p>Both families are easy to compute and hard to interpret. A coastline, a river or a state border can make a district look contorted without any political intent, and voters who cluster in cities make a party look packed under almost any map. Barnes and Solomon (2021) show that the same compactness score can be computed in many defensible ways that disagree. Day 97 takes the next step: comparing a map not with an ideal number but with many other maps that could have been drawn.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>How it works</h2>
+      <h3>The maps and the projection</h3>
+      <p>District boundaries are the Census Bureau's 2022 TIGER/Line files for the 118th Congress, the maps used at the November 2022 election, for the 44 states with more than one district (429 districts). Areas and lengths are measured on the Lambert azimuthal equal-area projection of the GRS 1980 ellipsoid, centred on each district. An equal-area projection keeps areas exact; lengths are slightly distorted away from the centre, and the data script checks each district's projected perimeter against its length measured on the ellipsoid itself: the largest gap is 0.008%. Projected areas agree with the Bureau's own published areas (land plus water) to within 0.0001%.</p>
+      <h3>Compactness</h3>
+      <p>For a district with area <var>A</var> and perimeter <var>P</var>, counting all its parts together (islands add to both; a hole subtracts from the area and adds to the perimeter):</p>
+      <p class="eq">Polsby-Popper = 4π<var>A</var> / <var>P</var><sup>2</sup> &nbsp;&nbsp; Reock = <var>A</var> / (area of the smallest circle containing the district) &nbsp;&nbsp; convex hull ratio = <var>A</var> / (area of its convex hull)</p>
+      <p>Each runs from 0 to 1, with 1 for a circle (the convex hull ratio is 1 for any convex shape). Polsby-Popper compares the district with a circle of the same perimeter (Polsby and Popper 1991); Reock with the circle that encloses it (Reock 1961); the convex hull ratio with its convex hull (Niemi et al. 1990, as cited by Barnes and Solomon 2021). In the browser the tool computes all three for the outline it draws: the shoelace formula for areas, Andrew's monotone chain for the hull and Welzl's algorithm for the smallest circle. A test checks these against a separate implementation (shapely) for all 429 districts.</p>
+      <h3>The coastline problem</h3>
+      <p>A coastline has no single length: measured with a shorter ruler it grows longer, as Mandelbrot (1967) described for Britain. Perimeter-based scores inherit this. The tool shows each district five ways: the legal TIGER/Line boundary, which along coasts and the Great Lakes runs through the water to the state line; the simplified outline drawn here; and the Bureau's cartographic files, clipped to the shoreline and generalised to 1:500,000, 1:5,000,000 and 1:20,000,000. The Bureau's own metadata says the cartographic files should not be used for area or perimeter calculation, which is why the main scores come from TIGER/Line; they are shown only to measure how far the scores move. Across all 429 districts, the median ratio of a district's Polsby-Popper score at 1:20,000,000 to its score at 1:500,000 is 1.44, while the same ratios for Reock and the convex hull ratio are 1.003 and 1.009, because those two do not use the perimeter.</p>
+      <h3>The outline drawn, and its effect on the scores</h3>
+      <p>To keep the page small (the data file is 318 KB), the outline drawn is the TIGER/Line boundary simplified by shapely's coverage simplification, which removes vertices by the Visvalingam-Whyatt method while keeping shared borders identical, at a tolerance of 2 km (roughly, triangles of up to 4 km² are removed), then rounded to the nearest 100 m: 28,177 vertices for all 429 districts. Simplification shortens every boundary, so it raised the Polsby-Popper score of every district: by a median of 0.073 and at most 0.43. The median change in Reock is 0.0003 and in the convex hull ratio 0.002. The table under the map therefore gives the full-detail scores, computed by the data script, beside the score of the outline drawn.</p>
+      <h3>Votes</h3>
+      <p>Votes are the 2022 general-election results compiled by the Federal Election Commission. For each district <var>i</var>, <var>p</var><sub><var>i</var></sub> is the Democratic share of the votes for the Democratic and Republican candidates. A candidate on several party lines (New York, Connecticut) has the FEC's combined total; where several candidates of one party ran (Louisiana, and top-two contests in California and Washington) their votes are added; in Maine's 2nd district the last ranked-choice round is used. In 34 districts one of the two parties had no candidate. Counting those as 100% exaggerates the winner's strength, so by default the tool imputes a share (75% unless you change it) to the party that ran. Warrington (2018) imputes such races with a statistical model; a fixed share is a simpler stand-in, and the slider shows how much the measures depend on it.</p>
+      <h3>Partisan measures</h3>
+      <p>The definitions are those of Warrington (2019, section 3). With <var>N</var> districts and mean Democratic share <var>p̄</var>, a district at exactly 50% counted as a Republican win, and every measure signed so that positive values favour the Republicans:</p>
+      <p class="eq"><strong>Efficiency gap</strong>: EG = (1/<var>N</var>) Σ (<var>w</var><sub>D</sub>(<var>i</var>) − <var>w</var><sub>R</sub>(<var>i</var>)), where a party's wasted share is <var>p</var> − ½ in a district it wins and all of its share <var>p</var> in one it loses.</p>
+      <p class="eq"><strong>Mean-median difference</strong>: MM = <var>p̄</var> − median(<var>p</var>).</p>
+      <p class="eq"><strong>Partisan bias</strong> (uniform swing): Bias = ½ − #{<var>i</var> : <var>p</var><sub><var>i</var></sub> &gt; <var>p̄</var>} / <var>N</var>, half the seats minus the Democratic seat share if every district moved by the same amount until the vote split 50-50.</p>
+      <p class="eq"><strong>Declination</strong>: with <var>k</var> Republican and <var>k′</var> Democratic wins, <var>y</var> and <var>z</var> half of each party's average winning margin, θ<sub>D</sub> = arctan(2<var>z</var> / (<var>k′</var>/<var>N</var>)), θ<sub>R</sub> = arctan(2<var>y</var> / (<var>k</var>/<var>N</var>)) and Dec = 2(θ<sub>D</sub> − θ<sub>R</sub>)/π. It is undefined when one party wins every seat. Warrington (2018) proposed it and suggested <var>δ</var><var>N</var>/2 as the number of seats affected.</p>
+      <p>The efficiency gap is that of McGhee (2014) and Stephanopoulos and McGhee (2015) in the form Warrington writes it, with shares rather than vote counts, which is the same thing when every district casts the same number of votes. The seats-votes chart draws the uniform-swing curve and its mirror image (the Republicans' seats at the mirrored vote); where the two cross the 50-50 line apart, the map treats the parties asymmetrically.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>What this cannot tell you</h2>
+      <ul>
+        <li><strong>Whether a map is a gerrymander.</strong> Every number here describes a shape or a vote distribution. None measures intent, and every one can be produced by geography alone: a party whose voters live in cities wastes votes under almost any map.</li>
+        <li><strong>One true compactness score.</strong> The score depends on the boundary (legal line through water or shoreline), its resolution, the projection and how islands and holes are treated. Coastal districts are the most affected; state borders and rivers that mapmakers did not choose count against a district.</li>
+        <li><strong>What the votes would have been.</strong> The measures use one election's House votes. Turnout, candidates and incumbency differ by district, uncontested races have no vote to measure, and the imputed share is an assumption, not data.</li>
+        <li><strong>Small states.</strong> With two or three districts, the mean-median difference and partisan bias jump in large steps and the declination is often undefined; Warrington (2019) shows that the measures disagree on many plans, as they do here for several states.</li>
+        <li><strong>The 2024 maps.</strong> Several states redrew their maps after 2022. These are the maps of the 118th Congress as published by the Census Bureau for the 2022 election.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Improvements and extensions</h2>
+      <ul>
+        <li>Population-weighted compactness, which judges a district by where its people live rather than its empty land and water.</li>
+        <li>Presidential votes by district, which avoid the uncontested-race problem, as an alternative vote measure.</li>
+        <li>An ensemble comparison like day 97's for one real state, using precinct data with an open licence.</li>
+        <li>More compactness scores (Schwartzberg, length-width ratio, moment of inertia) and a district's score at every resolution as a curve.</li>
+        <li>Earlier maps (the 113th to 117th Congresses) to show how the measures moved after each redistricting.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Data and sources</h2>
+      <ul class="refs">
+        <li>US Census Bureau (2022). TIGER/Line Shapefiles: 118th Congressional Districts; and Cartographic Boundary Files: 118th Congressional Districts at 1:500,000, 1:5,000,000 and 1:20,000,000. <a href="https://www2.census.gov/geo/tiger/TIGER2022/CD/">TIGER/Line</a>, <a href="https://www2.census.gov/geo/tiger/GENZ2022/shp/">cartographic files</a>. Not copyrighted; acknowledgement to the Census Bureau as the source is required. Retrieved 29 October 2026. Changes: projected, simplified and rounded as described above.</li>
+        <li>Federal Election Commission (2025). <em>Federal Elections 2022: Election Results for the U.S. Senate and the U.S. House of Representatives</em>. <a href="https://www.fec.gov/documents/5676/federalelections2022.xlsx">federalelections2022.xlsx</a>. Public domain (a work of the US government). Retrieved 29 October 2026.</li>
+        <li>Polsby, D. D., and Popper, R. D. (1991). The third criterion: compactness as a procedural safeguard against partisan gerrymandering. <em>Yale Law &amp; Policy Review</em>, 9(2), 301-353.</li>
+        <li>Reock, E. C. (1961). A note: measuring compactness as a requirement of legislative apportionment. <em>Midwest Journal of Political Science</em>, 5(1), 70-74.</li>
+        <li>Niemi, R. G., Grofman, B., Carlucci, C., and Hofeller, T. (1990). Measuring compactness and the role of a compactness standard in a test for partisan and racial gerrymandering. <em>Journal of Politics</em>, 52(4), 1155-1181.</li>
+        <li>Barnes, R., and Solomon, J. (2021). Gerrymandering and compactness: implementation flexibility and abuse. <em>Political Analysis</em>, 29(4), 448-466.</li>
+        <li>Mandelbrot, B. (1967). How long is the coast of Britain? Statistical self-similarity and fractional dimension. <em>Science</em>, 156(3775), 636-638.</li>
+        <li>McGhee, E. (2014). Measuring partisan bias in single-member district electoral systems. <em>Legislative Studies Quarterly</em>, 39(1), 55-85.</li>
+        <li>Stephanopoulos, N. O., and McGhee, E. M. (2015). Partisan gerrymandering and the efficiency gap. <em>University of Chicago Law Review</em>, 82(2), 831-900.</li>
+        <li>Warrington, G. S. (2018). Quantifying gerrymandering using the vote distribution. <em>Election Law Journal</em>, 17(1), 39-57.</li>
+        <li>Warrington, G. S. (2019). A comparison of partisan-gerrymandering measures. <em>Election Law Journal</em>, 18(3), 262-281.</li>
+        <li><em>Rucho v. Common Cause</em>, No. 18-422, Supreme Court of the United States, decided 27 June 2019. <a href="https://www.supremecourt.gov/opinions/18pdf/18-422_9ol1.pdf">Opinion</a>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../challenge-data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
