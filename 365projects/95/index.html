@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Median Voter Model · 365 projects</title>
+  <meta name="description" content="Place voters on a line or in a plane and move the parties: see two parties converge on the median voter, see abstention, a third party or a threatened entrant pull them apart, and see why in two dimensions no position is safe.">
+  <link rel="preload" href="../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    .d95-group { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .d95-group[hidden], .d95-seed[hidden], .stat[hidden], .d95-actions[hidden], .stats[hidden], .field[hidden], .check[hidden] { display: none; }
+    .d95-jump { gap: 2px 16px; }
+    .d95-jump a { padding: 6px 0; }
+    @media (min-width: 861px) { .d95-jump { display: none; } }
+    #d95-figure, #d95-results { scroll-margin-top: 12px; }
+    .d95-fignote:empty { display: none; }
+    .d95-fignote { margin-top: -12px; }
+    .d95-msg { font-size: 0.82rem; color: var(--bad); line-height: 1.4; margin: 4px 0 0; }
+    .d95-msg:empty { display: none; }
+    .d95-figure { width: 100%; background: #fff; border: 1px solid var(--grid); }
+    /* touch-action is decided by the svg itself, not its shapes: on the line a sideways drag moves a point and an
+       up-or-down swipe scrolls the page; on the plane every drag moves a point, so its height is capped. */
+    .d95-svg { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+    .d95-plane { max-width: 560px; margin: 0 auto; max-height: 70vh; touch-action: none; }
+    .d95-drag { touch-action: none; cursor: grab; }
+    .d95-drag:active { cursor: grabbing; }
+    .d95-track { cursor: copy; }
+    .d95-party:focus { outline: none; }
+    .d95-party .d95-ring { stroke: transparent; stroke-width: 3; }
+    .d95-party:focus-visible .d95-ring, .d95-party:hover .d95-ring { stroke: var(--focus); }
+    .d95-letter { font: 700 14px var(--sans); fill: var(--ink); pointer-events: none; }
+    .d95-tick { font: 12px var(--sans); fill: var(--ink); }
+    .d95-step { font: 600 12px var(--sans); fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+    .d95-actions { gap: 6px 8px; }
+    .d95-actions .btn { white-space: normal; text-align: left; }
+    .d95-progress:empty { display: none; }
+    .d95-results:empty, .d95-verdict:empty { display: none; }
+    .d95-results .note p + p { margin-top: 6px; }
+    .d95-results .note .btn { margin-top: 8px; }
+    .d95-results p { overflow-wrap: anywhere; }
+    .stat .v { font-size: 1.3rem; }
+    .stat .n { overflow-wrap: anywhere; }
+    .controls .seg { flex-wrap: wrap; }
+    .controls .seg label { flex: 1 1 auto; }
+    .tbl.d95-agenda th, .tbl.d95-agenda td { white-space: normal; }
+    .p-sec .eq { white-space: normal; }
+    .p-sec .refs li { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body class="proj" data-day="95">
+  <main class="wrap">
+    <header class="p-head">
+      <h1>Median Voter Model</h1>
+      <p class="lede">Put voters on a line or in a plane and move two or three parties. On a line, competition pulls two parties to the median voter; abstention, a third party or the threat of a newcomer pull them apart. In a plane, no position is safe at all.</p>
+    </header>
+
+    <section class="tool" id="app" aria-label="Spatial voting model with voters and parties you can move">
+      <noscript><p>This tool needs JavaScript to run.</p></noscript>
+    </section>
+
+    <section class="p-sec finding">
+      <h2>One finding</h2>
+      <p>Choose "Even spread (101 voters, one at each point)" and press "Find every equilibrium": with two parties and everyone voting, the only equilibrium has both parties at 50, the median. Tick "A third party, C, may enter after A and B have chosen" and press it again: the only equilibrium now puts A at 25 and B at 75, the positions Palfrey (1984) found for an evenly spread electorate. The newcomer then gets 25 votes wherever it stands among 51 equally good positions, and A and B expect 38 each, so the threat of entry alone keeps them 50 points apart.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>The idea</h2>
+      <p>In 1929 Harold Hotelling asked why competing sellers cluster together, and suggested that the same logic applies to political parties, finding the likeness of America's two big parties a striking example. Duncan Black showed (his 1958 book collects the results) that when every voter's preferences rise to a single peak along one line, the voter in the middle, the median, holds a position that no alternative can beat by majority. Anthony Downs's <em>An Economic Theory of Democracy</em> (1957) built a theory of party competition on that line: parties chase votes, so two of them converge on the median voter.</p>
+      <p>The convergence is fragile, and the tool shows why. If people stay at home when no party speaks for them, parties have a reason to stay close to their own camp. A third party has no stable place to stand: whoever is squeezed in the middle jumps to an edge. And if a newcomer can enter after the established parties have chosen, standing together at the centre is a mistake, because the entrant sits just beside them and takes half the vote. Thomas Palfrey showed in 1984 that the established parties then keep apart.</p>
+      <p>Add a second issue and the median disappears. With an odd number of voters, a position that beats every other exists only when the voters are arranged with a rare symmetry, as Charles Plott showed in 1967; with an even number one can survive more easily (four voters always have one). Otherwise every position can be beaten, and Richard McKelvey showed in 1976 that a chain of majority votes can then lead from any position to any other. Whoever controls the order of votes can, in principle, reach any outcome. This is the "chaos" result behind much of the study of agendas, committees and institutions: if majority rule alone settles nothing, the rules that structure it decide a great deal.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>How it works</h2>
+      <h3>Voters and parties on a line</h3>
+      <p>Each voter <var>i</var> has an ideal point <var>x</var><sub><var>i</var></sub> and likes a party less the further it is away: her utility from party <var>j</var> at <var>p</var><sub><var>j</var></sub> is −|<var>x</var><sub><var>i</var></sub> − <var>p</var><sub><var>j</var></sub>|. She votes for the nearest party; when several are equally near, each gets the same fraction of her vote. Positions and ideal points are whole numbers from 0 to 100, so the search for equilibria below can try every position.</p>
+      <p>Two kinds of abstention can be switched on. With <strong>alienation</strong> a voter stays at home when even the nearest party is more than <var>d</var> away: min<sub><var>j</var></sub> |<var>x</var><sub><var>i</var></sub> − <var>p</var><sub><var>j</var></sub>| &gt; <var>d</var>. With <strong>indifference</strong> she stays at home when the nearest two parties look alike to her: <var>δ</var><sub>(2)</sub> − <var>δ</var><sub>(1)</sub> &lt; <var>d</var>, where <var>δ</var><sub>(1)</sub> and <var>δ</var><sub>(2)</sub> are her distances to the nearest and the second-nearest party.</p>
+      <p>A party either maximises its votes <var>v</var><sub><var>j</var></sub>, as in Downs, or its lead over its strongest rival, <var>v</var><sub><var>j</var></sub> − max<sub><var>k</var> ≠ <var>j</var></sub> <var>v</var><sub><var>k</var></sub>. With two parties and everyone voting the two aims rank positions the same way, because one party's votes are the electorate minus the other's.</p>
+      <h3>Equilibria, best replies and turns</h3>
+      <p>A set of positions is a (pure-strategy Nash) equilibrium when no party can do strictly better by moving on its own. "Find every equilibrium" checks every arrangement of whole-number positions: 5,151 for two parties and 176,851 for three. For three parties the tool first builds a table of the votes each party gets in every arrangement (101 × 5,151 entries) and then tests each arrangement against all 101 moves of each party. The work runs in slices so the page stays responsive.</p>
+      <p>"Best move" sends one party to the position that is best for it with the others held still; if several are equally good it takes the one nearest to where it stands. "Let them take turns" repeats this for A, B (and C) in turn until a full round passes with no move (an equilibrium), the same arrangement comes round again (a cycle) or 300 moves have passed. With entry switched on (below), A and B judge every position by the votes they expect once C has replied, so these buttons then move them in the entry game.</p>
+      <h3>The median voter theorem and Downs's convergence</h3>
+      <p>The tool's results on the line follow from two propositions, as stated by Osborne (2025). <em>Proposition 1.4</em> (due to Black): with finitely many voters whose preferences are single-peaked along a line, a position is a Condorcet winner (beats or ties every other in a majority vote) if and only if it is a median of the ideal points; with an odd number of voters the unique median beats every other position. <em>Proposition 8.1</em>: in a contest between two parties that care about winning, every equilibrium ends in a tie, and a pair of positions is an equilibrium if and only if both are Condorcet winners. The same argument holds for parties that maximise votes when everyone votes, since one party's gain is the other's loss.</p>
+      <p>Together: with an odd number of voters the only equilibrium has both parties at the median, and with an even number any pair of positions inside the median interval is one. The tests check both on random electorates by trying every position.</p>
+      <h3>Entry</h3>
+      <p>With entry switched on, A and B choose first; C then takes whichever position gives it most votes (or the biggest lead), knowing theirs. C may not stand exactly where A or B stands; when several positions are equally good for C it picks one at random, so A and B judge their positions by their average votes over C's best replies. An equilibrium is a pair of positions for A and B such that neither can do better by moving, given how C will reply. This is the game Palfrey (1984) studied: two established parties choose simultaneously, then a third party chooses; voting is sincere and each party maximises its votes. For voters spread evenly over an interval, Osborne's survey (1995) reports Palfrey's equilibrium with the established parties at a quarter and three quarters of the way along and the entrant in the middle. The tool finds exactly that pair, 25 and 75, by searching every pair.</p>
+      <h3>The plane</h3>
+      <p>In two dimensions a voter's utility is minus the straight-line (Euclidean) distance from her ideal point, so each voter prefers whichever of two points is nearer. A point <var>y</var> <strong>beats</strong> <var>x</var> when more voters strictly prefer <var>y</var> than strictly prefer <var>x</var>. The <strong>core</strong> is the set of points that no point beats. The shaded region is the set of points that beat A, drawn on a 90 by 90 grid.</p>
+      <p><em>Proposition 1.8</em> of Osborne (2025), due to Davis, DeGroot and Hinich (1972): with finitely many voters with Euclidean preferences over the plane, a point <var>x</var> is a Condorcet winner if and only if the ideal points of at least half of the voters lie on each side of every line through <var>x</var>, a point on the line counting as on both sides. Osborne calls this being "a median in every direction".</p>
+      <p>The tool finds the core exactly. A point fails the condition as soon as some open half-plane through it holds more than half of the ideal points; sweeping the line around the point, the count changes only where the line passes an ideal point, so it is enough to test lines through the point and each ideal point, turned a hair either way. The core is a convex set whose corners are ideal points or crossings of lines through two ideal points, so the tool tests every such candidate with whole-number arithmetic. With an odd number of voters the core can only be an ideal point, since a line through any other point that misses every ideal point leaves more than half on one side.</p>
+      <p><em>Plott (1967), Theorems 1 and 2 of the appendix</em>, for an odd number of voters with smooth preferences: an equilibrium of majority rule must be the ideal point of at least one voter; and if it is the ideal point of exactly one, it is an equilibrium if and only if the other voters can be divided into pairs whose utility gradients there point in exactly opposite directions. With Euclidean preferences each gradient points towards the voter's ideal point, so the other ideal points must pair off on lines through the centre voter, on opposite sides of her: the "Five voters in Plott's symmetry" preset. Move any voter a single step and the core vanishes; this is why an odd number of voters with no three ideal points in a line never has a core (a test checks it on random electorates).</p>
+      <h3>Chaos: building an agenda</h3>
+      <p>McKelvey (1976) proved, in Cohen's (1979) summary, that if voters have Euclidean preferences and distinct ideal points and no point is a median in every direction, then the whole space is one cycle set: from any point a sequence of majority votes can reach any other. McKelvey (1979) extended this to far more general preferences and voting rules, and McKelvey's later survey (1985) credits his papers of 1976 and 1979 and Schofield's of 1978 and 1983 with showing "the genericity of global cycle sets", which is why the result is called the McKelvey-Schofield chaos theorem.</p>
+      <p>"Build an agenda from A to T" constructs such a sequence. From the current point <var>z</var> it looks at lines that have more ideal points on the far side from <var>z</var> than on <var>z</var>'s side, moved 0.05 towards <var>z</var>. Reflecting <var>z</var> across such a line gives a point that every voter beyond the line prefers, so it beats <var>z</var>. Of all these reflections the tool keeps the one furthest from the centre of the ideal points, and repeats until T itself beats the current point. Points are rounded to hundredths and every vote is recounted exactly in whole numbers; the table lists each vote. The method is a construction in the spirit of McKelvey's proof, not his proof itself.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>What this cannot tell you</h2>
+      <ul>
+        <li><strong>How real parties choose.</strong> The parties here care only about votes, know every voter's position exactly and can move anywhere at no cost. Real parties have members, donors, records and convictions, and voters judge competence and character as well as distance.</li>
+        <li><strong>Whether real voters are sincere.</strong> Everyone votes for the nearest party. A supporter of a third party who expects it to lose may vote for a bigger party instead, which changes the three-party results completely; day 91 looks at strategic voting.</li>
+        <li><strong>Results off the grid.</strong> Positions are whole numbers from 0 to 100. Equilibria are exact for that grid; a model with every real number allowed can have none where the grid has one (a party may want to stand a hair beside its rival). The entry result matches Palfrey's continuous result, but in general the two need not agree.</li>
+        <li><strong>That an agenda does not exist.</strong> When the construction fails, it has only failed to find one within 60 steps. With a core the theorem does not apply; without one, and with no two voters at the same point, it guarantees an agenda exists, but near-symmetric voters can make it very long.</li>
+        <li><strong>Large electorates in the plane.</strong> The plane holds at most 15 voters so that the exact core search stays quick, and the core is exact only because ideal points are whole numbers. One issue, or two, is itself a strong simplification of what elections are fought over.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Improvements and extensions</h2>
+      <ul>
+        <li>Probabilistic voting: let each voter's choice be random with a probability that falls with distance, which can restore an equilibrium in the plane, and add a valence advantage for one party.</li>
+        <li>Policy-motivated parties that care about the policy enacted as well as about winning (Osborne 2025, Chapter 9), and uncertainty about where the median lies.</li>
+        <li>Draw the uncovered set and the yolk, the smallest circle that touches every median line, which bound where competition in the plane tends to wander.</li>
+        <li>Mixed-strategy equilibria for three parties, which exist where pure ones do not.</li>
+        <li>Primaries: let each party's members choose its position before the general election, which pulls the two parties apart.</li>
+        <li>Upload real survey data on voters' positions (for example open self-placement scales) instead of the presets.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Sources</h2>
+      <ul class="refs">
+        <li>Osborne, M. J. (2025). <em>Models in Political Economy: Collective Choice, Voting, Elections, Bargaining, and Rebellion</em>. Open Book Publishers. <a href="https://doi.org/10.11647/OBP.0490">doi:10.11647/OBP.0490</a>. Propositions 1.4, 1.8 and 8.1 as quoted above.</li>
+        <li>Osborne, M. J. (1995). Spatial models of political competition under plurality rule: a survey of some explanations of the number of candidates and the positions they take. <em>Canadian Journal of Economics</em>, 28(2), 261-301.</li>
+        <li>Hotelling, H. (1929). Stability in competition. <em>Economic Journal</em>, 39(153), 41-57.</li>
+        <li>Black, D. (1958). <em>The Theory of Committees and Elections</em>. Cambridge University Press.</li>
+        <li>Downs, A. (1957). <em>An Economic Theory of Democracy</em>. Harper.</li>
+        <li>Plott, C. R. (1967). A notion of equilibrium and its possibility under majority rule. <em>American Economic Review</em>, 57(4), 787-806.</li>
+        <li>Davis, O. A., DeGroot, M. H., and Hinich, M. J. (1972). Social preference orderings and majority rule. <em>Econometrica</em>, 40(1), 147-157.</li>
+        <li>McKelvey, R. D. (1976). Intransitivities in multidimensional voting models and some implications for agenda control. <em>Journal of Economic Theory</em>, 12(3), 472-482. (Not seen: the statement above follows Cohen 1979.)</li>
+        <li>McKelvey, R. D. (1979). General conditions for global intransitivities in formal voting models. <em>Econometrica</em>, 47(5), 1085-1112. (Abstract seen.)</li>
+        <li>Cohen, L. (1979). Cyclic sets in multidimensional voting models. <em>Journal of Economic Theory</em>, 20(1), 1-12. Read in its working-paper version, California Institute of Technology Social Science Working Paper 172 (1977).</li>
+        <li>Schofield, N. (1978). Instability of simple dynamic games. <em>Review of Economic Studies</em>, 45(3), 575-594.</li>
+        <li>McKelvey, R. D. (1985). Covering, dominance, and institution free properties of social choice. Social Science Working Paper 494 (revised May 1985), California Institute of Technology.</li>
+        <li>McKelvey, R. D., and Schofield, N. (1987). Generalized symmetry conditions at a core point. <em>Econometrica</em>, 55(4), 923-933.</li>
+        <li>Palfrey, T. R. (1984). Spatial equilibrium with entry. <em>Review of Economic Studies</em>, 51(1), 139-156.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../challenge-data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

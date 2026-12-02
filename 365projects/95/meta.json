@@ -1,0 +1,7 @@
+{
+  "question": "Where does competition drive parties that chase votes, and what pulls them apart or leaves them nowhere to settle?",
+  "finding": "With 101 voters spread evenly from 0 to 100, two vote-seeking parties have one equilibrium, both at the median 50; if a third party can enter after them, the only equilibrium puts them at 25 and 75, as Palfrey (1984) found, each expecting 38 votes to the newcomer's 25.",
+  "limit": "Parties here care only about votes and voters vote sincerely for the nearest party on one or two issues, with positions limited to whole numbers.",
+  "sources": [],
+  "built": "2026-10-29"
+}
