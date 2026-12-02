@@ -1,0 +1,7 @@
+{
+  "question": "How does a district map rank against random maps drawn under the same rules, and how much does that ranking depend on how the random maps are drawn?",
+  "finding": "With the corner-city votes (seed 1) six column districts give party A 3 of 6 seats; 24.9% of all 451,206 valid maps do as well, but only 6.6% under the spanning tree distribution that ReCom approximately samples.",
+  "limit": "An ensemble ranks a map against one chosen distribution of alternatives; the grid has equal populations and none of the legal constraints of real maps.",
+  "sources": [],
+  "built": "2026-10-29"
+}

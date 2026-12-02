@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redistricting Ensemble · 365 projects</title>
+  <meta name="description" content="Draw six districts on a 6 by 6 grid and see how your map ranks against thousands of random maps from a stated Markov chain, and against all 451,206 valid maps counted exactly.">
+  <link rel="preload" href="../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    .d97-jump { gap: 2px 16px; }
+    .d97-jump a { padding: 6px 0; }
+    @media (min-width: 861px) { .d97-jump { display: none; } }
+    #d97-grid, #d97-rank, #d97-diag { scroll-margin-top: 12px; }
+    .controls .d97-h, .out .d97-h { font-size: 1.02rem; padding-top: 8px; border-top: 1px solid var(--grid); }
+    .d97-msg { font-size: 0.82rem; color: var(--bad); line-height: 1.4; margin: 4px 0 0; }
+    .d97-msg:empty, .d97-progress:empty { display: none; }
+    .d97-mapwrap { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; }
+    .d97-gridbox { flex: 1 1 280px; max-width: 424px; min-width: 0; }
+    .d97-side { flex: 1 1 220px; display: grid; gap: 10px; min-width: 0; }
+    .d97-svg { display: block; max-width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; }
+    .d97-cell:focus { outline: none; }
+    .d97-ring { stroke: transparent; stroke-width: 3; }
+    .d97-cell:focus-visible .d97-ring { stroke: var(--focus); }
+    .d97-d { font: 700 11px var(--sans); fill: var(--ink); pointer-events: none; }
+    .d97-v { font: 600 17px var(--sans); fill: var(--ink); pointer-events: none; }
+    .d97-brush .seg label { flex: 1 1 auto; }
+    .d97-paint { display: grid; gap: 6px; max-width: 424px; }
+    .d97-brush .seg span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border: 1px solid var(--ink); border-radius: 2px; vertical-align: -1px; }
+    .d97-brush .seg label:nth-child(1) span::before { background: rgb(202, 222, 245); }
+    .d97-brush .seg label:nth-child(2) span::before { background: rgb(249, 210, 194); }
+    .d97-brush .seg label:nth-child(3) span::before { background: rgb(186, 231, 215); }
+    .d97-brush .seg label:nth-child(4) span::before { background: rgb(250, 227, 179); }
+    .d97-brush .seg label:nth-child(5) span::before { background: rgb(248, 215, 228); }
+    .d97-brush .seg label:nth-child(6) span::before { background: rgb(179, 218, 179); }
+    .d97-actions { gap: 6px 8px; }
+    .d97-actions .btn { white-space: normal; text-align: left; }
+    .tbl.d97-dt th, .tbl.d97-dt td { white-space: normal; overflow-wrap: anywhere; }
+    .tbl.d97-dt th { font-weight: 600; width: 45%; }
+    .stat .v { font-size: 1.25rem; }
+    .stat .n { overflow-wrap: anywhere; }
+    .p-sec .eq { white-space: normal; }
+    .p-sec .refs li { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body class="proj" data-day="97">
+  <main class="wrap">
+    <header class="p-head">
+      <h1>Redistricting Ensemble</h1>
+      <p class="lede">Draw six districts on a grid of 36 equal neighbourhoods and see how many seats your map gives party A, and how that ranks against thousands of random maps drawn by a stated Markov chain, and against every one of the 451,206 valid maps.</p>
+    </header>
+
+    <section class="tool" id="app" aria-label="District map drawing tool with an ensemble of random maps">
+      <noscript><p>This tool needs JavaScript to run.</p></noscript>
+    </section>
+
+    <section class="p-sec finding">
+      <h2>One finding</h2>
+      <p>With "A city in one corner" (seed 1), party A has 48.1% of the vote. Load "Six columns": A wins 3 of the 6 seats. Of all 451,206 valid maps, 24.9% give A at least 3 seats, so the map looks unremarkable; weight the maps by their spanning trees, the distribution ReCom approximately samples, and only 6.6% do, so the same map looks like an outlier. How unusual a map is depends on which random maps it is compared with.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>The idea</h2>
+      <p>A map that gives one party far more seats than its votes might be a gerrymander, or it might reflect where that party's voters live: a party whose supporters are packed into cities wins fewer seats under almost any map. To tell the two apart, analysts compare the enacted map with a large collection, an <em>ensemble</em>, of maps drawn without looking at election results but obeying the same rules, such as equal populations and contiguous districts. If the enacted map gives a party more seats than nearly every map in the ensemble, the geography alone does not explain it.</p>
+      <p>There are far too many legal maps to list for a real state, so ensembles are drawn by Markov chain Monte Carlo: a random walk that changes a map a little at a time. The answer then depends on which walk is used, because each one has its own long-run distribution over maps. A walk that treats all valid maps alike produces mostly straggly, irregular districts; one that favours compact districts produces a different picture. DeFord, Duchin and Solomon (2021), who introduced the ReCom chain used here, write that the uniform distribution cannot and should not be the target for real maps, and that the distribution their chain approximately reaches, which favours compact districts, "comports with traditional districting criteria".</p>
+      <p>On a 6 by 6 grid every valid map can be counted, so this page can show something real ensembles cannot: the exact distribution the chain is trying to reach, and how far a few thousand random maps fall from it.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>How it works</h2>
+      <h3>The map and the votes</h3>
+      <p>The grid has 36 cells of equal population; a valid map splits them into 6 districts of exactly 6 cells (perfect population balance), each connected through shared edges, not corners. Each cell has party A's share of the vote as a whole-number percentage, <var>v</var><sub><var>c</var></sub>; party B has the rest. A district's share for A is the mean of its cells, and A wins it when the total exceeds 300 (more than 50%). A district at exactly 50% counts as half a seat to each party.</p>
+      <p class="eq">seats<sub>A</sub> = Σ<sub><var>d</var></sub> [ Σ<sub><var>c</var> ∈ <var>d</var></sub> <var>v</var><sub><var>c</var></sub> &gt; 300 ] + ½ Σ<sub><var>d</var></sub> [ Σ<sub><var>c</var> ∈ <var>d</var></sub> <var>v</var><sub><var>c</var></sub> = 300 ]</p>
+      <p>Compactness is measured by <strong>cut edges</strong>: the number of the grid's 60 inner edges that separate two districts. Six columns cut 30; blocks of 2 by 3 cut 18, the fewest possible.</p>
+      <h3>Every valid map, counted exactly</h3>
+      <p>The tool builds maps district by district, the next district always being one that contains the lowest-numbered cell not yet used, so each map is met exactly once. The districts are found with Redelmeier's method for listing polyominoes (connected sets of cells), and a partial map is dropped as soon as an unused region could not be split into whole districts. Partial maps that have used the same cells share their completions, which the tool remembers. It finds 451,206 maps, the figure in the On-Line Encyclopedia of Integer Sequences (A172477) for dissecting a 6 by 6 square into polyominoes of six cells; a test lists all of them again by a separate method and checks every count.</p>
+      <p>Two distributions are worked out exactly: the <strong>uniform</strong> one, which counts each valid map once, and the <strong>spanning tree distribution</strong>, which weights a map <var>P</var> by sp(<var>P</var>) = Π<sub><var>d</var></sub> τ(<var>d</var>), the product over its districts of the number of spanning trees of each district (computed from Kirchhoff's matrix-tree theorem). A 2 by 3 block has 15 spanning trees; a straight line of six cells has 1, so compact districts weigh far more.</p>
+      <h3>ReCom</h3>
+      <p>Each step of ReCom, as described by DeFord, Duchin and Solomon (2021): pick an edge between two districts uniformly at random, so a pair of neighbouring districts is chosen in proportion to the length of their shared border; merge the two into 12 cells; draw a spanning tree of those cells uniformly at random with Wilson's (1996) algorithm; list the tree edges whose removal leaves two pieces of exactly 6 cells; if there are none, draw a new tree (the tool would give up on the step after 100 trees; the diagnostics count such steps, and there have been none in testing); cut one of the listed edges, chosen uniformly. Its long-run distribution has no exact formula. Its authors explain why it approximately targets the spanning tree distribution, and note that Cannon, Duchin, Randall and Rule (2020) built a reversible variant that has exactly that stationary distribution. This page measures the gap: the diagnostics show the distance between ReCom's maps and the exact spanning tree distribution.</p>
+      <h3>The swap chain</h3>
+      <p>Each step picks a cell <var>u</var> at random and a cell <var>w</var> at random among the 30 outside <var>u</var>'s district, and proposes to exchange their districts. District sizes cannot change, and a swap is as likely to be proposed from either map, so a Metropolis chain (Metropolis et al. 1953; Hastings 1970) that accepts the swap exactly when both districts stay connected leaves the uniform distribution unchanged. Swaps connect all 451,206 maps (a test checks this for the 4 by 4 and 5 by 5 grids every time, and for 6 by 6 when asked, which takes about a minute), and rejected proposals keep the chain from cycling, so the uniform distribution is its only long-run distribution. About 2% of proposals are accepted, so the tool records one map every 50 proposals.</p>
+      <h3>Ranking your map</h3>
+      <p>Four chains start from four different maps (the two block maps, six columns and six rows), each seeded with the seed plus the chain's number; the first 100 recorded maps of each are discarded as burn-in. Every recorded map is checked for balance and contiguity, and the diagnostics report how many passed. Your map's seats are compared with the ensemble's: the share of maps that give A more, the same and fewer seats. The same comparison is made with the two exact distributions.</p>
+      <h3>Diagnostics</h3>
+      <p>Split R-hat (Gelman and Rubin 1992, with the split chains of Vehtari et al. 2021) cuts each chain in half and compares the variance between the eight halves with the variance within them; values near 1 mean the halves agree:</p>
+      <p class="eq">R̂ = √( ((<var>n</var> − 1)/<var>n</var> · <var>W</var> + <var>B</var>/<var>n</var>) / <var>W</var> ), with <var>W</var> the mean within-half variance and <var>B</var>/<var>n</var> the variance of the half means.</p>
+      <p>The effective sample size follows Vehtari et al. (2021, equations 10 to 13) on the raw statistic: autocorrelations combined across chains, summed in pairs until a pair turns negative and kept non-increasing (Geyer 1992), ESS = <var>m n</var> / τ̂ with τ̂ = 1 + 2 Σ ρ̂<sub><var>t</var></sub>. Lags stop at 500, or at the end of a shorter chain; if the pairs are still positive there, the page says the figure is an upper bound. Distances from the exact distributions are total variation, ½ Σ |<var>p</var><sub><var>i</var></sub> − <var>q</var><sub><var>i</var></sub>|.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>What this cannot tell you</h2>
+      <ul>
+        <li><strong>What "fair" means.</strong> An ensemble says how a map compares with a chosen set of alternatives. Which alternatives count is a legal and political choice; the bars show that two reasonable choices can rank one map very differently.</li>
+        <li><strong>Whether a chain has converged.</strong> R-hat and the effective sample size can show that chains disagree; they cannot prove that chains which agree have explored every region. Here the exact answer is known, which is the only reason the distance from it can be shown. For a real state it is not.</li>
+        <li><strong>Anything about real places.</strong> The grid has equal populations, no counties or communities, no voting rights requirements and no incumbents. Real ensembles balance populations within a tolerance and add many such constraints, each of which changes the distribution.</li>
+        <li><strong>How voters would behave under another map.</strong> Seats are counted from fixed votes in each cell. Under a new map candidates, turnout and even votes would change.</li>
+        <li><strong>ReCom's exact distribution.</strong> Its stationary distribution has no closed form; it is close to the spanning tree distribution here, but not equal to it, and the gap need not be the same on other grids.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Improvements and extensions</h2>
+      <ul>
+        <li>Add the reversible ReCom variant, whose stationary distribution is exactly the spanning tree distribution, and compare its mixing with ReCom's.</li>
+        <li>Allow a population tolerance, so that flip moves (one cell changing district) become possible, and show how the space of maps grows.</li>
+        <li>Larger grids (7 by 7 has 158,753,814 valid maps according to A172477), where enumeration is still possible offline but not in a browser.</li>
+        <li>More statistics than seats: the efficiency gap and the mean-median difference of day 96, and the number of competitive districts.</li>
+        <li>Real precinct data for a small state, with the population tolerance and contiguity rules of its law.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Sources</h2>
+      <ul class="refs">
+        <li>DeFord, D., Duchin, M., and Solomon, J. (2021). Recombination: a family of Markov chains for redistricting. <em>Harvard Data Science Review</em>, 3(1). <a href="https://doi.org/10.1162/99608f92.eb30390f">doi:10.1162/99608f92.eb30390f</a>.</li>
+        <li>Cannon, S., Duchin, M., Randall, D., and Rule, P. (2020). A reversible recombination chain for graph partitions. Preprint, as cited by DeFord, Duchin and Solomon (2021); not seen.</li>
+        <li>Wilson, D. B. (1996). Generating random spanning trees more quickly than the cover time. In <em>Proceedings of the Twenty-Eighth Annual ACM Symposium on Theory of Computing</em>, 296-303.</li>
+        <li>Metropolis, N., Rosenbluth, A. W., Rosenbluth, M. N., Teller, A. H., and Teller, E. (1953). Equation of state calculations by fast computing machines. <em>Journal of Chemical Physics</em>, 21(6), 1087-1092.</li>
+        <li>Hastings, W. K. (1970). Monte Carlo sampling methods using Markov chains and their applications. <em>Biometrika</em>, 57(1), 97-109.</li>
+        <li>Gelman, A., and Rubin, D. B. (1992). Inference from iterative simulation using multiple sequences. <em>Statistical Science</em>, 7(4), 457-472.</li>
+        <li>Geyer, C. J. (1992). Practical Markov chain Monte Carlo. <em>Statistical Science</em>, 7(4), 473-483.</li>
+        <li>Vehtari, A., Gelman, A., Simpson, D., Carpenter, B., and Bürkner, P.-C. (2021). Rank-normalization, folding, and localization: an improved R-hat for assessing convergence of MCMC. <em>Bayesian Analysis</em>, 16(2), 667-718.</li>
+        <li>OEIS Foundation. Sequence A172477, the number of ways to dissect an n by n square into polyominoes of size n. <em>The On-Line Encyclopedia of Integer Sequences</em>. Retrieved 29 October 2026.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../challenge-data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
