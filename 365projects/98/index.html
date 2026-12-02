@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voting Power Calculator · 365 projects</title>
+  <meta name="description" content="Enter weights and a quota and see each voter's real power, the Banzhaf and Shapley-Shubik indices computed exactly, compared with its share of the votes, with the EU Council's double majority, the UN Security Council and the US Electoral College as presets.">
+  <link rel="preload" href="../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    .d98-examples { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+    .d98-examples .btn { white-space: normal; text-align: left; }
+    .d98-about { padding: 8px 12px; background: #fff; border: 1px solid var(--grid); font-size: 0.86rem; line-height: 1.45; overflow-wrap: anywhere; }
+    .d98-about p + p { margin-top: 6px; }
+    .d98-msgs { display: grid; gap: 8px; }
+    .d98-msgs:empty { display: none; }
+    .d98-msgs ul { margin: 6px 0 0; padding-left: 1.2em; }
+    .d98-msgs li, .d98-stack p, .d98-stack .note { overflow-wrap: anywhere; }
+    .d98-msg { font-size: 0.82rem; color: var(--bad); line-height: 1.4; overflow-wrap: anywhere; }
+    .d98-msg:empty { display: none; }
+    .d98-rules summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; width: fit-content; padding: 2px 0; }
+    .d98-rules-body { display: grid; gap: 14px; margin-top: 10px; }
+    .d98-stack { display: grid; gap: 8px; }
+    .d98-stack:empty { display: none; }
+    .d98-progress:empty { display: none; }
+    .d98-part { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding-top: 22px; border-top: 1px solid var(--rule); scroll-margin-top: 12px; }
+    .tool .d98-part > h2 { font-size: 1.08rem; }
+    .stat .v { font-size: 1.35rem; }
+    .tool .stat { overflow-wrap: anywhere; }
+    .tool textarea { white-space: pre; overflow-wrap: normal; }
+    .d98-table-box { min-width: 0; }
+    .tbl.d98-rt th, .tbl.d98-rt td { white-space: nowrap; }
+    .tbl.d98-rt th[scope="row"] { font-weight: 600; border-bottom: 1px solid var(--grid); white-space: normal; min-width: 9em; overflow-wrap: anywhere; }
+    .d98-rt caption { font-weight: 600; font-size: 0.86rem; color: var(--slate); white-space: normal; }
+    .d98-rt .d98-tag { font-weight: 600; font-size: 0.8em; color: var(--slate); }
+    .d98-rt.d98-stacked, .d98-rt.d98-stacked tbody, .d98-rt.d98-stacked tr, .d98-rt.d98-stacked th, .d98-rt.d98-stacked td, .d98-rt.d98-stacked caption { display: block; }
+    .d98-rt.d98-stacked thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .d98-rt.d98-stacked tr { padding: 8px 0; border-bottom: 1px solid var(--grid); }
+    .d98-rt.d98-stacked th[scope="row"], .d98-rt.d98-stacked td { border: 0; padding: 1px 0; white-space: normal; min-width: 0; }
+    .d98-rt.d98-stacked td { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 6px; text-align: right; }
+    .d98-rt.d98-stacked td::before { content: attr(data-label); color: var(--slate); text-align: left; margin-right: auto; }
+    .p-sec .eq { white-space: normal; }
+    .p-sec .refs li { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body class="proj" data-day="98">
+  <main class="wrap">
+    <header class="p-head">
+      <h1>Voting Power Calculator</h1>
+      <p class="lede">A party with a third of the seats can have no say at all, and one with a sliver of them can decide everything. Enter the weights and the quota of any voting body and see each member's real power, computed exactly, next to its share of the votes.</p>
+    </header>
+
+    <section class="tool" id="app" aria-label="Voting power calculator">
+      <noscript><p>This tool needs JavaScript to run.</p></noscript>
+    </section>
+
+    <section class="p-sec finding">
+      <h2>One finding</h2>
+      <p>In the Council of the European Economic Community of 1958, Luxembourg cast 1 of the 17 weighted votes and had no power at all: no coalition ever needed it, so both its Banzhaf and its Shapley-Shubik index are 0, as the published values say (the page opens on this example). Under the EU's double majority of 2026, Malta has 0.13% of the population but 1.74% of the Banzhaf power, and Germany 18.47% of the population but 12.03%.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>The idea</h2>
+      <p>Weighted voting looks like a fair way to give large members more say: give each a number of votes in proportion to its size and require a quota to pass anything. But a vote matters only when it decides the outcome, and that depends on how the weights combine, not on their size. In the Council of Ministers that the six founding states of the European Economic Community set up in 1958, France, Germany and Italy had 4 votes each, Belgium and the Netherlands 2, Luxembourg 1, and 12 were needed. Every total that any coalition could reach without Luxembourg is even, and 11 is not; so whether Luxembourg voted yes or no never changed anything. It held 6% of the votes and none of the power.</p>
+      <p>Lionel Penrose (1946) and John Banzhaf (1965) measured power as the chance of being decisive: of all the ways the other members could vote, in how many does this member's vote turn a losing side into a winning one? Banzhaf applied the measure to the weighted voting of the Nassau County Board of Supervisors in New York. Lloyd Shapley and Martin Shubik (1954) had proposed a different count, the share of all orders of arrival in which a member is the one whose vote completes a winning coalition. The two indices often agree in order and differ in size.</p>
+      <p>The measures matter outside textbooks. Felsenthal and Machover (1997) compared the intentions behind the EU Council's weights from 1958 to 1995 with the power the weights actually produced. On the Council's population figures for 2026, the tool shows that the double majority of the Treaty of Lisbon, which counts members and population separately, gives the smallest states a larger share of the Banzhaf power than of the population and the largest states a smaller one. The indices also explain why a small party that can make either of two large parties a majority is as powerful as either of them, and why a permanent member of the Security Council has about 105 times the Shapley-Shubik power of an elected one, though only about 10 times its Banzhaf power.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>How it works</h2>
+      <h3>The game</h3>
+      <p>There are <var>n</var> voters with whole-number weights <var>w</var><sub>1</sub>, …, <var>w</var><sub><var>n</var></sub> and a quota <var>q</var>. A coalition <var>S</var>, the set of voters who say yes, wins if</p>
+      <p class="eq"><var>w</var>(<var>S</var>) = Σ<sub><var>j</var> ∈ <var>S</var></sub> <var>w</var><sub><var>j</var></sub> ≥ <var>q</var>.</p>
+      <p>With rules on the number of members, a winning coalition must also have at least <var>M</var> members, and a blocking minority needs at least <var>B</var> members, so a coalition that leaves fewer than <var>B</var> against it wins whatever its weight. With |<var>S</var>| the number of members of <var>S</var>:</p>
+      <p class="eq"><var>S</var> wins if |<var>S</var>| ≥ <var>M</var> and (<var>w</var>(<var>S</var>) ≥ <var>q</var> or <var>n</var> − |<var>S</var>| &lt; <var>B</var>),</p>
+      <p>with <var>M</var> = <var>B</var> = 0 for the plain game. For the EU's 27 members <var>M</var> = 15 (55% of 27 is 14.85, and the Treaty also asks for at least fifteen) and <var>B</var> = 4. A quota given as a percentage is turned into the smallest whole weight at or above it, compared exactly: 65% of the EU's 452,162,974 people is 293,905,933.1, so a coalition needs 293,905,934. The Council prints the threshold as 293,905,933.</p>
+      <h3>Swings and the two indices</h3>
+      <p>Voter <var>i</var> swings in a coalition <var>S</var> of the others if <var>S</var> loses and <var>S</var> ∪ {<var>i</var>} wins. With η<sub><var>i</var></sub> the number of such coalitions,</p>
+      <p class="eq">Banzhaf: β<sub><var>i</var></sub> = η<sub><var>i</var></sub> / Σ<sub><var>j</var></sub> η<sub><var>j</var></sub> &nbsp;&nbsp;&nbsp; absolute Banzhaf (Penrose): ψ<sub><var>i</var></sub> = η<sub><var>i</var></sub> / 2<sup><var>n</var>−1</sup></p>
+      <p class="eq">Shapley-Shubik: φ<sub><var>i</var></sub> = Σ<sub><var>S</var></sub> |<var>S</var>|! (<var>n</var> − |<var>S</var>| − 1)! / <var>n</var>!, summed over the coalitions <var>S</var> in which <var>i</var> swings.</p>
+      <p>The Shapley-Shubik weight is the probability that, with the voters arriving in a random order, exactly the members of <var>S</var> arrive before <var>i</var>. A voter with η<sub><var>i</var></sub> = 0 is powerless (a dummy); a voter whose absence makes even everyone else lose has a veto. The tool also gives the share of all 2<sup><var>n</var></sup> coalitions that win, which James Coleman called the power of a collectivity to act.</p>
+      <p>For the EEC of 1958: France swings in 10 coalitions of the other five, Belgium in 6, Luxembourg in none, so the Banzhaf indices are 10/42, 6/42 and 0 and the Shapley-Shubik indices 14/60, 9/60 and 0. These are the values in Table 1 of Petróczy, Rogers and Kóczy (2018), and a test checks them.</p>
+      <h3>Counting without listing every coalition</h3>
+      <p>With 51 voters there are 2<sup>51</sup>, about 2.3 × 10<sup>15</sup>, coalitions, too many to list. For whole-number weights the tool uses generating functions. Let <var>F</var><sub><var>k</var></sub>(<var>x</var>) count the coalitions of <var>k</var> voters with weight <var>x</var>, for <var>x</var> &lt; <var>q</var>; it is the coefficient of <var>y</var><sup><var>k</var></sup><var>z</var><sup><var>x</var></sup> in</p>
+      <p class="eq">Π<sub><var>j</var></sub> (1 + <var>y</var> <var>z</var><sup><var>w</var><sub><var>j</var></sub></sup>),</p>
+      <p>built one voter at a time. Voter <var>i</var>'s own count, over the others only, comes from dividing its factor back out, <var>C</var><sub><var>k</var></sub>(<var>x</var>) = <var>F</var><sub><var>k</var></sub>(<var>x</var>) − <var>C</var><sub><var>k</var>−1</sub>(<var>x</var> − <var>w</var><sub><var>i</var></sub>), and its swings of size <var>k</var> are the sum of <var>C</var><sub><var>k</var></sub>(<var>x</var>) over <var>q</var> − <var>w</var><sub><var>i</var></sub> ≤ <var>x</var> &lt; <var>q</var>. That takes about <var>n</var>² <var>q</var> steps: for the Electoral College, 51² × 270. Up to 52 voters and a quota of 20,000 are allowed; every count is a whole number below 2<sup>53</sup>, so it is exact in a JavaScript number.</p>
+      <p>Weights such as populations are too large for that, and rules on the number of members are not a single weighted sum. For up to 30 voters the tool therefore also has an exact split-half count: for voter <var>i</var>, the others are split into two halves of at most 15, every subset of each half is listed with its size and weight, and for each subset of the first half and each size of subset of the second, a binary search counts the subsets of the second half whose weight puts the combined coalition in the swing range. For the EU's 27 members that is 2<sup>13</sup> × 14 pairs and searches per member instead of 2<sup>26</sup> coalitions. The tests check both methods against each other and against a full listing of every coalition on random games.</p>
+      <h3>The presets</h3>
+      <p>The UN Security Council's rule, nine votes including all five permanent members, is the weighted game with quota 39 and weights 7 for each permanent member and 1 for each elected member: five permanent and four elected members make 39, while four permanent and all ten elected make only 38. A permanent member then has a Shapley-Shubik index of 421/2145, about 19.6%, and an elected member 4/2145, about 0.19%. The Electoral College gives each state its House seats from the 2020 census plus its two senators, and the District of Columbia three; 270 of the 538 wins. The parliaments' seat counts come from ParlGov and are checked against the official results.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>What this cannot tell you</h2>
+      <ul>
+        <li><strong>Who actually gets their way.</strong> These are a priori measures: every coalition, or every order of voting, counts the same. Real members have preferences, and two parties that never vote together gain nothing from being able to form a majority on paper.</li>
+        <li><strong>Which index is right.</strong> Banzhaf measures the chance of deciding an outcome; Shapley-Shubik a share of a prize. Felsenthal and Machover argue that they answer different questions, and on the EU Council they disagree by several points for the largest states.</li>
+        <li><strong>Abstentions, absences and agendas.</strong> The game knows only yes and no. It cannot represent abstaining, staying away, proposing, amending or the order in which questions are put.</li>
+        <li><strong>Blocs that split.</strong> Each voter votes as one. A party whose members rebel, or a state such as Maine or Nebraska that splits its electoral votes, is not one voter.</li>
+        <li><strong>The power of citizens.</strong> A state's power in a council is not its citizens' power. Penrose's square-root rule, which relates the two under strong assumptions, is not applied here.</li>
+        <li><strong>Large games.</strong> More than 52 voters, a quota above 20,000 with more than 30 voters, or member rules with more than 30 voters are refused rather than approximated.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Improvements and extensions</h2>
+      <ul>
+        <li>Add Penrose's square-root rule, so that a council can be weighted to give every citizen of every member state the same indirect power.</li>
+        <li>Compute the inverse problem: the weights or the quota that bring each member's power closest to a target, such as its share of the population.</li>
+        <li>Add other indices (Deegan-Packel, Holler's public good index, Johnston's), which count only minimal winning coalitions or divide credit differently.</li>
+        <li>Allow several weighted rules at once, such as a three-way majority of members, population and votes, and games with more than two options, such as abstention.</li>
+        <li>Use big integers so that more than 52 voters can be counted exactly, and a sampling estimate with a stated error for very large bodies.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Data and sources</h2>
+      <ul class="refs">
+        <li>Council of the European Union, document 14513/25 of 10 November 2025, Council Decision amending the Council's Rules of Procedure (adopted as Decision (EU, Euratom) 2025/2427 of 17 November 2025, OJ L of 27 November 2025, which prints the same figures), Annex III: population figures for qualified majority voting from 1 January to 31 December 2026, from the <a href="https://data.consilium.europa.eu/doc/document/ST-14513-2025-INIT/en/pdf">Council's public register</a>. Retrieved 29 October 2026. Reused under Council Decision (EU) 2017/1842, Articles 4 and 6, which allow reuse by anyone on condition that the source is acknowledged and the content is not distorted. Only the populations are taken.</li>
+        <li>Treaty on European Union, Article 16(4), for the double majority and the blocking minority of at least four members; Council of the European Union, press office, factsheet <em>New method of calculating a qualified majority in the Council</em>, 29 September 2014, for the 72% rule when the Council does not act on a proposal from the Commission or the High Representative.</li>
+        <li>Charter of the United Nations, Articles 23(1) and 27(1) to 27(3), on <a href="https://www.un.org/en/about-us/un-charter/chapter-5">un.org</a>; United Nations Security Council, <a href="https://main.un.org/securitycouncil/en/content/voting-system">Voting system</a>, for the practice that a permanent member's abstention does not block a decision.</li>
+        <li>US Census Bureau, 2020 Census apportionment results, Table 1. Public domain. Retrieved 29 October 2026. Constitution of the United States, Twenty-third Amendment, for the District of Columbia's electors.</li>
+        <li>Döring, H., and Manow, P. (2024). ParlGov 2024 release. Harvard Dataverse, <a href="https://doi.org/10.7910/DVN/2VZ5ZC">doi:10.7910/DVN/2VZ5ZC</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. Retrieved 29 October 2026. Seats checked against the Federal Returning Officer's results of the 2005 Bundestag election, Statistics Netherlands table 70148NED and Statistics Sweden's table ME0104C (Riksdagsval, erhållna mandat). Changed here: in Germany the CDU and CSU, one parliamentary group, are counted together.</li>
+        <li>Petróczy, D. G., Rogers, M. F., and Kóczy, L. Á. (2018). Brexit: the belated threat. arXiv:1808.05142, Example 1 and Table 1. Published in revised form as: Exits from the European Union and their effect on power distribution in the Council. <em>Games</em>, 13(1), 18 (2022).</li>
+        <li>Banzhaf, J. F. III (1965). Weighted voting doesn't work: a mathematical analysis. <em>Rutgers Law Review</em>, 19, 317-343.</li>
+        <li>Shapley, L. S., and Shubik, M. (1954). A method for evaluating the distribution of power in a committee system. <em>American Political Science Review</em>, 48(3), 787-792.</li>
+        <li>Penrose, L. S. (1946). The elementary statistics of majority voting. <em>Journal of the Royal Statistical Society</em>, 109(1), 53-57.</li>
+        <li>Coleman, J. S. (1968). <em>Control of Collectivities and the Power of a Collectivity to Act</em>. RAND Corporation, paper P-3902.</li>
+        <li>Felsenthal, D. S., and Machover, M. (1998). <em>The Measurement of Voting Power: Theory and Practice, Problems and Paradoxes</em>. Cheltenham: Edward Elgar.</li>
+        <li>Felsenthal, D. S., and Machover, M. (1997). The weighted voting rule in the EU's Council of Ministers, 1958-1995: intentions and outcomes. <em>Electoral Studies</em>, 16(1), 33-47.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../challenge-data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

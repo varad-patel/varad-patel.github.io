@@ -1,0 +1,7 @@
+{
+  "question": "How much power does each member of a weighted voting body really have, compared with its share of the votes?",
+  "finding": "In the 1958 EEC Council Luxembourg cast 1 of 17 weighted votes but had Banzhaf and Shapley-Shubik power of exactly 0, as published; under the EU's 2026 double majority Malta has 0.13% of the population but 1.74% of the Banzhaf power, and Germany 18.47% but 12.03%.",
+  "limit": "The indices are a priori: they count every coalition alike and ignore members' preferences, abstentions and agendas.",
+  "sources": ["Council of the European Union", "US Census Bureau", "ParlGov"],
+  "built": "2026-10-29"
+}
