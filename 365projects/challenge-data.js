@@ -1648,7 +1648,14 @@ window.CHALLENGE = {
    "concept": "Strategic behaviour",
    "skills": "Game-theoretic simulation",
    "section": 4,
-   "date": "2027-01-08"
+   "date": "2027-01-08",
+   "built": "2026-10-29",
+   "question": "When does a losing candidate decide an election just by standing, and when can a group of voters get a better result by not voting for whom they really prefer?",
+   "finding": "With 45 voters A > B > C, 40 B > C > A and 15 C > B > A, plurality elects A although 55 prefer B; without C, B would win, so C is a spoiler, and 6 of C's 15 voters switching to B > C > A elect B, while the other five rules elect B and have no spoiler.",
+   "limit": "The search assumes the manipulating voters know every other ballot and that everyone else votes sincerely, and it tries one group or one shared ranking at a time, so finding nothing does not prove a rule safe at that profile.",
+   "sources": [],
+   "img": "img/091.jpg",
+   "url": "91/"
   },
   {
    "id": 92,
@@ -1657,7 +1664,14 @@ window.CHALLENGE = {
    "concept": "Impossibility results",
    "skills": "Combinatorial search",
    "section": 4,
-   "date": "2027-01-09"
+   "date": "2027-01-09",
+   "built": "2026-10-29",
+   "question": "Which fairness criteria does a voting rule break, and can any rule satisfy all of Arrow's conditions?",
+   "finding": "Across all 12,375 three-candidate profiles of up to 11 voters, every one of seven rules breaks at least one of Arrow's conditions: pairwise majority only social ordering, the dictatorship only non-dictatorship, instant runoff, the Borda count, Copeland and Schulze only independence of irrelevant alternatives, and plurality independence and weak Pareto (non-dictatorship judged with two or more voters).",
+   "limit": "The search covers small three-candidate profiles of strict rankings, so a criterion not broken in it may still break with more voters or candidates unless the page gives a reason it always holds.",
+   "sources": [],
+   "img": "img/092.jpg",
+   "url": "92/"
   },
   {
    "id": 93,
@@ -1666,7 +1680,14 @@ window.CHALLENGE = {
    "concept": "Collective rationality",
    "skills": "Monte Carlo simulation",
    "section": 4,
-   "date": "2027-01-10"
+   "date": "2027-01-10",
+   "built": "2026-10-29",
+   "question": "How often do majority preferences cycle, so that no candidate beats every other head to head?",
+   "finding": "With three candidates and 101 voters under impartial culture, majority preferences cycle in 8.69% of electorates (exact; Guilbaud's limit is 8.77%), against 6.24% under impartial anonymous culture and 0.20% of simulated electorates on a two-dimensional map.",
+   "limit": "The three ways of drawing rankings are models, not real electorates, and real elections have mostly not shown the cycles impartial culture predicts.",
+   "sources": [],
+   "img": "img/093.jpg",
+   "url": "93/"
   },
   {
    "id": 94,
