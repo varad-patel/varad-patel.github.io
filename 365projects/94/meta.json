@@ -1,0 +1,7 @@
+{
+  "question": "How do six apportionment methods share seats among states, and when do they produce the Alabama, population and new-states paradoxes?",
+  "finding": "Sharing the 530 seats of India's 28 states by the 2011 census with Hamilton's largest-remainder method and at least one seat each gives Uttarakhand 5 seats in a house of 529 but 4 in a house of 530, the Alabama paradox, which no divisor method can produce; Huntington-Hill reproduces the 2020 US House apportionment exactly.",
+  "limit": "Each method answers a different idea of fairness and no Indian law prescribes any of them, so the presets show arithmetic, not what a future delimitation would produce.",
+  "sources": ["Census of India", "Representation of the People Act, 1950", "US Census Bureau"],
+  "built": "2026-10-29"
+}

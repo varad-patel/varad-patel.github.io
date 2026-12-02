@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apportionment Paradoxes · 365 projects</title>
+  <meta name="description" content="Enter populations and a number of seats and compare six apportionment methods side by side, with the Alabama, population and new-states paradoxes searched in your own numbers, India's Lok Sabha and the US House as presets.">
+  <link rel="preload" href="../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    .d94-jump { gap: 2px 16px; }
+    .d94-jump a { padding: 6px 0; }
+    .d94-examples { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+    .d94-examples .btn { white-space: normal; text-align: left; }
+    .d94-about { padding: 8px 12px; background: #fff; border: 1px solid var(--grid); font-size: 0.86rem; line-height: 1.45; overflow-wrap: anywhere; }
+    .d94-about p + p { margin-top: 6px; }
+    .d94-msgs { display: grid; gap: 8px; }
+    .d94-msgs:empty { display: none; }
+    .d94-msgs ul { margin: 6px 0 0; padding-left: 1.2em; }
+    .d94-msgs li, .d94-stack p, .d94-list li, .d94-stack .note, .d94-msgs .note, .d94-msg { overflow-wrap: anywhere; }
+    .d94-msg { font-size: 0.82rem; color: var(--bad); line-height: 1.4; }
+    .d94-msg:empty { display: none; }
+    .d94-format summary, .d94-more summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; width: fit-content; padding: 2px 0; }
+    .d94-format > div { display: grid; gap: 8px; margin-top: 8px; }
+    .d94-pre { margin: 0; padding: 8px 10px; background: #fff; border: 1px solid var(--grid); font-family: var(--mono); font-size: 0.85rem; overflow-x: auto; white-space: pre; }
+    .d94-stack { display: grid; gap: 8px; }
+    .d94-stack:empty { display: none; }
+    .d94-list { margin: 0; padding-left: 1.2em; line-height: 1.5; }
+    .d94-list li + li { margin-top: 4px; }
+    .d94-part { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding-top: 22px; border-top: 1px solid var(--rule); scroll-margin-top: 12px; }
+    .tool .d94-part > h2 { font-size: 1.08rem; }
+    .d94-par-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; align-items: start; }
+    .d94-par-grid .panel { display: grid; gap: 10px; }
+    .d94-progress:empty { display: none; }
+    #d94-seats-part, #d94-quota, #d94-paradoxes { scroll-margin-top: 12px; }
+    .stat .v { font-size: 1.35rem; }
+    .tool .stat { overflow-wrap: anywhere; }
+    .tool textarea { white-space: pre; overflow-wrap: normal; }
+    /* The seats table. The script adds d94-stacked whenever the table is wider than its box. */
+    .d94-table-box { min-width: 0; }
+    .tbl.d94-rt th, .tbl.d94-rt td { white-space: nowrap; }
+    .tbl.d94-rt th[scope="row"] { font-weight: 600; border-bottom: 1px solid var(--grid); white-space: normal; min-width: 8em; overflow-wrap: anywhere; }
+    .d94-rt caption { font-weight: 600; font-size: 0.86rem; color: var(--slate); white-space: normal; }
+    .d94-rt td.d94-out { font-weight: 700; }
+    .d94-rt .d94-tag { font-weight: 600; font-size: 0.8em; color: var(--bad); }
+    .d94-rt tr.d94-sum th, .d94-rt tr.d94-sum td { color: var(--slate); }
+    .d94-rt.d94-stacked, .d94-rt.d94-stacked tbody, .d94-rt.d94-stacked tr, .d94-rt.d94-stacked th, .d94-rt.d94-stacked td, .d94-rt.d94-stacked caption { display: block; }
+    .d94-rt.d94-stacked thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .d94-rt.d94-stacked tr { padding: 8px 0; border-bottom: 1px solid var(--grid); }
+    .d94-rt.d94-stacked th[scope="row"], .d94-rt.d94-stacked td { border: 0; padding: 1px 0; white-space: normal; min-width: 0; }
+    .d94-rt.d94-stacked td { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 6px; text-align: right; }
+    .d94-rt.d94-stacked td::before { content: attr(data-label); color: var(--slate); text-align: left; margin-right: auto; }
+    .d94-rt.d94-stacked td:empty { display: none; }
+    .p-sec .eq { white-space: normal; }
+    .p-sec .refs li { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body class="proj" data-day="94">
+  <main class="wrap">
+    <header class="p-head">
+      <h1>Apportionment Paradoxes</h1>
+      <p class="lede">Share a fixed number of seats among states by population and every method must round somewhere. Enter populations and a number of seats, compare six methods side by side, and let the tool search your own numbers for the paradoxes that have embarrassed legislatures, with India's Lok Sabha and the US House as presets.</p>
+    </header>
+
+    <section class="tool" id="app" aria-label="Apportionment calculator and paradox search">
+      <noscript><p>This tool needs JavaScript to run.</p></noscript>
+    </section>
+
+    <section class="p-sec finding">
+      <h2>One finding</h2>
+      <p>Share the 530 seats of India's 28 states by the 2011 census with Hamilton's largest-remainder method, giving every state at least one seat, and Uttarakhand gets 5 seats in a house of 529 but only 4 in a house of 530: the Alabama paradox, found by the tool's own search (choose "Lok Sabha: 28 states, 2011 census" and read the first panel under the paradoxes; without the minimum, Uttarakhand gets 4 in both). None of the five divisor methods can do this, and one of them, Huntington-Hill, reproduces the 2020 apportionment of the US House seat for seat.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>The idea</h2>
+      <p>A constitution that promises representation in proportion to population sets an arithmetic problem with no perfect answer. Uttar Pradesh's exact share of the 530 state seats by the 2011 census is 88.94 seats; someone has to decide whether that becomes 88 or 89, and the seat that goes one way is taken from another state. An apportionment method is a rule for that rounding, and the rules disagree.</p>
+      <p>The obvious rule, Alexander Hamilton's, gives every state its exact share rounded down and hands the spare seats to the largest fractions. It has a strange flaw. In a letter to Congress dated 25 October 1881, C. W. Seaton, chief clerk of the Census Office, reported that with this method Alabama would receive 8 representatives in a house of 299 but 7 in a house of 300 (as quoted by the Congressional Research Service). Adding a seat took one away. The same method can also take a seat from a state that grew faster and give it to one that grew more slowly, and the arrival of a new state with exactly its fair share of seats can move seats between states that did not change at all. The tool searches the numbers you enter for all three.</p>
+      <p>The other family of methods, the divisor methods, chooses one number of people per seat and rounds every state's population divided by it. They differ only in where they round, and they never show those paradoxes, but they can give a state more seats than its exact share rounded up, or fewer than its share rounded down. Michel Balinski and Peyton Young proved that this trade-off cannot be escaped: with four or more states and a house at least three seats larger than the number of states, no method both avoids the population paradox and always stays within the rounded shares. Choosing a method is choosing which defect to live with.</p>
+      <p>India makes the question concrete. The Constitution asks that each state's seats bear, as far as practicable, the same ratio to its population, and then freezes the population that counts at the 1971 census until the figures of the first census taken after 2026 are published. The presets let you see the arithmetic of both bases under each method. The page takes no position on what India should do; it shows what each rule produces.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>How it works</h2>
+      <h3>The quota</h3>
+      <p>With <var>h</var> seats, populations <var>p</var><sub>1</sub>, …, <var>p</var><sub><var>n</var></sub> and total <var>P</var>, state <var>i</var>'s quota, its exact share, is</p>
+      <p class="eq"><var>q</var><sub><var>i</var></sub> = <var>h</var> · <var>p</var><sub><var>i</var></sub> / <var>P</var>.</p>
+      <p>A state keeps to quota if it receives ⌊<var>q</var><sub><var>i</var></sub>⌋ or ⌈<var>q</var><sub><var>i</var></sub>⌉ seats. The table marks every allocation outside that range, and the tool counts them under "the quota rule".</p>
+      <h3>Hamilton's method (largest remainder)</h3>
+      <p>Give each state ⌊<var>q</var><sub><var>i</var></sub>⌋ seats, then give the seats left over, one each, to the states with the largest fractions <var>q</var><sub><var>i</var></sub> − ⌊<var>q</var><sub><var>i</var></sub>⌋. The fractions are compared exactly, as the whole-number remainders of <var>h</var>·<var>p</var><sub><var>i</var></sub> divided by <var>P</var>. With a minimum of <var>m</var> seats, every state whose quota is below <var>m</var> gets <var>m</var> and leaves the calculation, the quotas of the others are worked out again with the seats that remain, and this repeats until no quota is below <var>m</var>; the rest then share the remaining seats by largest remainder. That is one common convention; laws that combine Hamilton's method with a minimum differ in the details.</p>
+      <h3>The divisor methods</h3>
+      <p>Choose a divisor <var>λ</var>, the number of people per seat, and round every <var>p</var><sub><var>i</var></sub>/<var>λ</var>: the state gets <var>a</var> + 1 seats rather than <var>a</var> when <var>p</var><sub><var>i</var></sub>/<var>λ</var> reaches the rounding point <var>D</var>(<var>a</var>). <var>λ</var> is chosen so that the seats add up to <var>h</var>. The five methods differ only in <var>D</var>:</p>
+      <ul>
+        <li><strong>Jefferson (D'Hondt):</strong> <var>D</var>(<var>a</var>) = <var>a</var> + 1, rounding down.</li>
+        <li><strong>Webster (Sainte-Laguë):</strong> <var>D</var>(<var>a</var>) = <var>a</var> + ½, ordinary rounding.</li>
+        <li><strong>Adams:</strong> <var>D</var>(<var>a</var>) = <var>a</var>, rounding up.</li>
+        <li><strong>Dean:</strong> <var>D</var>(<var>a</var>) = 2<var>a</var>(<var>a</var> + 1)/(2<var>a</var> + 1), the harmonic mean of <var>a</var> and <var>a</var> + 1.</li>
+        <li><strong>Huntington-Hill (equal proportions):</strong> <var>D</var>(<var>a</var>) = √(<var>a</var>(<var>a</var> + 1)), the geometric mean. This is the method US law has prescribed for the House since 1941.</li>
+      </ul>
+      <p>The tool does not search for <var>λ</var>. It uses the equivalent highest-priority form: every state starts with its minimum (Adams, Dean and Huntington-Hill have <var>D</var>(0) = 0, so they always start every state at one seat), and each further seat goes to the state with the largest priority</p>
+      <p class="eq"><var>p</var><sub><var>i</var></sub> / <var>D</var>(<var>a</var><sub><var>i</var></sub>),</p>
+      <p>where <var>a</var><sub><var>i</var></sub> is the number of seats it has so far. Two priorities are compared in floating point unless they are within one part in a billion, and then exactly in whole numbers: for Huntington-Hill, for example, <var>p</var><sub><var>i</var></sub>² <var>a</var><sub><var>j</var></sub>(<var>a</var><sub><var>j</var></sub> + 1) against <var>p</var><sub><var>j</var></sub>² <var>a</var><sub><var>i</var></sub>(<var>a</var><sub><var>i</var></sub> + 1). For the 2020 US populations this gives seats 51 to 435 in exactly the order of the Census Bureau's published priority values. A tie at the cut, in any method, is reported with every state that shares the deciding remainder or priority; the tool hands the tied seats out in the order the states are listed, which is not a rule any law uses.</p>
+      <p>A small worked case: 57, 30 and 13 people sharing 10 seats have quotas 5.7, 3.0 and 1.3. Hamilton, Jefferson, Webster, Dean and Huntington-Hill all give 6, 3 and 1. Adams starts each state at one seat and then hands out the other seven by <var>p</var>/<var>a</var>: 57, 30, 28.5, 19, 15, 14.25 and 13, which go to the first state four times, the second twice and the third once, so 5, 3 and 2.</p>
+      <h3>The searches</h3>
+      <p><strong>Alabama paradox.</strong> Hamilton's method is run at every house size from the smallest possible (the number of states times the minimum, or 1) to twice the size you chose, and each size is compared with the next. Every state that has fewer seats in the larger house is listed; the example nearest to your house size is shown first.</p>
+      <p><strong>Population paradox.</strong> Balinski and Young call a method population monotone if, whenever state <var>i</var>'s population rises relative to state <var>j</var>'s (<var>p</var>′<sub><var>i</var></sub>/<var>p</var>′<sub><var>j</var></sub> ≥ <var>p</var><sub><var>i</var></sub>/<var>p</var><sub><var>j</var></sub>), it is never the case that <var>i</var> loses a seat while <var>j</var> gains one, ties apart. The tool lets one state <var>k</var> grow by 0.5%, 1%, 1.5% and so on up to 30%, leaving the others unchanged, and stops at the first growth at which some other state <var>i</var> loses a seat while a third state <var>j</var> gains one: <var>i</var> and <var>j</var> did not change, so their ratio did not either. It then lets <var>i</var> grow too, by a hundredth of <var>k</var>'s rate, a thousandth, or one person, and reports the strict version if the seat still moves: <var>i</var> grew and <var>j</var> did not, yet the seat went from <var>i</var> to <var>j</var>. If every state has a later population, the tool also compares the two columns directly with every method, at the same house size, and lists each pair in which the state that grew by the larger factor loses a seat to the one that grew by less (growth factors compared exactly as <var>p</var>′<sub><var>i</var></sub> <var>p</var><sub><var>j</var></sub> &gt; <var>p</var>′<sub><var>j</var></sub> <var>p</var><sub><var>i</var></sub>).</p>
+      <p><strong>New-states paradox.</strong> For each state <var>k</var>, the tool removes it together with the seats it receives and shares the remaining seats among the others by Hamilton's method. If their seats differ from what they have with <var>k</var> present, then adding <var>k</var> with exactly its own seats moves seats between states that did not change.</p>
+      <h3>Why the divisor methods are not searched</h3>
+      <p>Balinski and Young's working paper <em>The Theory of Apportionment</em> (1980) proves that a method is population monotone if and only if it is a divisor method (Theorem 4.3), that every population monotone method is house monotone, so it never shows the Alabama paradox (Corollary 4.3.1), and that every divisor method is uniform: restricted to any group of states, its answer is its answer for that group alone, which rules out the new-states paradox (Section 8). Its Theorem 6.1 is the impossibility: for any number of states <var>s</var> ≥ 4 and house size <var>h</var> ≥ <var>s</var> + 3, no method is both population monotone and always within quota. Proposition 6.4 adds that Jefferson's is the only population monotone method that never gives a state less than its quota rounded down, and Adams' the only one that never gives more than its quota rounded up. The tests check the first two properties on random problems and on the presets.</p>
+      <h3>The Indian figures</h3>
+      <p>The populations are the Census of India's own figures for each state and union territory at the 1971 and 2011 censuses, from Table A-02 of the 2011 census, which recasts earlier counts to the boundaries of 2011. The seats are those of the First Schedule to the Representation of the People Act, 1950, as substituted in 2008, which lists the same 28 states and 7 union territories (530 and 13 seats, 543 in all). In that schedule every state has the same number of seats under the 2008 delimitation order as in the House constituted in 2004 on the basis of the 1976 order as amended, as the freeze requires. Later Acts divided Andhra Pradesh into Andhra Pradesh and Telangana (2014), turned Jammu and Kashmir into two union territories (2019) and merged Dadra and Nagar Haveli with Daman and Diu (an Act of 2019); the presets keep the 2011 units, which is what the census counts.</p>
+      <p>What the Constitution says: Article 81(1) allows at most 530 members from the states and 20 from the union territories. Article 81(2)(a) requires that seats be allotted to each state so that the ratio between its seats and its population is, so far as practicable, the same for all states, but a proviso added by the 31st Amendment (1973) disapplies this for any state whose population does not exceed six million. Article 81(3) defines population as that of the last census with published figures, but a proviso added by the 42nd Amendment (1976), and extended by the 84th Amendment (2001) from "2000" to "2026", reads it as the 1971 census for the allocation of seats among states until the relevant figures for the first census taken after 2026 have been published; for drawing constituencies within a state it means the 2001 census (87th Amendment, 2003). The third proviso to Article 82 says that until then it is not necessary to readjust the allocation of seats to the states as readjusted on the basis of the 1971 census. Article 334A, added by the 106th Amendment (2023), brings the reservation of seats for women into effect after a delimitation based on the first census taken after that Amendment.</p>
+      <p>The Constitution (One Hundred and Thirty-first Amendment) Bill, 2026, introduced in the Lok Sabha on 16 April 2026, would have raised the limit for the states to 815 members and let Parliament choose by law the census on which seats are allotted; its Statement of Objects and Reasons proposed using the latest published census. On 17 April 2026 it received 298 votes to 230, short of the two-thirds majority a constitutional amendment requires, and was not passed. By a notification of 5 September 2026 (S.O. 4919(E)), which replaced one of 16 June 2025 (S.O. 2681(E)), the Government of India declared that a census will be taken in 2027, with a reference date of 1 March 2027, except 1 October 2026 for Ladakh and the snow-bound areas of Jammu and Kashmir, Himachal Pradesh and Uttarakhand, and 5 January 2027 for Goa, Uttar Pradesh, Punjab and the rest of Uttarakhand.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>What this cannot tell you</h2>
+      <ul>
+        <li><strong>Which method is fair.</strong> Each method is the answer to a different question about what "as equal as possible" means (equal people per seat, equal seats per person, absolute or relative differences). The tool shows how they differ and which defects each has; the choice is a value judgement, and Balinski and Young's theorem says none is free of defects.</li>
+        <li><strong>What Indian law would produce.</strong> The Constitution exempts states of up to six million people from strict proportionality, sets the union territories' seats separately, and leaves the method and the size of the house to Parliament. The presets apply each pure method to the populations; no Indian law prescribes any of them, and the 1976 allocation was made for the states as they then were, so the "seats now" column is not expected to match any method.</li>
+        <li><strong>Anything about a future delimitation.</strong> The 2011 preset is arithmetic on old figures. The next allocation, if Parliament makes one, may use another census, another house size and rules that this page does not know.</li>
+        <li><strong>Whether a paradox matters in practice.</strong> The Alabama paradox needs a change in house size, which India and the United States have not made for decades; the population paradox needs populations to move in a particular way between two counts. The searches show what a method can do with these numbers, not what has happened.</li>
+        <li><strong>That no example exists when none is found.</strong> The population search lets one state grow by up to 30% and compares the result; examples that need several states to change at once can be missed. The Alabama search covers house sizes up to twice yours. The divisor methods' immunity is a theorem; Hamilton's is not.</li>
+        <li><strong>Representation inside a state.</strong> Equal seats per person across states says nothing about equal electorates across constituencies within a state, turnout, or how votes become seats.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Improvements and extensions</h2>
+      <ul>
+        <li>Measure each method's bias between large and small states, as Balinski and Young do, by averaging seats minus quota over many census years, and show it as a single number per method.</li>
+        <li>Add the quota method of Balinski and Young, which is house monotone and stays within quota, to show what giving up population monotonicity buys.</li>
+        <li>Allow a maximum as well as a minimum per state, and degressive rules such as those for the European Parliament, where a smaller state gets more seats per person by design.</li>
+        <li>Let the population search move several states at once, for example a random growth vector, to find population paradoxes the one-state search misses.</li>
+        <li>Animate the house size from the smallest to the largest, so the Alabama paradox can be watched happening seat by seat.</li>
+        <li>Add the Telangana, Andhra Pradesh and Ladakh split once census figures on those boundaries are published by the census itself, and the figures of the 2027 census when they are released.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Data and sources</h2>
+      <ul class="refs">
+        <li>Office of the Registrar General and Census Commissioner, India. Census of India 2011, Table A-02: Decadal variation in population since 1901, India (PC11_A02-00), file "00 A 2-India.xls", from the <a href="https://censusindia.gov.in/nada/index.php/catalog/43333">Census Digital Library</a>. Retrieved 29 October 2026. Reproduced under the site's <a href="https://censusindia.gov.in/census.website/en/node/288">terms and conditions</a>, which ask that material be reproduced accurately, not used in a misleading context, and that the source be prominently acknowledged. Changed here: only the persons figures for 1971 and 2011 are kept, and "&amp;" is written "and". The same table on data.gov.in (Government Open Data Licence - India) is offered only behind a form, so the census file itself is used.</li>
+        <li>The Representation of the People Act, 1950, First Schedule (Allocation of seats in the House of the People), as substituted by the Representation of the People (Amendment) Act, 2008 (10 of 2008), column 5; text from the copy published by the <a href="https://ceotelangana.nic.in/GE_2023/Representation%20of%20the%20people%20act,%201950.pdf">Chief Electoral Officer, Telangana</a> (India Code could not be reached on 29 October 2026).</li>
+        <li>Government of India, Ministry of Law and Justice, Legislative Department. <em>The Constitution of India</em>: Articles 81, 82 and 334A. The Constitution (Thirty-first Amendment) Act, 1973, section 2, for the six-million proviso.</li>
+        <li><em>Gazette of India</em>, Extraordinary, Part II, Section 2, No. 12, 16 April 2026: <a href="https://egazette.gov.in/WriteReadData/2026/271849.pdf">The Constitution (One Hundred and Thirty-first Amendment) Bill, 2026</a> (Bill No. 107 of 2026), with its Statement of Objects and Reasons, which summarises the 84th, 87th and 106th Amendments. The vote of 17 April 2026 as reported by <a href="https://www.livelaw.in/top-stories/lok-sabha-rejects-constitution-131st-bill-2026-on-delimitation-530736">LiveLaw</a>.</li>
+        <li>Ministry of Home Affairs (Office of the Registrar General, India). Notification <a href="https://egazette.gov.in/WriteReadData/2026/276017.pdf">S.O. 4919(E), 5 September 2026</a>, under section 3 of the Census Act, 1948, superseding S.O. 2681(E) of 16 June 2025.</li>
+        <li>US Census Bureau. 2020 Census apportionment results: Table 1, Apportionment population and number of representatives by state, and Priority values for 2020 Census apportionment, <a href="https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/">www2.census.gov</a>. Public domain. Retrieved 29 October 2026.</li>
+        <li>Congressional Research Service. <em>The House of Representatives Apportionment Formula: An Analysis of Proposals for Change and Their Impact on States</em>, Report R41382 (2010, revised 2013). Public domain.</li>
+        <li>Balinski, M. L., and Young, H. P. (1980). <em>The Theory of Apportionment</em>. Working Paper WP-80-131, International Institute for Applied Systems Analysis, Laxenburg. <a href="https://pure.iiasa.ac.at/1338">pure.iiasa.ac.at/1338</a>. Theorems 4.3 and 6.1, Corollary 4.3.1, Proposition 6.4 and Section 8.</li>
+        <li>Balinski, M. L., and Young, H. P. (1980). The Webster method of apportionment. <em>Proceedings of the National Academy of Sciences</em>, 77(1), 1-4.</li>
+        <li>Huntington, E. V. (1928). The apportionment of representatives in Congress. <em>Transactions of the American Mathematical Society</em>, 30(1), 85-110.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../challenge-data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
