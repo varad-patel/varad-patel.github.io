@@ -1,0 +1,7 @@
+{
+  "question": "How often do majority preferences cycle, so that no candidate beats every other head to head?",
+  "finding": "With three candidates and 101 voters under impartial culture, majority preferences cycle in 8.69% of electorates (exact; Guilbaud's limit is 8.77%), against 6.24% under impartial anonymous culture and 0.20% of simulated electorates on a two-dimensional map.",
+  "limit": "The three ways of drawing rankings are models, not real electorates, and real elections have mostly not shown the cycles impartial culture predicts.",
+  "sources": [],
+  "built": "2026-10-29"
+}

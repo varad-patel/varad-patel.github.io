@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Condorcet Cycle Probability · 365 projects</title>
+  <meta name="description" content="Choose the number of voters and candidates and see how often majority preferences cycle, exactly where it can be calculated and by seeded simulation where it cannot.">
+  <link rel="preload" href="../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    .d93-presets { gap: 6px 8px; }
+    .d93-presets .btn { white-space: normal; text-align: left; }
+    .d93-hint { margin: -8px 0 0; }
+    .d93-msg { font-size: 0.82rem; line-height: 1.4; }
+    .d93-msg:empty { display: none; }
+    .d93-msg ul { margin: 0; padding-left: 1.2em; }
+    .d93-summary { font-size: 1rem; line-height: 1.5; }
+    .d93-progress:empty { display: none; }
+    #d93-results { scroll-margin-top: 12px; }
+    .d93-more summary { cursor: pointer; font-weight: 600; font-size: 0.92rem; width: fit-content; padding: 2px 0; }
+    .d93-more[open] summary { margin-bottom: 8px; }
+    .d93-more-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .d93-pub { min-width: 0; }
+    .d93-rt caption, .d93-pubt caption { font-weight: 600; font-size: 0.86rem; color: var(--slate); }
+    .tbl th[scope="row"] { font-weight: 600; border-bottom: 1px solid var(--grid); white-space: normal; }
+    .tbl.d93-rt th, .tbl.d93-rt td { white-space: normal; }
+    .d93-rt-box { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .d93-rt, .d93-rt tbody, .d93-rt tr, .d93-rt th, .d93-rt td, .d93-rt caption { display: block; }
+      .d93-rt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .d93-rt tr { padding: 8px 0; border-bottom: 1px solid var(--grid); }
+      .tbl.d93-rt th[scope="row"], .tbl.d93-rt td { border: 0; padding: 1px 0; text-align: left; }
+      .d93-rt td::before { content: attr(data-label) ": "; color: var(--slate); font-weight: 400; }
+    }
+    .p-sec .eq { white-space: normal; }
+    .p-sec .refs li { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body class="proj" data-day="93">
+  <main class="wrap">
+    <header class="p-head">
+      <h1>Condorcet Cycle Probability</h1>
+      <p class="lede">A majority can prefer A to B, B to C and C to A. How often does that happen? Choose the number of voters and candidates and how their rankings are drawn, and see the chance that no candidate beats every other head to head, exactly where it can be calculated and by seeded simulation where it cannot.</p>
+    </header>
+
+    <section class="tool" id="app" aria-label="Majority cycle probability calculator">
+      <noscript><p>This tool needs JavaScript to run.</p></noscript>
+    </section>
+
+    <section class="p-sec finding">
+      <h2>One finding</h2>
+      <p>With three candidates and 101 voters whose rankings are drawn at random (the page's opening settings), majority preferences cycle in 8.69% of electorates, calculated exactly; the 10,000 simulated electorates with seed 1 give 8.66%, and the limit for many voters is Guilbaud's 8.77%. Counting every way of splitting the 101 voters among the six rankings as equally likely instead lowers it to 6.24%, and with voters and candidates scattered on a two-dimensional map only 20 of 10,000 simulated electorates (0.20%) cycle. More candidates make cycles common: with five candidates and seven voters there is no Condorcet winner in 21.53% of electorates, the 21.5% the Stanford Encyclopedia quotes, but a cycle somewhere among the five in 41.99% of 10,000 simulated ones.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>The idea</h2>
+      <p>In 1785 the Marquis de Condorcet argued that a candidate who beats every rival in a two-way vote should win, and found the snag in his own rule: majorities can go round in a circle. Three voters ranking A &gt; B &gt; C, B &gt; C &gt; A and C &gt; A &gt; B make a majority prefer A to B, B to C and C to A, so every candidate loses to someone. Arrow's theorem (day 92) shows that every way of avoiding the problem gives up something else, which makes the question "how often does it happen?" a practical one. If cycles were vanishingly rare, the theory's worries could be set aside.</p>
+      <p>The answer depends on what is assumed about voters. The classic benchmark is <strong>impartial culture</strong>: every voter's ranking is drawn independently and every ranking is equally likely. For three candidates Guilbaud (1952) found that the chance of a Condorcet winner tends to 0.9123 as the electorate grows, so about 8.77% of large electorates have none. Gehrlein and Fishburn (1976) computed the exact chances for small electorates, and the figures rise steeply with the number of candidates. <strong>Impartial anonymous culture</strong>, also studied by Gehrlein and Fishburn, treats every split of the voters among the rankings as equally likely, which makes blocs of like-minded voters more common and cycles rarer.</p>
+      <p>Neither model describes a real electorate. The Stanford Encyclopedia reports that studies of real elections have mostly not found majority cycles, in contrast to what impartial culture predicts, while noting that the evidence is debated because ballots rarely record every pairwise preference. The models are useful as reference points: they show how much structure, such as voters sharing a left-right dimension or a map of issues, it takes to make cycles rare. The tool's third model puts voters and candidates on such a map.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>How it works</h2>
+      <h3>What is counted</h3>
+      <p>For each pair of candidates the tool counts the voters ranking one above the other. A <strong>Condorcet winner</strong> beats every other candidate by a strict majority; there can be at most one. A <strong>majority cycle</strong> is a chain of strict majority wins that returns to its start (A beats B, B beats C, C beats A). With three candidates and an odd number of voters these are the two halves of one question: no contest can tie, so either someone beats both rivals or the three wins form a cycle. With more candidates a cycle can sit below a Condorcet winner (A beats everyone while B, C and D go round), so "a cycle somewhere" is more common than "no Condorcet winner", which is the quantity in the published tables. With an even number of voters a contest can tie, and the simulation counts electorates that have neither a winner nor a cycle separately.</p>
+      <h3>The three cultures</h3>
+      <ul>
+        <li><strong>Impartial culture</strong>: each voter's ranking is drawn independently and uniformly from the <var>m</var>! rankings of <var>m</var> candidates.</li>
+        <li><strong>Impartial anonymous culture</strong>: every vector of counts (how many voters cast each ranking) adding up to <var>N</var> is equally likely; there are C(<var>N</var> + <var>m</var>! − 1, <var>m</var>! − 1) of them. The simulation draws one by choosing <var>m</var>! − 1 dividing places out of <var>N</var> + <var>m</var>! − 1 in a row. Up to six candidates, since every ranking is listed.</li>
+        <li><strong>Voters and candidates on a map</strong>: in each electorate the candidates and each voter get two coordinates, each drawn from a standard normal distribution, and every voter ranks the candidates from nearest to furthest.</li>
+      </ul>
+      <h3>Exact values for impartial culture</h3>
+      <p>Since at most one candidate can be the Condorcet winner, and all candidates are alike, P(Condorcet winner) = <var>m</var> × P(candidate 1 is it). Candidate 1 beats rival <var>j</var> when <var>X</var><sub><var>j</var></sub>, the number of voters ranking <var>j</var> above candidate 1, is at most <var>T</var> = ⌈<var>N</var>/2⌉ − 1.</p>
+      <p><strong>Three candidates.</strong> Each voter puts A first or last with probability 1/3 each, and between the others with probability 1/3, split equally between B &gt; A &gt; C and C &gt; A &gt; B. If <var>b</var> voters put A last, <var>c</var> rank B &gt; A &gt; C and <var>d</var> rank C &gt; A &gt; B, A is the Condorcet winner when <var>b</var> + <var>c</var> ≤ <var>T</var> and <var>b</var> + <var>d</var> ≤ <var>T</var>. Given <var>b</var>, the number <var>t</var> = <var>c</var> + <var>d</var> is Binomial(<var>N</var> − <var>b</var>, 1/2), and given <var>t</var>, <var>c</var> is Binomial(<var>t</var>, 1/2), so</p>
+      <p class="eq">P(A wins) = Σ<sub><var>b</var>=0</sub><sup><var>T</var></sup> Bin(<var>N</var>, 1/3)(<var>b</var>) Σ<sub><var>t</var></sub> Bin(<var>N</var> − <var>b</var>, 1/2)(<var>t</var>) · P(<var>t</var> − (<var>T</var> − <var>b</var>) ≤ <var>c</var> ≤ <var>T</var> − <var>b</var>),</p>
+      <p>a double sum of about <var>N</var>²/2 terms, evaluated with logarithms of factorials so that 10,001 voters cause no overflow. It works for odd and even <var>N</var>.</p>
+      <p><strong>Four or more candidates.</strong> Under impartial culture a voter puts candidate 1 in each of the <var>m</var> places with probability 1/<var>m</var>, and the set <var>S</var> of rivals above them is then equally likely to be any set of that size, so P(<var>S</var>) = 1 / (<var>m</var> · C(<var>m</var> − 1, |<var>S</var>|)). The tool adds voters one at a time and keeps the probability of every possible list of the <var>X</var><sub><var>j</var></sub>, sorted (the rivals are interchangeable), dropping any list in which some <var>X</var><sub><var>j</var></sub> passes <var>T</var>, since it can never come back. Rivals with equal counts are interchangeable too, so for each run of equal values only the number raised matters, weighted by the number of ways to choose them. This is exact, and used when the work (states × subsets × voters) is at most ten million: up to 86 voters with four candidates, 44 with five, 28 with six, 20 with seven, 16 with eight, 13 with nine and 10 with ten.</p>
+      <h3>Exact values for the anonymous culture, three candidates</h3>
+      <p>Write <var>a</var> for the voters ranking A first, <var>b</var> for those ranking A last, <var>c</var> and <var>d</var> as above. The <var>a</var> voters can be split between A &gt; B &gt; C and A &gt; C &gt; B in <var>a</var> + 1 ways, and similarly for <var>b</var>, so the number of count vectors in which A is the Condorcet winner is</p>
+      <p class="eq">Σ<sub><var>b</var></sub> Σ<sub><var>c</var></sub> Σ<sub><var>d</var></sub> (<var>b</var> + 1)(<var>N</var> − <var>b</var> − <var>c</var> − <var>d</var> + 1), over <var>b</var> + <var>c</var> ≤ <var>T</var>, <var>b</var> + <var>d</var> ≤ <var>T</var>, <var>b</var> + <var>c</var> + <var>d</var> ≤ <var>N</var>,</p>
+      <p>divided by C(<var>N</var> + 5, 5). The sum over <var>d</var> is an arithmetic series, so the count takes about <var>N</var>²/4 steps. For every odd <var>N</var> up to 201 the result equals 15(<var>N</var> + 3)² / [16(<var>N</var> + 2)(<var>N</var> + 4)] (a test checks it, and another checks the count against every count vector written out for small <var>N</var>), which tends to 15/16: about one large electorate in sixteen has no Condorcet winner. Schürmann (2013) gives this limit and credits Gehrlein and Fishburn (1976) with the observation that, for odd and for even <var>N</var> separately, the count is a polynomial in <var>N</var>.</p>
+      <h3>The limit for many voters</h3>
+      <p>Each voter's contributions to candidate 1's margins over two rivals agree when candidate 1 is first or last and disagree when candidate 1 is between them, so they have correlation 2/3 − 1/3 = 1/3. By the central limit theorem the scaled margins tend to normal variables <var>Z</var><sub><var>j</var></sub> with that correlation, which can be written <var>Z</var><sub><var>j</var></sub> = √(1/3) <var>U</var> + √(2/3) <var>E</var><sub><var>j</var></sub> with independent standard normals. So</p>
+      <p class="eq">lim P(Condorcet winner) = <var>m</var> ∫ φ(<var>u</var>) Φ(<var>u</var>/√2)<sup><var>m</var>−1</sup> d<var>u</var>,</p>
+      <p>integrated numerically. For three candidates this equals Guilbaud's closed form 3/4 + (3/2π) arcsin(1/3) = 0.91226. For the anonymous culture the tool shows the known limits 15/16 for three candidates and 1717/2048 for four (Gehrlein 2001).</p>
+      <h3>The simulation</h3>
+      <p>Where no exact method is feasible, and always for the cycle counts with more than three candidates, the tool draws electorates. Electorate <var>k</var> uses the kit's seeded generator started at seed + <var>k</var> − 1, so a run can be repeated exactly and stopping early does not change the electorates already drawn. Shares come with 95% intervals by Wilson's method. Work runs in slices of about 25 milliseconds so the page stays responsive; a run that would take too long is refused with a message.</p>
+      <h3>Checking against published values</h3>
+      <p>The tests hold every value in Table 1 of Harrison-Trainor's paper (as printed in the arXiv version of September 2020), which compiles the exact probabilities for 3 to 15 voters and 3 to 8 candidates computed by Gehrlein and Fishburn and others, to within one unit in the fifth decimal, and the table's limits for 3 to 10 candidates to four decimals. Two entries need a word. For 8 candidates and 7 voters the table prints 0.64090; the exact value is 0.6409090, which rounds to 0.64091, so the printed figure was cut rather than rounded. For 13 voters and 6 candidates the table prints 0.70194 where the exact value is 0.70794. The neighbouring entries (0.71231 for 11 voters, 0.70476 for 15) fit the exact value and not the printed one, and a second calculation in the tests, in exact whole numbers over the full list of counts rather than the sorted one used here, gives 0.7079371 too, so the printed value looks like a misprint in that compilation. The page's own check is under the chart.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>What this cannot tell you</h2>
+      <ul>
+        <li><strong>How often real elections cycle.</strong> All three models are made up. Real voters share views, parties and dimensions of conflict, and studies of real elections have mostly not found cycles, though the evidence is debated.</li>
+        <li><strong>That impartial culture is the worst case.</strong> Tsetlin, Regenwetter and Grofman (2003) proved that with three candidates it gives the lowest chance of a Condorcet winner among cultures that induce a transitive weak majority preference, but Sauermann (2022) built cultures without that restriction in which a Condorcet winner is far rarer.</li>
+        <li><strong>Exact cycle counts for many candidates.</strong> The exact methods give the chance of a Condorcet winner. The chance of a cycle somewhere, which is larger once there are four or more candidates, comes only from the simulation and carries its sampling error.</li>
+        <li><strong>Anything about strategic voters.</strong> Rankings are taken as sincere. A cycle in sincere preferences is what makes agenda-setting and strategic voting pay (day 91), but the model does not include either.</li>
+        <li><strong>The spatial model in general.</strong> Its figures depend on the normal spread chosen for voters and candidates, on two dimensions, and on distance being the only thing voters care about.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Improvements and extensions</h2>
+      <ul>
+        <li>Compute the exact chance of a cycle somewhere, not only of no Condorcet winner, for four candidates, by tracking all six head-to-head margins.</li>
+        <li>Add cultures with structure between the extremes: a Mallows model in which rankings cluster around a common one with a tunable spread, or the Pólya-Eggenberger urn, of which both impartial cultures are special cases.</li>
+        <li>Count the size of the top cycle (how many candidates it contains), which matters for rules that pick from it.</li>
+        <li>Use Ehrhart polynomials, as Schürmann does, to give exact anonymous-culture values for four candidates.</li>
+        <li>Fit the spatial model's spread to real survey data on where voters and parties stand, and compare its cycle rate with the cultures here.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Sources</h2>
+      <ul class="refs">
+        <li>Guilbaud, G. Th. (1952). Les théories de l'intérêt général et le problème logique de l'agrégation. <em>Économie appliquée</em>, 5(4), 501-584.</li>
+        <li>Gehrlein, W. V., and Fishburn, P. C. (1976). The probability of the paradox of voting: a computable solution. <em>Journal of Economic Theory</em>, 13(1), 14-25.</li>
+        <li>Gehrlein, W. V., and Fishburn, P. C. (1976). Condorcet's paradox and anonymous preference profiles. <em>Public Choice</em>, 26(1), 1-18.</li>
+        <li>Gehrlein, W. V. (2001). Condorcet winners on four candidates with anonymous voters. <em>Economics Letters</em>, 71(3), 335-340.</li>
+        <li>Harrison-Trainor, M. (2022). An analysis of random elections with large numbers of voters. <em>Mathematical Social Sciences</em>, 116, 68-84. Table 1 compiles the published probabilities used in the tests; the values were read from the arXiv version (arXiv:2009.02979, September 2020).</li>
+        <li>Schürmann, A. (2013). Exploiting polyhedral symmetries in social choice. <em>Social Choice and Welfare</em>, 40(4), 1097-1110 (arXiv:1109.1545).</li>
+        <li>Niemi, R. G., and Weisberg, H. F. (1968). A mathematical solution for the probability of the paradox of voting. <em>Behavioral Science</em>, 13(4), 317-323.</li>
+        <li>Garman, M. B., and Kamien, M. I. (1968). The paradox of voting: probability calculations. <em>Behavioral Science</em>, 13(4), 306-316.</li>
+        <li>Tsetlin, I., Regenwetter, M., and Grofman, B. (2003). The impartial culture maximizes the probability of majority cycles. <em>Social Choice and Welfare</em>, 21(3), 387-398.</li>
+        <li>Sauermann, L. (2022). On the probability of a Condorcet winner among a large number of alternatives. arXiv:2203.13713.</li>
+        <li>Pacuit, E. Voting methods. In E. N. Zalta (ed.), <em>The Stanford Encyclopedia of Philosophy</em>, first published 2011, substantive revision 24 June 2019. Section 5.1 quotes 21.5% and 25.1% for five candidates, from Riker's table, and reviews the evidence from real elections.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../challenge-data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
