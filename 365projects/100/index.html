@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roll-Call Ideology Map · 365 projects</title>
+  <meta name="description" content="Pick the House of Commons elected in 2024 or the US House of the 118th Congress and see every member placed on a map from their recorded votes, by a singular value decomposition checked against a separately fitted probabilistic model.">
+  <link rel="preload" href="../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    .d100-jump { gap: 2px 16px; }
+    .d100-jump a { padding: 6px 0; }
+    @media (min-width: 861px) { .d100-jump { display: none; } }
+    .d100-msg { font-size: 0.85rem; line-height: 1.4; overflow-wrap: anywhere; }
+    .d100-msg:empty { display: none; }
+    .d100-matches { gap: 6px 8px; }
+    .d100-matches:empty { display: none; }
+    .d100-matches .btn { white-space: normal; text-align: left; overflow-wrap: anywhere; }
+    .d100-progress { min-height: 1.4em; }
+    .d100-card .panel h3 { font-size: 1rem; overflow-wrap: anywhere; }
+    .d100-card .panel h3:focus { outline: none; }
+    .d100-card .panel p { margin-top: 6px; }
+    .d100-part { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding-top: 22px; margin-top: 22px; border-top: 1px solid var(--rule); scroll-margin-top: 12px; }
+    .tool .d100-part > h2 { font-size: 1.08rem; }
+    #d100-map, #d100-compare, #d100-dims-part, #d100-parties { scroll-margin-top: 12px; }
+    #d100-dims { display: grid; gap: 18px; }
+    .d100-date { color: var(--slate); font-weight: 400; white-space: nowrap; }
+    .d100-all summary { cursor: pointer; font-weight: 600; font-size: 0.92rem; width: fit-content; padding: 2px 0; }
+    .d100-all[open] summary { margin-bottom: 8px; }
+    .stat .v { font-size: 1.35rem; }
+    .tool .stat, .tool .stat .n { overflow-wrap: anywhere; }
+    /* Tables: columns when there is room, one short labelled list per row when their own box is narrower. */
+    .d100-rt-box { container-type: inline-size; min-width: 0; }
+    .tbl.d100-rt th, .tbl.d100-rt td { white-space: normal; overflow-wrap: anywhere; vertical-align: top; }
+    .tbl.d100-rt tbody th[scope="row"] { font-weight: 600; }
+    .tbl.d100-rt thead th { overflow-wrap: normal; }
+    .tool .hint { overflow-wrap: anywhere; }
+    .d100-rt caption { font-weight: 600; font-size: 0.86rem; color: var(--slate); text-align: left; }
+    @container (max-width: 760px) {
+      .d100-rt, .d100-rt tbody, .d100-rt tr, .d100-rt th, .d100-rt td, .d100-rt caption { display: block; }
+      .d100-rt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .d100-rt tr { padding: 8px 0; border-bottom: 1px solid var(--grid); }
+      .d100-rt tbody th[scope="row"], .d100-rt td { border: 0; padding: 1px 0; }
+      .d100-rt td { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 14px; text-align: right; }
+      .d100-rt td::before { content: attr(data-label); color: var(--slate); text-align: left; margin-right: auto; }
+    }
+    .p-sec .eq { white-space: normal; }
+    .p-sec .refs li { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body class="proj" data-day="100">
+  <main class="wrap">
+    <header class="p-head">
+      <h1>Roll-Call Ideology Map</h1>
+      <p class="lede">Every recorded vote says who sided with whom. Pick a legislature and a period, and see every member placed on a map from those votes alone, with a second, independent method as a check and the votes that give each axis its meaning.</p>
+    </header>
+
+    <section class="tool" id="app" aria-label="Roll-call ideology map">
+      <noscript><p>This tool needs JavaScript to run.</p></noscript>
+    </section>
+
+    <section class="p-sec finding">
+      <h2>One finding</h2>
+      <p>The page opens on the House of Commons elected in 2024: across its 606 contested divisions to 27 October 2026, the first dimension accounts for 63% of the variation and places the median member of every other party below Labour's (+0.46). Every party with four or more MPs sits on the negative side, from the Greens (−0.12) and Liberal Democrats (−0.66) to the Conservatives (−0.96) and Reform UK (−0.97), so the axis reads as government against opposition; the two-member SDLP (+0.16) and Your Party (−0.08) sit nearest Labour. Only the second dimension (11%) splits the Liberal Democrats, SNP, Greens and Plaid Cymru (medians −0.47 to −0.57) from the Conservatives (+0.32) and Reform UK (+0.21). Choose the US House, 118th Congress, and the first dimension accounts for 75% and divides the two parties with no overlap at all: the Democrat nearest the Republicans sits at −0.43, the Republican nearest the Democrats at +0.20.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>The idea</h2>
+      <p>Political scientists have long described legislators as standing at points in a space of opinion, so that each one votes for whichever side of a question lies closer to where they stand. If that is roughly true, the record of who voted with whom can be turned back into the points. Keith Poole and Howard Rosenthal published the best-known method, NOMINATE, in 1985. Joshua Clinton, Simon Jackman and Douglas Rivers (2004) set out the same idea as a Bayesian statistical model of yes and no votes, which carries its own measures of uncertainty and can be extended to test theories of how legislators behave.</p>
+      <p>The method finds whatever pattern best accounts for the votes. It does not know about left and right. In the US House of the 118th Congress the two parties' members fall on opposite sides of the first dimension without exception, and it accounts for three quarters of the variation in the votes. In the House of Commons almost every vote is whipped and the government wins nearly all of them, so the pattern that accounts for most votes is which side of the government a member is on. Arthur Spirling and Iain McLean showed in 2007 that Poole's optimal classification, applied to the modern Commons, produces misleading orderings, and traced the problem to the government-against-opposition nature of Westminster voting and the strategic voting it brings. This page shows the same thing with a different method: on the first axis the Greens and Reform UK sit on the same side of Labour.</p>
+      <p>That matters outside the classroom because maps like these are quoted as measures of how extreme or moderate a politician is. What they measure is how a member votes relative to everyone else, on the votes that happened to be called. Reading an axis as ideology is an interpretation, and the page shows the votes behind each axis so that a reader can judge it.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>How it works</h2>
+      <h3>The votes</h3>
+      <p>For the Commons, every division from the first sitting of the 2024 Parliament to 27 October 2026, with the lists of MPs who voted Aye and No as the House publishes them. For the US House, every roll call of the 118th Congress (2023 and 2024) as the Clerk publishes it. Each member's vote on vote <var>j</var> is coded <var>x</var><sub><var>ij</var></sub> = +1 for yes and −1 for no. Anything else (absent, abstaining, a teller, "present", or voting in both Commons lobbies, which the House records as an abstention) is missing. A vote is dropped when the smaller side has fewer than 2.5% of the yes and no votes together, and a member is placed only with at least 20 votes in the chosen period; both are the defaults of W-NOMINATE (Poole, Lewis, Lo and Carroll 2011). That leaves 606 of the Commons' 620 divisions (the 14 left out are all near-unanimous, half of them motions to sit in private), and 1,100 of the House's 1,241 roll calls: 25 were quorum calls or elections of the Speaker, with no yes or no, and 116 were near-unanimous. The House's delegates and its Resident Commissioner, who may vote only in the Committee of the Whole, are left out.</p>
+      <h3>Method 1: the singular value decomposition</h3>
+      <p>Each vote is centred on its own average. With <var>μ</var><sub><var>j</var></sub> the mean of the yes and no votes cast on vote <var>j</var>,</p>
+      <p class="eq"><var>c</var><sub><var>ij</var></sub> = <var>x</var><sub><var>ij</var></sub> − <var>μ</var><sub><var>j</var></sub> &nbsp; if member <var>i</var> voted, and <var>c</var><sub><var>ij</var></sub> = 0 (the vote's average) if not.</p>
+      <p>The tool finds the two largest singular values <var>s</var><sub>1</sub> ≥ <var>s</var><sub>2</sub> of the matrix <var>C</var> and their right singular vectors <var>v</var><sub>1</sub>, <var>v</var><sub>2</sub>, one weight per vote, by subspace iteration: it starts from four random vectors, multiplies them by <var>C</var>′<var>C</var> and makes them orthonormal again, each round solving the four-by-four problem exactly (a Rayleigh-Ritz step with Jacobi rotations), until ‖<var>C</var>′<var>C</var><var>v</var> − <var>s</var>²<var>v</var>‖ / <var>s</var>² is below 10<sup>−9</sup> for both vectors. By the Eckart-Young theorem, the rank-two matrix built from them is the closest to <var>C</var> in the sum of squared differences. The share of the variation a dimension accounts for is <var>s</var><sub><var>d</var></sub>² / Σ<sub><var>ij</var></sub> <var>c</var><sub><var>ij</var></sub>².</p>
+      <p>Why this is the same as working from who agrees with whom: when every member casts every vote, the agreement share <var>A</var><sub><var>ik</var></sub> of two members satisfies <var>x</var><sub><var>i</var></sub>·<var>x</var><sub><var>k</var></sub> = <var>m</var>(2<var>A</var><sub><var>ik</var></sub> − 1), and centring every vote is multiplying by the centring matrix <var>J</var> = <var>I</var> − 11′/<var>n</var>, so</p>
+      <p class="eq"><var>C</var><var>C</var>′ = <var>J</var><var>X</var><var>X</var>′<var>J</var> = 2<var>m</var> · <var>J</var><var>A</var><var>J</var>,</p>
+      <p>and the members' scores are the leading eigenvectors of the double-centred agreement matrix. The tests check this identity.</p>
+      <h3>Placing each member from the votes they cast</h3>
+      <p>Filling a missed vote with the vote's average pulls members who missed many votes towards the middle. So each member's position <var>z</var><sub><var>i</var></sub> is then fitted from their own votes only, with the vote weights held fixed:</p>
+      <p class="eq"><var>z</var><sub><var>i</var></sub> = argmin<sub><var>z</var></sub> Σ<sub><var>j</var> voted</sub> (<var>c</var><sub><var>ij</var></sub> − <var>z</var><sub>1</sub><var>v</var><sub>1<var>j</var></sub> − <var>z</var><sub>2</sub><var>v</var><sub>2<var>j</var></sub>)²,</p>
+      <p>a two-by-two least-squares problem. For a member who cast every vote this is exactly their row of <var>U</var><var>S</var> from the decomposition. Each dimension is then turned so that the median member of the largest party has a score of zero or more (the "Reverse" boxes undo this), and both are divided by the largest absolute score on dimension 1, so the map runs from −1 to 1 across dimension 1 and dimension 2 keeps its relative size.</p>
+      <h3>How well the map accounts for the votes</h3>
+      <p>The decomposition predicts a yes from member <var>i</var> on vote <var>j</var> when <var>μ</var><sub><var>j</var></sub> + <var>z</var><sub><var>i</var></sub>·<var>v</var><sub><var>j</var></sub> &gt; 0. The page reports the share of votes cast that it predicts correctly, and the aggregate proportional reduction in error, APRE = Σ<sub><var>j</var></sub>(minority<sub><var>j</var></sub> − errors<sub><var>j</var></sub>) / Σ<sub><var>j</var></sub> minority<sub><var>j</var></sub>: how much of the error of always predicting each vote's majority side the map removes (Poole 2005). A map can predict 95% correctly while doing little, if most votes are lopsided; APRE does not reward that.</p>
+      <h3>What the axes mean</h3>
+      <p>For each dimension, the table under the map lists the five votes whose yes and no (1 and 0) correlate most strongly with members' scores, with how each party split on them. That is the evidence for any name given to an axis.</p>
+      <h3>Method 2: a probabilistic spatial model</h3>
+      <p>The second fit is the model of Clinton, Jackman and Rivers (2004) in one dimension, with a logistic link: member <var>i</var> stands at <var>x</var><sub><var>i</var></sub>, and vote <var>j</var> has an intercept <var>a</var><sub><var>j</var></sub> and a slope <var>b</var><sub><var>j</var></sub>, so that</p>
+      <p class="eq">P(<var>i</var> votes yes on <var>j</var>) = 1 / (1 + exp(−(<var>a</var><sub><var>j</var></sub> + <var>b</var><sub><var>j</var></sub><var>x</var><sub><var>i</var></sub>))).</p>
+      <p>This is the choice a member with quadratic preferences and a random error makes between a yes outcome and a no outcome placed on the same line; Clinton, Jackman and Rivers use normal errors, which give the probit, and this page uses the logistic, whose curve is almost the same shape. The priors are <var>x</var><sub><var>i</var></sub> ~ N(0, 1) and <var>a</var><sub><var>j</var></sub>, <var>b</var><sub><var>j</var></sub> ~ N(0, 25), the defaults of Jackman's pscl package for R ("precision .04 (variance 25)" for the vote parameters). The tool finds the posterior mode, the maximum of</p>
+      <p class="eq">Σ<sub>votes cast</sub> log P(observed vote) − Σ<sub><var>i</var></sub> <var>x</var><sub><var>i</var></sub>²/2 − Σ<sub><var>j</var></sub> (<var>a</var><sub><var>j</var></sub>² + <var>b</var><sub><var>j</var></sub>²)/50,</p>
+      <p>using only the votes each member cast: nothing is filled in. It alternates between the votes and the members. In each round every vote's (<var>a</var>, <var>b</var>) takes one Newton step with the positions fixed, then every position takes one with the votes fixed. Each step is tried at 1.5 times its Newton length and halved until it does not lower that part of the objective, which is strictly concave, so no round can lower the total. Then the fit moves along the two directions that leave every probability unchanged, <var>x</var> → <var>c</var>(<var>x</var> + <var>d</var>) with <var>a</var> → <var>a</var> − <var>b</var><var>d</var> and <var>b</var> → <var>b</var>/<var>c</var>, to the <var>c</var> and <var>d</var> the priors prefer, both in closed form. It stops when no position moves by more than 0.00001 in a round. It is fitted twice, from the decomposition's dimension 1 and from random positions, and the page says whether both reach the same maximum; the tests also check a third start, a mirror-image start, and that the gradient is zero at the answer. The interval beside a member's position is ±1.96 / √(1 + Σ<sub><var>j</var></sub> <var>b</var><sub><var>j</var></sub>²<var>p</var>(1 − <var>p</var>)), which treats the votes' parameters as known and so is too narrow.</p>
+      <p>The two methods share nothing but the votes: one is linear and fills in missed votes before fitting, the other is a likelihood that ignores them. Their agreement is measured by Pearson's correlation and by Spearman's correlation of the two orderings, and the page lists the members whose rank differs most.</p>
+      <h3>Periods</h3>
+      <p>The whole term, or one calendar year. Everything is refitted on the votes of that period alone, so a member who changed party is shown under the party they voted under last in the period, with any other party named beside them.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>What this cannot tell you</h2>
+      <ul>
+        <li><strong>What members believe.</strong> A vote records the side a member took, after whipping, deals and tactics. In the Commons the party whip decides most votes, so the map measures party and its exceptions more than personal views.</li>
+        <li><strong>What the axes are.</strong> The first dimension is whatever best accounts for the votes. Here it is government against opposition in the Commons and party in the US House; calling either "left and right" is an interpretation, and the sign of each axis is a convention.</li>
+        <li><strong>Anything about votes that were never held.</strong> The government and the majority choose which questions come to a vote, and near-unanimous votes are dropped, so the map describes conflict on the agenda that existed.</li>
+        <li><strong>The place of members who vote selectively.</strong> A Prime Minister, a member who joined late or one who votes only on the largest questions is placed from fewer and unusual votes. The two methods disagree most about such members, and the page lists them.</li>
+        <li><strong>Members who oppose their party from both ends.</strong> Both methods assume that the further along a line a member stands, the likelier a yes. Members who vote against the middle from opposite extremes, for opposite reasons, break that assumption (Duck-Mayr and Montgomery 2023). In the US House the two methods disagree about where some members belong: the decomposition places some Democrats near their party's middle whom the second model puts at its far end, and the table of largest differences names them. Whether their votes follow the ends-against-the-middle pattern is a question for those votes, which this page does not settle.</li>
+        <li><strong>Precise uncertainty.</strong> The interval on the second model holds the votes' parameters fixed, and the decomposition comes with none. A bootstrap over votes would give honest ranges.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Improvements and extensions</h2>
+      <ul>
+        <li>Fit W-NOMINATE itself, with its Gaussian utility and two dimensions, and compare it with both methods here.</li>
+        <li>Resample votes (a bootstrap) to put an interval around every position and every rank.</li>
+        <li>Add the ends-against-the-middle model of Duck-Mayr and Montgomery and see which members move.</li>
+        <li>Join several Parliaments and Congresses with members who served in more than one, as DW-NOMINATE does, to follow movement over time.</li>
+        <li>Add the House of Lords, the US Senate and the European Parliament, where whipping and coalitions differ.</li>
+        <li>Separate government and opposition business (bills, opposition days, private members' motions) to see whether the Commons' second dimension is clearer on free votes.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Data and sources</h2>
+      <ul class="refs">
+        <li>UK Parliament, Commons Votes API (<a href="https://commonsvotes-api.parliament.uk/" target="_blank" rel="noopener">commonsvotes-api.parliament.uk</a>): every division from 4 July 2024 to 27 October 2026, with the lists of names. Contains Parliamentary information licensed under the <a href="https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/" target="_blank" rel="noopener">Open Parliament Licence v3.0</a>. Retrieved 2 December 2026. Changed here: near-unanimous divisions are dropped; tellers and members listed in both lobbies count as not voting; titles are shortened to 60 characters; votes are packed into <code>365projects/data/rollcalls.js</code> by <code>scripts/data/rollcalls.mjs</code>. In 482 of the 620 divisions the House's lists of names differ from its announced totals, mostly by one or two votes and by 32 at most; the lists are used.</li>
+        <li>Clerk of the US House of Representatives, roll call votes of 2023 and 2024 (<a href="https://clerk.house.gov/Votes" target="_blank" rel="noopener">clerk.house.gov/Votes</a>), a work of the US government in the public domain. Representatives' full names and districts from the @unitedstates congress-legislators project (<a href="https://github.com/unitedstates/congress-legislators" target="_blank" rel="noopener">github.com/unitedstates/congress-legislators</a>), dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>. Retrieved 2 December 2026. Changed here: quorum calls, elections of the Speaker and near-unanimous roll calls are dropped, and so are the votes of the delegates and the Resident Commissioner.</li>
+        <li>Poole, K. T., and Rosenthal, H. (1985). A spatial model for legislative roll call analysis. <em>American Journal of Political Science</em>, 29(2), 357-384.</li>
+        <li>Clinton, J., Jackman, S., and Rivers, D. (2004). The statistical analysis of roll call data. <em>American Political Science Review</em>, 98(2), 355-370.</li>
+        <li>Poole, K., Lewis, J., Lo, J., and Carroll, R. (2011). Scaling roll call votes with wnominate in R. <em>Journal of Statistical Software</em>, 42(14).</li>
+        <li>Poole, K. T. (2005). <em>Spatial Models of Parliamentary Voting</em>. Cambridge University Press.</li>
+        <li>Spirling, A., and McLean, I. (2007). UK OC OK? Interpreting optimal classification scores for the U.K. House of Commons. <em>Political Analysis</em>, 15(1), 85-96.</li>
+        <li>Eckart, C., and Young, G. (1936). The approximation of one matrix by another of lower rank. <em>Psychometrika</em>, 1(3), 211-218.</li>
+        <li>Duck-Mayr, J. B., and Montgomery, J. (2023). Ends against the middle: measuring latent traits when opposites respond the same way for antithetical reasons. <em>Political Analysis</em>, 31(4), 606-625.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../challenge-data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

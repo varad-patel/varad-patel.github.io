@@ -1,0 +1,7 @@
+{
+  "question": "What does a map of legislators drawn from their recorded votes actually measure, and does a second method draw the same map?",
+  "finding": "In the House of Commons elected in 2024 the first dimension (63% of the variation in 606 contested divisions) places the median member of every other party below Labour's, with every party of four or more MPs, from the Greens to Reform UK, on the negative side, and only the second (11%) splits the Liberal Democrats, SNP, Greens and Plaid Cymru from the Conservatives and Reform UK; in the 118th US House the first dimension (75%) divides the two parties with no overlap.",
+  "limit": "A vote records the side a member took after whipping and tactics, on the questions that happened to be put, so the axes measure patterns of voting, and calling them left and right is an interpretation.",
+  "sources": ["UK Parliament Commons Votes API", "Clerk of the US House of Representatives", "congress-legislators"],
+  "built": "2026-10-29"
+}
