@@ -1696,7 +1696,18 @@ window.CHALLENGE = {
    "concept": "Fair representation",
    "skills": "Allocation algorithms",
    "section": 4,
-   "date": "2027-01-11"
+   "date": "2027-01-11",
+   "built": "2026-10-29",
+   "question": "How do six apportionment methods share seats among states, and when do they produce the Alabama, population and new-states paradoxes?",
+   "finding": "Sharing the 530 seats of India's 28 states by the 2011 census with Hamilton's largest-remainder method and at least one seat each gives Uttarakhand 5 seats in a house of 529 but 4 in a house of 530, the Alabama paradox, which no divisor method can produce; Huntington-Hill reproduces the 2020 US House apportionment exactly.",
+   "limit": "Each method answers a different idea of fairness and no Indian law prescribes any of them, so the presets show arithmetic, not what a future delimitation would produce.",
+   "sources": [
+    "Census of India",
+    "Representation of the People Act, 1950",
+    "US Census Bureau"
+   ],
+   "img": "img/094.jpg",
+   "url": "94/"
   },
   {
    "id": 95,
@@ -1756,7 +1767,18 @@ window.CHALLENGE = {
    "concept": "Power in institutions",
    "skills": "Banzhaf and Shapley-Shubik indices",
    "section": 4,
-   "date": "2027-01-15"
+   "date": "2027-01-15",
+   "built": "2026-10-29",
+   "question": "How much power does each member of a weighted voting body really have, compared with its share of the votes?",
+   "finding": "In the 1958 EEC Council Luxembourg cast 1 of 17 weighted votes but had Banzhaf and Shapley-Shubik power of exactly 0, as published; under the EU's 2026 double majority Malta has 0.13% of the population but 1.74% of the Banzhaf power, and Germany 18.47% but 12.03%.",
+   "limit": "The indices are a priori: they count every coalition alike and ignore members' preferences, abstentions and agendas.",
+   "sources": [
+    "Council of the European Union",
+    "US Census Bureau",
+    "ParlGov"
+   ],
+   "img": "img/098.jpg",
+   "url": "98/"
   },
   {
    "id": 99,
@@ -1765,7 +1787,16 @@ window.CHALLENGE = {
    "concept": "Coalition politics",
    "skills": "Subset enumeration, bargaining",
    "section": 4,
-   "date": "2027-01-16"
+   "date": "2027-01-16",
+   "built": "2026-10-29",
+   "question": "Which coalitions could govern a given parliament, and which does each theory of coalition formation predict?",
+   "finding": "After Sweden's 2006 election 13 coalitions were minimal winning; the size principle picked two with 176 seats that never formed, while the four-party government of 178 seats had the smallest left-right range, 2.08 points on ParlGov's 0 to 10 scale, and was minimal connected winning.",
+   "limit": "The rules are hypotheses about majority coalitions, not forecasts, and ParlGov's positions are fixed averages of surveys from 1983 to 2006.",
+   "sources": [
+    "ParlGov"
+   ],
+   "img": "img/099.jpg",
+   "url": "99/"
   },
   {
    "id": 100,
