@@ -1805,7 +1805,18 @@ window.CHALLENGE = {
    "concept": "Political ideology",
    "skills": "SVD, NOMINATE-style scaling",
    "section": 4,
-   "date": "2027-01-17"
+   "date": "2027-01-17",
+   "built": "2026-10-29",
+   "question": "What does a map of legislators drawn from their recorded votes actually measure, and does a second method draw the same map?",
+   "finding": "In the House of Commons elected in 2024 the first dimension (63% of the variation in 606 contested divisions) places the median member of every other party below Labour's, with every party of four or more MPs, from the Greens to Reform UK, on the negative side, and only the second (11%) splits the Liberal Democrats, SNP, Greens and Plaid Cymru from the Conservatives and Reform UK; in the 118th US House the first dimension (75%) divides the two parties with no overlap.",
+   "limit": "A vote records the side a member took after whipping and tactics, on the questions that happened to be put, so the axes measure patterns of voting, and calling them left and right is an interpretation.",
+   "sources": [
+    "UK Parliament Commons Votes API",
+    "Clerk of the US House of Representatives",
+    "congress-legislators"
+   ],
+   "img": "img/100.jpg",
+   "url": "100/"
   },
   {
    "id": 101,
@@ -1814,7 +1825,18 @@ window.CHALLENGE = {
    "concept": "Party discipline",
    "skills": "Network analysis",
    "section": 4,
-   "date": "2027-01-18"
+   "date": "2027-01-18",
+   "built": "2026-10-29",
+   "question": "Who votes with whom in a legislature, how tightly does each party hold together, and who bridges the groups?",
+   "finding": "In the 118th US House the Democrats voted more cohesively than the Republicans (Rice index 0.917 against 0.801) and from 65% agreement no link joins the two parties; in the Commons elected in 2024 the member with the highest betweenness (the top bridge) changes with the threshold, from the Green Party's Ellie Chowns at 60% to the SDLP's Colum Eastwood at 75% and the Conservative David Mundell at 90%.",
+   "limit": "Agreement records only that two members took the same side, for whatever reason, and who counts as a bridge depends heavily on the threshold chosen for a link.",
+   "sources": [
+    "UK Parliament Commons Votes API",
+    "Clerk of the US House of Representatives",
+    "congress-legislators"
+   ],
+   "img": "img/101.jpg",
+   "url": "101/"
   },
   {
    "id": 102,
@@ -1832,7 +1854,17 @@ window.CHALLENGE = {
    "concept": "Political agenda",
    "skills": "Topic modelling",
    "section": 4,
-   "date": "2027-01-20"
+   "date": "2027-01-20",
+   "built": "2026-10-29",
+   "question": "How often, and in what words, does each party talk about a subject in the House of Commons?",
+   "finding": "In 2025 Conservative MPs said \"tax\" 11.8 times per 10,000 words they spoke, four times Labour MPs' rate of 2.9, and the topic model, in the fit used, gives its tax and budget topic 16.5% of Conservative words against 7.5% of Labour's; the SNP said \"child poverty\" 4.4 times per 10,000 words, nearly four times Labour's 1.1.",
+   "limit": "Words in the chamber follow the business of the day, and the government answers every question put to it, so a party's words measure its place in the debate as much as its priorities.",
+   "sources": [
+    "Hansard (UK Parliament)",
+    "UK Parliament Members API"
+   ],
+   "img": "img/103.jpg",
+   "url": "103/"
   },
   {
    "id": 104,
