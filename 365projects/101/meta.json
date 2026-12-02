@@ -1,0 +1,7 @@
+{
+  "question": "Who votes with whom in a legislature, how tightly does each party hold together, and who bridges the groups?",
+  "finding": "In the 118th US House the Democrats voted more cohesively than the Republicans (Rice index 0.917 against 0.801) and from 65% agreement no link joins the two parties; in the Commons elected in 2024 the member with the highest betweenness (the top bridge) changes with the threshold, from the Green Party's Ellie Chowns at 60% to the SDLP's Colum Eastwood at 75% and the Conservative David Mundell at 90%.",
+  "limit": "Agreement records only that two members took the same side, for whatever reason, and who counts as a bridge depends heavily on the threshold chosen for a link.",
+  "sources": ["UK Parliament Commons Votes API", "Clerk of the US House of Representatives", "congress-legislators"],
+  "built": "2026-10-29"
+}

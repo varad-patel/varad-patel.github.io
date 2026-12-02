@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parliament Voting Network · 365 projects</title>
+  <meta name="description" content="Search a member of the House of Commons or the US House and see who they vote with most and least, how cohesive each party is, and who bridges the groups in a network of agreement, with the threshold that defines a link left to you.">
+  <link rel="preload" href="../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    .d101-jump { gap: 2px 16px; }
+    .d101-jump a { padding: 6px 0; }
+    @media (min-width: 861px) { .d101-jump { display: none; } }
+    .d101-msg { font-size: 0.85rem; line-height: 1.4; overflow-wrap: anywhere; }
+    .d101-msg:empty { display: none; }
+    .d101-matches { gap: 6px 8px; }
+    .d101-matches:empty { display: none; }
+    .d101-matches .btn { white-space: normal; text-align: left; overflow-wrap: anywhere; }
+    .d101-progress { min-height: 1.4em; }
+    .d101-member { display: grid; gap: 12px; scroll-margin-top: 12px; }
+    .d101-member .panel h3 { font-size: 1rem; overflow-wrap: anywhere; }
+    .d101-member .panel h3:focus { outline: none; }
+    .d101-member .panel p { margin-top: 6px; }
+    .d101-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px 20px; align-items: start; }
+    .d101-part { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding-top: 22px; margin-top: 22px; border-top: 1px solid var(--rule); scroll-margin-top: 12px; }
+    .tool .d101-part > h2 { font-size: 1.08rem; }
+    .d101-net { width: 100%; background: #fff; border: 1px solid var(--grid); }
+    .d101-net svg { display: block; width: 100%; height: auto; max-height: 70vh; }
+    .d101-node { cursor: pointer; }
+    .d101-node:focus { outline: none; }
+    .d101-node:focus-visible, .d101-node:hover { stroke: var(--focus); stroke-width: 3px; }
+    .d101-legend i.dot { border-radius: 50%; }
+    .d101-legend i.d101-line { width: 18px; height: 0; border-radius: 0; border-top: 2px solid #9aa7b4; background: none; }
+    .d101-legend i.d101-line.d101-own { border-top-color: #16233b; }
+    .d101-info { min-height: 2.6em; overflow-wrap: anywhere; }
+    .d101-all summary { cursor: pointer; font-weight: 600; font-size: 0.92rem; width: fit-content; padding: 2px 0; }
+    .d101-all[open] summary { margin-bottom: 8px; }
+    .stat .v { font-size: 1.3rem; overflow-wrap: anywhere; }
+    .tool .stat, .tool .stat .n, .tool .hint { overflow-wrap: anywhere; }
+    .d101-rt th .btn { white-space: normal; text-align: left; overflow-wrap: anywhere; font-weight: 600; }
+    tr.d101-here th, tr.d101-here td { background: #eef3f7; }
+    /* Tables: columns when there is room, one short labelled list per row when their own box is narrower. */
+    .d101-rt-box { container-type: inline-size; min-width: 0; }
+    .tbl.d101-rt th, .tbl.d101-rt td { white-space: normal; overflow-wrap: anywhere; vertical-align: top; }
+    .tbl.d101-rt thead th { overflow-wrap: normal; }
+    .tbl.d101-rt td.num { overflow-wrap: normal; white-space: nowrap; }
+    .d101-rt caption { font-weight: 600; font-size: 0.86rem; color: var(--slate); text-align: left; }
+    @container (max-width: 640px) {
+      .d101-rt:not(.d101-small), .d101-rt:not(.d101-small) tbody, .d101-rt:not(.d101-small) tr, .d101-rt:not(.d101-small) th, .d101-rt:not(.d101-small) td, .d101-rt:not(.d101-small) caption { display: block; }
+      .d101-rt:not(.d101-small) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .d101-rt:not(.d101-small) tr { padding: 8px 0; border-bottom: 1px solid var(--grid); }
+      .d101-rt:not(.d101-small) tbody th[scope="row"], .d101-rt:not(.d101-small) td { border: 0; padding: 1px 0; }
+      .d101-rt:not(.d101-small) td { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 14px; text-align: right; white-space: normal; }
+      .d101-rt:not(.d101-small) td::before { content: attr(data-label); color: var(--slate); text-align: left; margin-right: auto; }
+    }
+    /* The two short lists beside the member keep their columns down to a narrower box. */
+    .d101-small th .btn { font-size: 0.8rem; }
+    .tbl.d101-small th, .tbl.d101-small td { font-size: 0.82rem; padding-left: 4px; padding-right: 4px; }
+    @container (max-width: 250px) {
+      .d101-small, .d101-small tbody, .d101-small tr, .d101-small th, .d101-small td, .d101-small caption { display: block; }
+      .d101-small thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .d101-small tr { padding: 8px 0; border-bottom: 1px solid var(--grid); }
+      .d101-small tbody th[scope="row"], .d101-small td { border: 0; padding: 1px 0; }
+      .d101-small td { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 14px; text-align: right; }
+      .d101-small td::before { content: attr(data-label); color: var(--slate); text-align: left; margin-right: auto; }
+    }
+    .p-sec .eq { white-space: normal; }
+    .p-sec .refs li { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body class="proj" data-day="101">
+  <main class="wrap">
+    <header class="p-head">
+      <h1>Parliament Voting Network</h1>
+      <p class="lede">Search a member of the House of Commons or the US House and see who they vote with most and least, how tightly each party votes together, and who links the groups when members who usually agree are joined into a network.</p>
+    </header>
+
+    <section class="tool" id="app" aria-label="Parliament voting network">
+      <noscript><p>This tool needs JavaScript to run.</p></noscript>
+    </section>
+
+    <section class="p-sec finding">
+      <h2>One finding</h2>
+      <p>Choose the US House, 118th Congress: the Democrats voted more cohesively than the Republicans (Rice index 0.917 against 0.801; every member voting on one side on 55% of contested roll calls against 35%), and from a threshold of 65% agreement there is no link between the two parties, so the network falls apart into them (from 90%, a few members are cut off from their own party too). In the Commons elected in 2024, which the page opens on, the network stays connected up to 90%, but who bridges it depends on the threshold: the member with the highest betweenness is the Green Party's Ellie Chowns at 60%, the SDLP's Colum Eastwood at 75% and 80%, and the Conservative David Mundell at 90%.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>The idea</h2>
+      <p>A party in a legislature is a group of people who mostly vote together, and how often they do is a measure of party discipline. Stuart Rice proposed the simplest measure in 1925: on each vote, the gap between the shares of a group voting yes and no. A party that always votes as one scores 1; one that splits down the middle scores 0. On this page's data the main Westminster parties, whipped and bound to the government or the opposition, score between 0.97 and 1; the two parties in the 118th US House score 0.80 and 0.92.</p>
+      <p>The same votes can be read as a network. Join every pair of members who agree on at least some share of the votes they both cast, and parties appear as dense clusters. The interesting members are those who sit between clusters: in network terms, those through whom many of the shortest paths between other members run. Linton Freeman defined this betweenness in 1977. Clio Andris and colleagues (2015) drew such networks for the US House and reported that partisanship, measured as the lack of cross-party agreement, had been "increasing exponentially for over 60 years".</p>
+      <p>Every such network depends on one choice: how much agreement counts as a link. Andris and colleagues set it where the counts for same-party and cross-party pairs cross. This page leaves it to the visitor and shows, threshold by threshold, how much the answer to "who bridges the parties" depends on it. That is the main thing to take away: a member called a bridge at one threshold may be nobody's bridge at the next.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>How it works</h2>
+      <h3>The votes</h3>
+      <p>The same votes as day 100: every contested division of the House of Commons from the start of the 2024 Parliament to 27 October 2026 (606 of 620), and every contested roll call of the 118th US House (1,100 of 1,241). A vote counts as contested when the smaller side has at least 2.5% of the yes and no votes. A member counts only with at least 20 votes in the chosen period. The delegates and the Resident Commissioner, who may vote only in the Committee of the Whole, are left out of the US House.</p>
+      <h3>Agreement</h3>
+      <p>For members <var>i</var> and <var>k</var>, over the votes both cast,</p>
+      <p class="eq"><var>A</var><sub><var>ik</var></sub> = (votes where both said yes + votes where both said no) / (votes both cast).</p>
+      <p>A pair sharing fewer than 20 votes is not compared. Absence, abstention, telling and voting in both Commons lobbies count as not voting. The member panel lists the ten members each member agrees with most and least often, with the number of shared votes.</p>
+      <h3>Party cohesion</h3>
+      <p>On a vote where <var>Y</var> of a party's members say yes and <var>N</var> say no, Rice's index is |<var>Y</var> − <var>N</var>| / (<var>Y</var> + <var>N</var>). The table averages it over the votes on which at least two members of the party voted, counting each member under the party they voted under on that day, and gives the share of those votes on which no member broke ranks and the mean agreement <var>A</var><sub><var>ik</var></sub> over pairs of the party's members. A member's loyalty is the share of their votes cast on the side of their party's majority, over votes where that majority is not a tie.</p>
+      <h3>The network and betweenness</h3>
+      <p>Members <var>i</var> and <var>k</var> are linked when <var>A</var><sub><var>ik</var></sub> ≥ <var>t</var>, the threshold. The links are unweighted and undirected. For each member <var>v</var>, betweenness is</p>
+      <p class="eq"><var>B</var>(<var>v</var>) = [ Σ<sub><var>s</var> &lt; <var>u</var>, both ≠ <var>v</var></sub> <var>σ</var><sub><var>su</var></sub>(<var>v</var>) / <var>σ</var><sub><var>su</var></sub> ] / [ (<var>n</var> − 1)(<var>n</var> − 2) / 2 ],</p>
+      <p>where <var>σ</var><sub><var>su</var></sub> is the number of shortest paths between <var>s</var> and <var>u</var> and <var>σ</var><sub><var>su</var></sub>(<var>v</var>) the number that pass through <var>v</var>. It is the share of pairs of other members whose shortest connections run through <var>v</var>: 0 for a member on no such path, 1 for the centre of a star. Pairs in different groups have no path and add nothing. The tool computes it exactly with Brandes' algorithm (2001): a breadth-first search from every member counts shortest paths, then a pass back from the furthest members adds up each one's share. The tests check it against hand-worked graphs and against counting every shortest path directly. Members in the same position in the network can share a score exactly (in a party cluster cut off from the rest, dozens often do); they then share a rank, marked "=", and when several share the highest score the page names none of them as the top bridge.</p>
+      <h3>How much the threshold matters</h3>
+      <p>The tool builds the network at every threshold from 50% to 95% in steps of 5 points. For each it reports the links, the number of separate groups (connected components), how many of the ten leading bridges at the chosen threshold are still in the top ten, and Spearman's correlation between the two thresholds' betweenness for all members. The chart follows the chosen threshold's five leading bridges across all ten.</p>
+      <h3>The drawing</h3>
+      <p>Members are placed by classical scaling (Torgerson 1952): the two leading eigenvectors of the double-centred agreement matrix <var>J</var><var>A</var><var>J</var>, by power iteration, so members who vote alike sit close together. Pairs who share too few votes take the average agreement for this purpose only; the layout enters no result. Links between parties and the selected member's links are drawn; links inside a party, tens of thousands in the larger parties, are counted but not drawn. The table under the drawing carries the same information for every member.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>What this cannot tell you</h2>
+      <ul>
+        <li><strong>Why members vote together.</strong> Agreement records the same side, for any reason: conviction, the whip, a deal or a shared constituency interest. Two members of different parties who agree often may never have spoken.</li>
+        <li><strong>Who a "bridge" really is.</strong> Betweenness depends on the threshold, and a small party whose members agree moderately with two blocs can carry most shortest paths at one threshold and none at the next. The comparison of thresholds shows how fragile each name is.</li>
+        <li><strong>Influence.</strong> Lying between groups in a network of votes is not the same as brokering deals between them. Nothing here measures negotiation, which mostly happens off the record.</li>
+        <li><strong>Absences.</strong> A member who votes rarely, or only on certain business (a senior minister, or a member who arrived at a by-election), is compared on fewer and unusual votes. The number of shared votes is shown beside every agreement.</li>
+        <li><strong>The weight of a vote.</strong> A procedural vote and a vote on a budget count the same. Near-unanimous votes are dropped, but the rest are not weighed by importance.</li>
+        <li><strong>Independents as a group.</strong> "Independent" is how the record lists members without a party. Their low cohesion is a property of the label, not of a party.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Improvements and extensions</h2>
+      <ul>
+        <li>Weight links by agreement instead of cutting at a threshold, and use weighted betweenness or a community-detection method such as modularity to find groups without choosing one.</li>
+        <li>Set the threshold as Andris and colleagues do, where same-party and cross-party agreement distributions cross, and compare.</li>
+        <li>Follow cohesion and bridges month by month, to see when a party's rebels peeled away.</li>
+        <li>Separate free votes, government bills and opposition days in the Commons, where whipping differs.</li>
+        <li>Add the agreement index of Hix, Noury and Roland, which counts abstention as a third option, for parliaments where abstaining is a formal vote.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Data and sources</h2>
+      <ul class="refs">
+        <li>UK Parliament, Commons Votes API (<a href="https://commonsvotes-api.parliament.uk/" target="_blank" rel="noopener">commonsvotes-api.parliament.uk</a>): every division from 4 July 2024 to 27 October 2026, with the lists of names. Contains Parliamentary information licensed under the <a href="https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/" target="_blank" rel="noopener">Open Parliament Licence v3.0</a>. Retrieved 2 December 2026. Changed here: near-unanimous divisions are dropped; tellers and members listed in both lobbies count as not voting; titles are shortened; the votes are packed into <code>365projects/data/rollcalls.js</code> by <code>scripts/data/rollcalls.mjs</code>.</li>
+        <li>Clerk of the US House of Representatives, roll call votes of 2023 and 2024 (<a href="https://clerk.house.gov/Votes" target="_blank" rel="noopener">clerk.house.gov/Votes</a>), a work of the US government in the public domain. Full names and districts from the @unitedstates congress-legislators project (<a href="https://github.com/unitedstates/congress-legislators" target="_blank" rel="noopener">github.com/unitedstates/congress-legislators</a>), dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>. Retrieved 2 December 2026. Changed here: quorum calls, elections of the Speaker and near-unanimous roll calls are dropped, and so are the votes of the delegates and the Resident Commissioner.</li>
+        <li>Rice, S. A. (1925). The behavior of legislative groups: a method of measurement. <em>Political Science Quarterly</em>, 40(1), 60-72.</li>
+        <li>Freeman, L. C. (1977). A set of measures of centrality based on betweenness. <em>Sociometry</em>, 40(1).</li>
+        <li>Brandes, U. (2001). A faster algorithm for betweenness centrality. <em>Journal of Mathematical Sociology</em>, 25(2), 163-177.</li>
+        <li>Andris, C., Lee, D., Hamilton, M. J., Martino, M., Gunning, C. E., and Selden, J. A. (2015). The rise of partisanship and super-cooperators in the U.S. House of Representatives. <em>PLOS ONE</em>, 10(4), e0123507.</li>
+        <li>Torgerson, W. S. (1952). Multidimensional scaling: I. Theory and method. <em>Psychometrika</em>, 17(4), 401-419.</li>
+        <li>Hix, S., Noury, A., and Roland, G. (2005). Power to the parties: cohesion and competition in the European Parliament, 1979-2001. <em>British Journal of Political Science</em>, 35(2), 209-234.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../challenge-data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
