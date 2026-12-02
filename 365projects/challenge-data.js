@@ -1705,7 +1705,14 @@ window.CHALLENGE = {
    "concept": "Party competition",
    "skills": "Spatial voting model",
    "section": 4,
-   "date": "2027-01-12"
+   "date": "2027-01-12",
+   "built": "2026-10-29",
+   "question": "Where does competition drive parties that chase votes, and what pulls them apart or leaves them nowhere to settle?",
+   "finding": "With 101 voters spread evenly from 0 to 100, two vote-seeking parties have one equilibrium, both at the median 50; if a third party can enter after them, the only equilibrium puts them at 25 and 75, as Palfrey (1984) found, each expecting 38 votes to the newcomer's 25.",
+   "limit": "Parties here care only about votes and voters vote sincerely for the nearest party on one or two issues, with positions limited to whole numbers.",
+   "sources": [],
+   "img": "img/095.jpg",
+   "url": "95/"
   },
   {
    "id": 96,
@@ -1714,7 +1721,17 @@ window.CHALLENGE = {
    "concept": "Electoral fairness",
    "skills": "Computational geometry",
    "section": 4,
-   "date": "2027-01-13"
+   "date": "2027-01-13",
+   "built": "2026-10-29",
+   "question": "How compact are a state's congressional districts, how much does that depend on how their boundaries are drawn, and what do the main partisan measures say about the 2022 result?",
+   "finding": "Maryland's 1st district has a Polsby-Popper score of 0.355 on its legal TIGER/Line boundary but 0.055, 0.096 and 0.195 on the Census Bureau's shoreline at 1:500,000, 1:5,000,000 and 1:20,000,000, while its Reock score stays between 0.271 and 0.343.",
+   "limit": "Compactness and partisan measures describe shapes and vote distributions; none of them shows intent, and both can be produced by geography alone.",
+   "sources": [
+    "US Census Bureau",
+    "Federal Election Commission"
+   ],
+   "img": "img/096.jpg",
+   "url": "96/"
   },
   {
    "id": 97,
@@ -1723,7 +1740,14 @@ window.CHALLENGE = {
    "concept": "Electoral fairness",
    "skills": "MCMC sampling",
    "section": 4,
-   "date": "2027-01-14"
+   "date": "2027-01-14",
+   "built": "2026-10-29",
+   "question": "How does a district map rank against random maps drawn under the same rules, and how much does that ranking depend on how the random maps are drawn?",
+   "finding": "With the corner-city votes (seed 1) six column districts give party A 3 of 6 seats; 24.9% of all 451,206 valid maps do as well, but only 6.6% under the spanning tree distribution that ReCom approximately samples.",
+   "limit": "An ensemble ranks a map against one chosen distribution of alternatives; the grid has equal populations and none of the legal constraints of real maps.",
+   "sources": [],
+   "img": "img/097.jpg",
+   "url": "97/"
   },
   {
    "id": 98,
