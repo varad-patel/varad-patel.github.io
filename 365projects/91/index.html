@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strategic Voting and Spoiler Effect · 365 projects</title>
+  <meta name="description" content="Set the voters' sincere rankings and see, under six counting rules, when a losing candidate spoils the result by standing and when a group of voters gains by voting insincerely.">
+  <link rel="preload" href="../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    .d91-jump { gap: 2px 16px; }
+    .d91-jump a { padding: 6px 0; }
+    .d91-examples { gap: 6px 8px; }
+    .d91-examples .btn { white-space: normal; text-align: left; }
+    .d91-about { padding: 8px 12px; background: #fff; border: 1px solid var(--grid); overflow-wrap: anywhere; }
+    .d91-msg { font-size: 0.82rem; line-height: 1.4; }
+    .d91-msg:empty { display: none; }
+    .d91-msg ul { margin: 6px 0 0; padding-left: 1.2em; }
+    .d91-msg li { overflow-wrap: anywhere; }
+    .tool textarea { overflow-wrap: anywhere; }
+    .d91-gen { display: grid; gap: 12px; }
+    .tool .d91-gen > h2, .tool .d91-detail h2 { font-size: 1.08rem; margin: 0; }
+    .tool .d91-detail h3 { font-size: 0.95rem; margin: 14px 0 4px; }
+    .d91-line { width: 100%; height: auto; max-height: 90px; display: block; }
+    .d91-summary { font-size: 1rem; line-height: 1.5; }
+    .d91-progress:empty { display: none; }
+    #d91-results, #d91-detail { scroll-margin-top: 12px; }
+    .d91-focus { max-width: 320px; }
+    .d91-list { margin: 4px 0 0; padding-left: 1.2em; font-size: 0.9rem; line-height: 1.5; }
+    .d91-list li + li { margin-top: 8px; }
+    .d91-list li, .d91-rt td { overflow-wrap: anywhere; }
+    .d91-details { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .d91-more summary { cursor: pointer; font-weight: 600; font-size: 0.92rem; width: fit-content; padding: 2px 0; }
+    .d91-more[open] summary { margin-bottom: 8px; }
+    .d91-more-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .tbl.d91-fit th, .tbl.d91-fit td { white-space: nowrap; }
+    .d91-stacked, .d91-stacked tbody, .d91-stacked tr, .d91-stacked th, .d91-stacked td, .d91-stacked caption { display: block; }
+    .d91-stacked thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .d91-stacked tr { padding: 6px 0; border-bottom: 1px solid var(--grid); }
+    .tbl.d91-stacked th[scope="row"], .tbl.d91-stacked td { border: 0; padding: 1px 0; white-space: normal; }
+    .tbl.d91-stacked td { display: flex; justify-content: flex-end; gap: 0 14px; text-align: right; }
+    .d91-stacked td::before { content: attr(data-label); color: var(--slate); text-align: left; margin-right: auto; font-weight: 400; }
+    .tbl.d91-stacked td.d91-self { display: none; }
+    .d91-matrix caption, .d91-rt caption { font-weight: 600; font-size: 0.86rem; color: var(--slate); }
+    .d91-win { font-weight: 650; }
+    .tbl th[scope="row"] { font-weight: 600; border-bottom: 1px solid var(--grid); white-space: normal; }
+    /* The summary table: five columns when there is room; when its own box is narrower, each rule becomes a short list. */
+    .tbl.d91-rt th, .tbl.d91-rt td { white-space: normal; vertical-align: top; }
+    .d91-rt-box { container-type: inline-size; }
+    @container (max-width: 640px) {
+      .d91-rt, .d91-rt tbody, .d91-rt tr, .d91-rt th, .d91-rt td, .d91-rt caption { display: block; }
+      .d91-rt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .d91-rt tr { padding: 8px 0; border-bottom: 1px solid var(--grid); }
+      .d91-rt th[scope="row"], .d91-rt td { border: 0; padding: 1px 0; text-align: left; }
+      .d91-rt td::before { content: attr(data-label) ": "; color: var(--slate); font-weight: 400; }
+    }
+    .p-sec .eq { white-space: normal; }
+    .p-sec .refs li { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body class="proj" data-day="91">
+  <main class="wrap">
+    <header class="p-head">
+      <h1>Strategic Voting and Spoiler Effect</h1>
+      <p class="lede">A candidate who cannot win can still decide who does, and voters who rank honestly can sometimes do better by not doing so. Set the voters' sincere rankings and see, under six counting rules, which losing candidates spoil the result and which groups of voters gain by voting insincerely.</p>
+    </header>
+
+    <section class="tool" id="app" aria-label="Spoiler and strategic voting explorer">
+      <noscript><p>This tool needs JavaScript to run.</p></noscript>
+    </section>
+
+    <section class="p-sec finding">
+      <h2>One finding</h2>
+      <p>On the profile the page opens with (45 voters A &gt; B &gt; C, 40 B &gt; C &gt; A, 15 C &gt; B &gt; A), plurality elects A although 55 of the 100 voters prefer B to A. C is a spoiler: struck off every ballot, C's voters move to B and B wins 55 to 45. Six of C's fifteen voters casting B &gt; C &gt; A instead are enough to elect B; five only tie. The other five rules all elect B, who beats both rivals head to head, and none of them has a spoiler here. On the centre squeeze (the second example) instant runoff elects C, A is a spoiler, and two of A's 35 voters ranking B first save B from elimination and make B the winner.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>The idea</h2>
+      <p>Most elections assume that people vote for whom they like best. Two things spoil that picture. The first is the <strong>spoiler effect</strong>: a candidate with no chance of winning changes the result simply by standing, usually by drawing first preferences from a rival they resemble. The second is <strong>strategic voting</strong>: voters who know roughly how others will vote cast a ballot that is not their sincere ranking, because doing so elects someone they like more. Under plurality the two go together: a voter whose favourite trails and splits the vote can often do better by backing a front-runner instead.</p>
+      <p>The question of whether some counting rule escapes both problems has a precise answer. Gibbard (1973) and Satterthwaite (1975) proved that every rule that picks one winner from three or more possibilities, other than a dictatorship, can be gamed: at some profile some voter gains by misreporting. The spoiler effect is a failure of a different property, that removing a losing candidate should leave the winner alone. Rules that elect the candidate who beats every other head to head (a Condorcet winner) pass that test whenever such a candidate exists, but Condorcet's own paradox shows that sometimes none does.</p>
+      <p>So the useful questions are not "which rule is immune" but "at this profile, under this rule, who can spoil and who can gain, and how many voters would it take". The tool answers them by brute force: it strikes each losing candidate off every ballot, and it searches the ballots a group of like-minded voters could cast instead.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>How it works</h2>
+      <h3>The ballots</h3>
+      <p>Each line of the profile is a group of voters with the same sincere ranking: a count, a colon, then all the candidates from first to last, for example <code>12: B &gt; A &gt; C</code>. Lines with the same ranking are counted as one group. Three or four candidates, up to 40 lines and up to 1,000 voters, so that the search below stays quick. Every ranking is strict and complete.</p>
+      <h3>The six rules</h3>
+      <p>The rules and their code are day 89's, which tests them against the Stanford Encyclopedia's worked examples: plurality (most first preferences), the two-round runoff (a majority of first preferences wins at once; otherwise the top two meet head to head), instant runoff (eliminate the candidate with fewest first preferences until someone has more than half), the Borda count (<var>n</var> − 1 points for a first place down to 0 for last), Copeland (head-to-head wins minus losses) and Schulze (the strongest chains of head-to-head wins). No tie is broken by an arbitrary rule: a rule that cannot separate candidates names all of them, and instant runoff follows every way a tie for last place could be broken.</p>
+      <h3>Spoilers, defined</h3>
+      <p>Write <var>W</var>(<var>P</var>) for the set of winners a rule gives at profile <var>P</var>, and <var>P</var> − <var>x</var> for the same voters with candidate <var>x</var> struck off every ballot, each voter keeping their order of the rest. Then</p>
+      <p class="eq"><var>x</var> is a spoiler at <var>P</var> &nbsp;if and only if&nbsp; <var>x</var> ∉ <var>W</var>(<var>P</var>) &nbsp;and&nbsp; <var>W</var>(<var>P</var> − <var>x</var>) ≠ <var>W</var>(<var>P</var>).</p>
+      <p>In words: <var>x</var> does not win, yet whether <var>x</var> stands changes who does. The sets are compared whole, so a change from a tie to a single winner, or the reverse, counts: in Pacuit's Borda example, striking B turns C's win into a tie between A and C, so B is a spoiler there although no voter gains or loses for certain. Read the other way, it is the "third candidate" question: start from the race without <var>x</var>, add <var>x</var>, and see whether the winner changes. With three candidates the race without <var>x</var> has two candidates, and every one of the six rules then reduces to majority rule, so <var>x</var> is a spoiler exactly when the three-way result differs from the head-to-head result between the other two.</p>
+      <p>Two consequences can be checked on the page. Under plurality a candidate whom nobody ranks first is never a spoiler, because striking them changes no first-preference count. And a rule that always elects the Condorcet winner, as Copeland and Schulze do, has no spoiler whenever a Condorcet winner exists: if <var>w</var> beats every rival head to head, striking another candidate leaves each of those contests untouched, so <var>w</var> still beats everyone left and is still elected. Condorcet rules can only be spoiled when majorities go round in a circle, as in the fourth example.</p>
+      <h3>Who gains and who loses</h3>
+      <p>Results are compared voter by voter, using sincere rankings. A voter prefers result <var>W</var>′ to result <var>W</var> when every candidate in <var>W</var>′ is ranked above every candidate in <var>W</var>, so that however a tie were broken they would be better off. Every change of result therefore splits the voters into those who gain, those who lose, and (only when ties are involved) those for whom neither result is wholly better. For a spoiler <var>x</var>, the voters who prefer <var>W</var>(<var>P</var> − <var>x</var>) to <var>W</var>(<var>P</var>) are the ones <var>x</var>'s candidacy costs.</p>
+      <h3>Voting insincerely: one group acting alone</h3>
+      <p>For each rule and each group, the tool asks whether some or all of the group's voters can cast another ranking, everyone else voting sincerely, so that the result becomes one every voter in the group prefers. It tries every other ranking (3! − 1 = 5 with three candidates, 4! − 1 = 23 with four), and for each the number of switching voters from 1 up to the whole group, so for a group of <var>k</var> voters it runs the rule at most (<var>n</var>! − 1) × <var>k</var> times. It reports the fewest voters that work; among equally few, the ranking that swaps the fewest pairs of the group's sincere ranking (moving a second choice to the top is one swap), then the earliest alphabetically. Within that space the search is exhaustive, so "No" means that no group can gain by any number of its members casting any single other ranking.</p>
+      <h3>Voting insincerely: a coalition</h3>
+      <p>Voters with different rankings can share an interest. For each candidate <var>y</var> who does not win, the coalition is every voter who ranks <var>y</var> above every current winner. The tool tries every ranking that the whole coalition could cast together, rankings with <var>y</var> first before the others, and reports the first that gives a result every member prefers. Coalitions that split across several rankings are not searched, so "No" here is weaker: it says only that no single shared ranking works.</p>
+      <h3>Voters on a line</h3>
+      <p>The line model puts 100 voters at 0.5, 1.5, …, 99.5 on a scale from 0 to 100 and the candidates at even positions chosen with the sliders; each voter ranks the candidates from nearest to furthest. Because a voter sits half-way between two integers and two candidates' midpoint is a whole number, no voter is ever exactly as close to one candidate as to another. Preferences built this way are single-peaked. On this line a candidate beats another head to head exactly when they stand nearer 50, the middle of the voters, so majorities never go round in a circle; two candidates equally far from 50 tie. Black (1948) proved the general version: with single-peaked preferences and an odd number of voters, the favourite of the median voter beats every other candidate.</p>
+      <h3>The theorem behind it</h3>
+      <p>As List states it in the Stanford Encyclopedia, the Gibbard-Satterthwaite theorem says there is no social choice rule satisfying all of: <em>universal domain</em> (it accepts every profile of individual preference orderings), <em>non-dictatorship</em> (no individual's top choice among the possible winners always wins), the <em>range constraint</em> (at least three different alternatives can win), <em>resoluteness</em> (it always names exactly one winner) and <em>strategy-proofness</em> (no individual can ever obtain a winner they strictly prefer by submitting a false preference ordering). The six rules here name several winners when they tie, so they sit just outside the theorem's letter, and the tool searches groups rather than single voters (a group of one voter is a single voter). The theorem guarantees only that a manipulable profile exists somewhere; the tool shows whether this profile is one.</p>
+      <p>Finding a manipulation can be hard in general. Conitzer, Sandholm and Lang (2007) note, however, that when the number of candidates is a small constant and voters carry equal weight, simple manipulation problems cannot be computationally hard; the brute force here, exponential only in the number of candidates, is an instance of that.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>What this cannot tell you</h2>
+      <ul>
+        <li><strong>Whether voters could pull it off.</strong> The search assumes the manipulating voters know every other ballot exactly and that everyone else votes sincerely. Real voters have polls, not profiles, and others may react: a manipulation can invite a counter-manipulation, which the tool does not follow.</li>
+        <li><strong>That a rule is safe at this profile.</strong> "No" for one group means no group can gain alone with a single other ranking. Several groups acting together, or a coalition split across different rankings, are searched only in the narrow form described above, so a rule with no manipulation found may still be manipulable here.</li>
+        <li><strong>What happens when a candidate really withdraws.</strong> The spoiler test strikes a candidate and keeps every other preference fixed. A real withdrawal changes turnout, campaigning and sometimes the voters' views of the rest.</li>
+        <li><strong>Anything about real elections.</strong> The examples and the line model are made up. Whether a real third candidate changed a real result depends on how that candidate's voters ranked the others, which ballots under plurality do not record.</li>
+        <li><strong>Large electorates or many candidates.</strong> The limits of 1,000 voters and four candidates keep the exhaustive search to a fraction of a second; with more candidates the number of rankings to try grows as <var>n</var>!.</li>
+        <li><strong>Which rule is best.</strong> A rule with fewer spoilers may be easier to game in another way. The tool shows the trade-offs at one profile; it does not weigh them.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Improvements and extensions</h2>
+      <ul>
+        <li>Let coalitions split across several rankings, which turns the search into a small integer programme per rule, and report the smallest coalition that can elect each candidate.</li>
+        <li>Play the manipulations forward: let the group that gains switch, then search again from the new ballots for a group that gains by answering, and see whether the voters settle or cycle.</li>
+        <li>Add approval voting. With fixed approval ballots, striking a losing candidate never changes the others' approval counts, so it has no spoilers in the sense used here, but the voters' choice of where to draw the line is itself strategic.</li>
+        <li>Draw many random electorates, as day 89 does, and count how often each rule has a spoiler or a manipulable group as the number of voters and candidates grows.</li>
+        <li>Move the line model into two dimensions, where majorities can cycle and Condorcet rules get spoilers too.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Sources</h2>
+      <ul class="refs">
+        <li>Pacuit, E. Voting methods. In E. N. Zalta (ed.), <em>The Stanford Encyclopedia of Philosophy</em>, first published 2011, substantive revision 24 June 2019. The Borda example is from its section 4.1.</li>
+        <li>List, C. Social choice theory. <em>The Stanford Encyclopedia of Philosophy</em>, first published 2013, substantive revision 14 October 2022. Section 3.5 states the Gibbard-Satterthwaite theorem in the form used above.</li>
+        <li>Gibbard, A. (1973). Manipulation of voting schemes: a general result. <em>Econometrica</em>, 41(4), 587-601.</li>
+        <li>Satterthwaite, M. A. (1975). Strategy-proofness and Arrow's conditions: existence and correspondence theorems for voting procedures and social welfare functions. <em>Journal of Economic Theory</em>, 10(2), 187-217.</li>
+        <li>Black, D. (1948). On the rationale of group decision-making. <em>Journal of Political Economy</em>, 56(1), 23-34.</li>
+        <li>Conitzer, V., Sandholm, T., and Lang, J. (2007). When are elections with few candidates hard to manipulate? <em>Journal of the ACM</em>, 54(3), article 14.</li>
+        <li>Schulze, M. (2011). A new monotonic, clone-independent, reversal symmetric, and Condorcet-consistent single-winner election method. <em>Social Choice and Welfare</em>, 36(2), 267-303.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../challenge-data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

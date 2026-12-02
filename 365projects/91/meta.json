@@ -1,0 +1,7 @@
+{
+  "question": "When does a losing candidate decide an election just by standing, and when can a group of voters get a better result by not voting for whom they really prefer?",
+  "finding": "With 45 voters A > B > C, 40 B > C > A and 15 C > B > A, plurality elects A although 55 prefer B; without C, B would win, so C is a spoiler, and 6 of C's 15 voters switching to B > C > A elect B, while the other five rules elect B and have no spoiler.",
+  "limit": "The search assumes the manipulating voters know every other ballot and that everyone else votes sincerely, and it tries one group or one shared ranking at a time, so finding nothing does not prove a rule safe at that profile.",
+  "sources": [],
+  "built": "2026-10-29"
+}
