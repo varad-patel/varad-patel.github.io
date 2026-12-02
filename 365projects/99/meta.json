@@ -1,0 +1,7 @@
+{
+  "question": "Which coalitions could govern a given parliament, and which does each theory of coalition formation predict?",
+  "finding": "After Sweden's 2006 election 13 coalitions were minimal winning; the size principle picked two with 176 seats that never formed, while the four-party government of 178 seats had the smallest left-right range, 2.08 points on ParlGov's 0 to 10 scale, and was minimal connected winning.",
+  "limit": "The rules are hypotheses about majority coalitions, not forecasts, and ParlGov's positions are fixed averages of surveys from 1983 to 2006.",
+  "sources": ["ParlGov"],
+  "built": "2026-10-29"
+}

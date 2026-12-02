@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coalition Builder · 365 projects</title>
+  <meta name="description" content="Enter parties' seats and policy positions on one or two dimensions and see every viable coalition: minimal winning, minimum winning, connected and policy-closest, with Gamson's-law shares, checked on three real parliaments.">
+  <link rel="preload" href="../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    .d99-jump { gap: 2px 16px; }
+    .d99-jump a { padding: 6px 0; }
+    .d99-examples { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+    .d99-examples .btn { white-space: normal; text-align: left; }
+    .d99-about { padding: 8px 12px; background: #fff; border: 1px solid var(--grid); font-size: 0.86rem; line-height: 1.45; overflow-wrap: anywhere; }
+    .d99-about p + p { margin-top: 6px; }
+    .d99-dims { display: grid; gap: 6px; }
+    .d99-msgs { display: grid; gap: 8px; }
+    .d99-msgs:empty { display: none; }
+    .d99-msgs ul { margin: 6px 0 0; padding-left: 1.2em; }
+    .d99-msgs li, .d99-stack p, .d99-list li, .d99-stack h3 { overflow-wrap: anywhere; }
+    .d99-msg { font-size: 0.82rem; color: var(--bad); line-height: 1.4; overflow-wrap: anywhere; }
+    .d99-msg:empty { display: none; }
+    .d99-stack { display: grid; gap: 8px; }
+    .d99-stack:empty { display: none; }
+    #d99-selected:focus { outline: none; }
+    #d99-selected:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+    .d99-list { margin: 0; padding-left: 1.2em; line-height: 1.5; }
+    .d99-list li + li { margin-top: 6px; }
+    .d99-progress:empty { display: none; }
+    .d99-part { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding-top: 22px; border-top: 1px solid var(--rule); scroll-margin-top: 12px; }
+    .tool .d99-part > h2 { font-size: 1.08rem; }
+    .d99-sort { max-width: 320px; }
+    #d99-theories, #d99-selected, #d99-list { scroll-margin-top: 12px; }
+    .stat .v { font-size: 1.35rem; }
+    .tool .stat { overflow-wrap: anywhere; }
+    .tool textarea { white-space: pre; overflow-wrap: normal; }
+    .d99-gt th[scope="row"] { font-weight: 600; overflow-wrap: anywhere; }
+    .tbl.d99-gt th, .tbl.d99-gt td { white-space: normal; }
+    .d99-gt caption { font-weight: 600; font-size: 0.86rem; color: var(--slate); }
+    .d99-table-box { min-width: 0; }
+    .tbl.d99-rt th, .tbl.d99-rt td { white-space: nowrap; }
+    .tbl.d99-rt th[scope="row"], .tbl.d99-rt td.d99-tags { white-space: normal; min-width: 10em; overflow-wrap: anywhere; }
+    .tbl.d99-rt th[scope="row"] { font-weight: 600; border-bottom: 1px solid var(--grid); }
+    .d99-rt caption { font-weight: 600; font-size: 0.86rem; color: var(--slate); white-space: normal; }
+    .d99-rt tr.d99-sel th, .d99-rt tr.d99-sel td { background: color-mix(in srgb, var(--c1) 8%, transparent); }
+    .d99-rt .btn { white-space: normal; text-align: left; overflow-wrap: anywhere; max-width: 100%; min-width: 0; }
+    .tool .chart-sub, .tool .chart-title { overflow-wrap: anywhere; }
+    .d99-rt.d99-stacked, .d99-rt.d99-stacked tbody, .d99-rt.d99-stacked tr, .d99-rt.d99-stacked th, .d99-rt.d99-stacked td, .d99-rt.d99-stacked caption { display: block; }
+    .d99-rt.d99-stacked thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .d99-rt.d99-stacked tr { padding: 8px 0; border-bottom: 1px solid var(--grid); }
+    .d99-rt.d99-stacked th[scope="row"], .d99-rt.d99-stacked td { border: 0; padding: 1px 0; white-space: normal; min-width: 0; }
+    .d99-rt.d99-stacked td { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 6px; text-align: right; }
+    .d99-rt.d99-stacked td::before { content: attr(data-label); color: var(--slate); text-align: left; margin-right: auto; }
+    .p-sec .eq { white-space: normal; }
+    .p-sec .refs li { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body class="proj" data-day="99">
+  <main class="wrap">
+    <header class="p-head">
+      <h1>Coalition Builder</h1>
+      <p class="lede">When no party wins a majority, which coalitions can govern, and which are likely? Enter the parties' seats and where they stand, and see every viable coalition sorted by what each theory of coalition formation says should count, with Gamson's law for sharing out the posts.</p>
+    </header>
+
+    <section class="tool" id="app" aria-label="Coalition builder">
+      <noscript><p>This tool needs JavaScript to run.</p></noscript>
+    </section>
+
+    <section class="p-sec finding">
+      <h2>One finding</h2>
+      <p>After Sweden's election of 2006, 13 coalitions of the Riksdag's seven parties were minimal winning, and the size principle picked two of them with 176 seats, neither of which formed. The government that did form, the Moderates, Centre Party, Liberal People's Party and Christian Democrats with 178 seats, is the minimal winning coalition with the smallest left-right range, 2.08 points on ParlGov's 0 to 10 scale, and it is minimal connected winning (the page opens on this example).</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>The idea</h2>
+      <p>In most parliamentary democracies no single party holds a majority, so governments are coalitions, and the arithmetic of seats decides which coalitions are possible. Game theory gave the first answer to which are likely. A coalition is minimal winning if it has a majority and would lose it without any one of its members: every partner is needed, so no seat in government is given away to a party that adds nothing. William Riker's size principle (1962) went further: parties seeking office should form the smallest majority they can, since every extra seat dilutes the prize. Michael Leiserson (1968) proposed instead that negotiations are easier with fewer parties.</p>
+      <p>These office-seeking theories ignore what parties stand for, and real coalitions rarely join the far left to the far right. Robert Axelrod (1970) predicted minimal connected winning coalitions: parties next to each other on the left-right line, with no gap, that would stop being a connected majority if either end left. Abram de Swaan (1973) and others proposed that parties minimise the policy distance inside the coalition. The tool applies each rule to the same list of coalitions so that their predictions can be compared directly, and marks the government that actually formed in each real example.</p>
+      <p>Who gets what is the second question. William Gamson (1961) proposed that partners expect a share of the payoff in proportion to what they bring, here their seats; Browne and Franklin (1973) found that cabinet posts in European coalitions track seat shares closely, and Warwick and Druckman (2006) called the strength of that relationship a puzzle, because bargaining theory, such as Baron and Ferejohn's model of legislatures (1989), predicts an advantage for whoever proposes the deal. The tool shows Gamson's shares for any coalition you choose.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>How it works</h2>
+      <h3>Coalitions</h3>
+      <p>There are <var>n</var> parties with seats <var>s</var><sub>1</sub>, …, <var>s</var><sub><var>n</var></sub> and positions <var>x</var><sub><var>i</var></sub> on one dimension or two, and a majority <var>q</var>, by default half the seats rounded down plus one. The tool goes through all 2<sup><var>n</var></sup> − 1 coalitions (262,143 for the limit of 18 parties) in slices, so the page never stops responding. A coalition <var>C</var> wins if <var>s</var>(<var>C</var>) = Σ<sub><var>i</var> ∈ <var>C</var></sub> <var>s</var><sub><var>i</var></sub> ≥ <var>q</var>, and is minimal winning if, in addition, <var>s</var>(<var>C</var>) − <var>s</var><sub><var>i</var></sub> &lt; <var>q</var> for every member <var>i</var>.</p>
+      <h3>The rules</h3>
+      <ul>
+        <li><strong>Minimum winning:</strong> the minimal winning coalitions with the fewest seats.</li>
+        <li><strong>Fewest parties:</strong> the minimal winning coalitions with the fewest members.</li>
+        <li><strong>Minimal connected winning:</strong> <var>C</var> is connected if no party outside it sits strictly between its leftmost and rightmost members on the first dimension. It is minimal connected winning if it is connected and winning and, with any one member removed, is no longer both. Such a coalition need not be minimal winning: a party in the middle may be needed only to close the gap.</li>
+        <li><strong>Smallest range:</strong> the minimal winning coalitions whose two members furthest apart are closest together: on a line, the rightmost position minus the leftmost; in two dimensions, the largest straight-line distance between two members.</li>
+        <li><strong>Least dispersion:</strong> the minimal winning coalitions whose members sit closest to their seat-weighted centre <var>c</var> = Σ <var>s</var><sub><var>i</var></sub><var>x</var><sub><var>i</var></sub> / <var>s</var>(<var>C</var>), by the seat-weighted mean squared distance below.</li>
+      </ul>
+      <p class="eq"><var>D</var>(<var>C</var>) = Σ<sub><var>i</var> ∈ <var>C</var></sub> <var>s</var><sub><var>i</var></sub> ‖<var>x</var><sub><var>i</var></sub> − <var>c</var>‖² / <var>s</var>(<var>C</var>).</p>
+      <p>Ties are kept: when several coalitions share the lowest value, a rule predicts all of them. The two policy rules are definitions chosen for this tool in the spirit of the minimal range and policy distance theories; the literature has several variants.</p>
+      <p>A worked case, the "four parties on a line" example: A 45 seats at 2, B 30 at 5, C 15 at 6 and D 10 at 9, with 51 to win. The minimal winning coalitions are A + B, A + C, A + D and B + C + D. A + D and B + C + D both have 55 seats, the minimum. A + B has the smallest range (3) and the least dispersion: its centre is (45 × 2 + 30 × 5)/75 = 3.2 and <var>D</var> = (45 × 1.2² + 30 × 1.8²)/75 = 2.16. The minimal connected winning coalitions are A + B and B + C + D; A + B + C is connected and winning but stays so without C.</p>
+      <h3>Gamson's law</h3>
+      <p>Each member <var>i</var> of the chosen coalition gets the share <var>s</var><sub><var>i</var></sub> / <var>s</var>(<var>C</var>) of the payoff. For a cabinet of <var>k</var> posts the exact entitlements <var>k</var> <var>s</var><sub><var>i</var></sub> / <var>s</var>(<var>C</var>) are rounded by largest remainder, as in day 94, with equal remainders going to the larger party.</p>
+      <h3>The data</h3>
+      <p>The three real parliaments come from ParlGov, released into the public domain (CC0). Positions are ParlGov's: time-invariant means of expert surveys (Castles and Mair 1983, Huber and Inglehart 1995, Benoit and Laver 2006, and the Chapel Hill surveys of 1999 to 2006) rescaled to 0 to 10, for left-right, for the economy (state to market) and for society (liberty to authority). ParlGov fills a missing position with its party family's mean, marked by one decimal place; the three elections were chosen because no party in them needs that, and the data script refuses any that does. In Germany the CDU and CSU, one parliamentary group, are taken together as ParlGov's own CDU/CSU entry. The seats match the official results and the government is the first one ParlGov records after each election.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>What this cannot tell you</h2>
+      <ul>
+        <li><strong>Which coalition will form.</strong> The rules are hypotheses, not forecasts. Real formations depend on leaders, history, promises made in the campaign, the head of state's role and luck; in the Dutch example none of the five rules picks the government that formed, and in the German one only the rule of fewest parties does.</li>
+        <li><strong>Minority governments and support deals.</strong> Many governments rule without a majority, relying on parties outside the cabinet. The tool counts only coalitions that hold a majority themselves.</li>
+        <li><strong>Where parties stand now.</strong> ParlGov's positions are averages over surveys from 1983 to 2006 and do not change from one election to the next, and expert surveys measure perceptions on scales that are not exactly comparable across countries. The examples are elections of 2003 to 2006 for that reason.</li>
+        <li><strong>Which dimensions matter.</strong> One or two dimensions summarise programmes that cover dozens of issues; a coalition that is close on the economy may be far apart on Europe or migration. Connectedness is judged on the first dimension only.</li>
+        <li><strong>Bargaining power.</strong> Gamson's law is an empirical regularity about portfolios, not a theory of bargaining; it ignores which posts matter more, and the advantage that formal models give to whoever proposes the deal.</li>
+        <li><strong>Large or fragmented chambers.</strong> Up to 18 parties are examined exactly; independents and parties that split are each one bloc.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Improvements and extensions</h2>
+      <ul>
+        <li>Add minority governments with named support parties, and the rule that a government survives if no alternative majority can replace it.</li>
+        <li>Compute Baron and Ferejohn's stationary bargaining equilibrium for the chosen parliament, so that its proposer premium can be set against Gamson's shares.</li>
+        <li>Load positions measured near each election, for example from party manifestos, so that movement between elections can be studied.</li>
+        <li>Weight the dimensions by how much each party cares about them, and test the policy rules against many elections at once, as the comparative literature does.</li>
+        <li>Add the voting-power indices of day 98 for each party inside each coalition.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Data and sources</h2>
+      <ul class="refs">
+        <li>Döring, H., and Manow, P. (2024). ParlGov 2024 release: Parliaments and governments database. Harvard Dataverse, <a href="https://doi.org/10.7910/DVN/2VZ5ZC">doi:10.7910/DVN/2VZ5ZC</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. Tables view_election, view_party and view_cabinet. Retrieved 29 October 2026. Changed here: CDU and CSU are counted together as ParlGov's CDU/CSU entry, and party names are shortened.</li>
+        <li>Official seat totals used to check the data: the Federal Returning Officer (<a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2005.html">Bundestagswahl 2005</a>); Statistics Netherlands, table 70148NED, Verkiezingsuitslag en zetelverdeling Tweede Kamer, 2003; Statistics Sweden, table ME0104C, Riksdagsval: erhållna mandat efter region och parti, 2006.</li>
+        <li>Dates of the governments: ParlGov's view_cabinet. ParlGov dates the Swedish government from 5 October 2006, the day the Riksdag elected Fredrik Reinfeldt prime minister; the government took office on 6 October 2006.</li>
+        <li>The expert surveys behind the positions, such as the Chapel Hill Expert Survey, are used here only through ParlGov's averages, which ParlGov releases under CC0.</li>
+        <li>Riker, W. H. (1962). <em>The Theory of Political Coalitions</em>. New Haven: Yale University Press.</li>
+        <li>Leiserson, M. (1968). Factions and coalitions in one-party Japan: an interpretation based on the theory of games. <em>American Political Science Review</em>, 62(3), 770-787.</li>
+        <li>Axelrod, R. (1970). <em>Conflict of Interest: A Theory of Divergent Goals with Applications to Politics</em>. Chicago: Markham.</li>
+        <li>de Swaan, A. (1973). <em>Coalition Theories and Cabinet Formations</em>. Amsterdam: Elsevier.</li>
+        <li>Gamson, W. A. (1961). A theory of coalition formation. <em>American Sociological Review</em>, 26(3), 373.</li>
+        <li>Browne, E. C., and Franklin, M. N. (1973). Aspects of coalition payoffs in European parliamentary democracies. <em>American Political Science Review</em>, 67(2), 453-469.</li>
+        <li>Baron, D. P., and Ferejohn, J. A. (1989). Bargaining in legislatures. <em>American Political Science Review</em>, 83(4), 1181-1206.</li>
+        <li>Warwick, P. V., and Druckman, J. N. (2006). The portfolio allocation paradox: an investigation into the nature of a very strong but puzzling relationship. <em>European Journal of Political Research</em>, 45(4), 635-665.</li>
+        <li>Laver, M., and Schofield, N. (1990). <em>Multiparty Government: The Politics of Coalition in Europe</em>. Oxford: Oxford University Press.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../challenge-data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
