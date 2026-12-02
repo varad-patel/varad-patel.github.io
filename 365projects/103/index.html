@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Speech Topic Explorer · 365 projects</title>
+  <meta name="description" content="Search a word or phrase in a year of House of Commons debates and see how often each party's MPs said it, the words around it that set the parties apart, and a topic model of what each party spent its time on.">
+  <link rel="preload" href="../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    .d103-jump { gap: 2px 16px; }
+    .d103-jump a { padding: 6px 0; }
+    @media (min-width: 861px) { .d103-jump { display: none; } }
+    .d103-msg { overflow-wrap: anywhere; }
+    .d103-msg:empty { display: none; }
+    .d103-chips { gap: 6px 6px; }
+    .d103-chips:empty { display: none; }
+    .d103-chips .btn { white-space: normal; text-align: left; overflow-wrap: anywhere; }
+    .d103-part { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding-top: 22px; margin-top: 22px; border-top: 1px solid var(--rule); scroll-margin-top: 12px; }
+    .tool .d103-part > h2 { font-size: 1.08rem; }
+    .tool .d103-part h3 { font-size: 0.98rem; }
+    #d103-diff, #d103-topics, #d103-distinct { scroll-margin-top: 12px; }
+    .d103-ctx { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; font-size: 0.9rem; line-height: 1.6; }
+    .d103-ctx-words { display: inline-flex; flex-wrap: wrap; gap: 4px 6px; vertical-align: middle; margin-left: 4px; }
+    .d103-kwic { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 0.9rem; line-height: 1.5; }
+    .d103-kwic li { padding: 8px 12px; background: #fff; border: 1px solid var(--grid); overflow-wrap: anywhere; }
+    .d103-kwic mark { background: #fbe7a1; color: var(--ink); padding: 0 2px; font-weight: 600; }
+    .d103-who { display: block; color: var(--slate); font-size: 0.82rem; margin-top: 2px; }
+    .d103-topic-grid { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 10px 20px; align-items: end; }
+    @media (max-width: 700px) { .d103-topic-grid { grid-template-columns: minmax(0, 1fr); } }
+    .d103-selects { gap: 10px 20px; align-items: flex-end; }
+    .d103-selects .field { min-width: min(100%, 240px); }
+    .d103-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px 20px; align-items: start; }
+    .stat .v { font-size: 1.3rem; overflow-wrap: anywhere; }
+    .tool .stat, .tool .stat .n, .tool .hint { overflow-wrap: anywhere; }
+    .d103-bars .hbar .name { overflow-wrap: anywhere; }
+    tr.d103-here th, tr.d103-here td { background: #eef3f7; }
+    .d103-rt th .btn { white-space: normal; text-align: left; overflow-wrap: anywhere; font-weight: 600; }
+    /* Tables: columns when there is room, one short labelled list per row when their own box is narrower. */
+    .d103-rt-box { container-type: inline-size; min-width: 0; }
+    .tbl.d103-rt th, .tbl.d103-rt td { white-space: normal; overflow-wrap: anywhere; vertical-align: top; }
+    .tbl.d103-rt thead th { overflow-wrap: normal; }
+    .tbl.d103-rt td.num { overflow-wrap: normal; }
+    .tbl.d103-small th, .tbl.d103-small td { padding-left: 4px; padding-right: 4px; }
+    .d103-rt caption { font-weight: 600; font-size: 0.86rem; color: var(--slate); text-align: left; }
+    @container (max-width: 620px) {
+      .d103-rt:not(.d103-small), .d103-rt:not(.d103-small) tbody, .d103-rt:not(.d103-small) tr, .d103-rt:not(.d103-small) th, .d103-rt:not(.d103-small) td, .d103-rt:not(.d103-small) caption { display: block; }
+      .d103-rt:not(.d103-small) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .d103-rt:not(.d103-small) tr { padding: 8px 0; border-bottom: 1px solid var(--grid); }
+      .d103-rt:not(.d103-small) tbody th[scope="row"], .d103-rt:not(.d103-small) td { border: 0; padding: 1px 0; }
+      .d103-rt:not(.d103-small) td { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 14px; text-align: right; }
+      .d103-rt:not(.d103-small) td::before { content: attr(data-label); color: var(--slate); text-align: left; margin-right: auto; }
+    }
+    /* The two lists of distinctive words keep their four short columns down to a narrow box. */
+    @container (max-width: 280px) {
+      .d103-small, .d103-small tbody, .d103-small tr, .d103-small th, .d103-small td, .d103-small caption { display: block; }
+      .d103-small thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .d103-small tr { padding: 8px 0; border-bottom: 1px solid var(--grid); }
+      .d103-small tbody th[scope="row"], .d103-small td { border: 0; padding: 1px 0; }
+      .d103-small td { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 14px; text-align: right; }
+      .d103-small td::before { content: attr(data-label); color: var(--slate); text-align: left; margin-right: auto; }
+    }
+    .p-sec .eq { white-space: normal; }
+    .p-sec .refs li { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body class="proj" data-day="103">
+  <main class="wrap">
+    <header class="p-head">
+      <h1>Speech Topic Explorer</h1>
+      <p class="lede">Search a word or phrase in a year of House of Commons debates and see how often each party's MPs said it, which words around it set the parties apart, and what a topic model says each party spent its time talking about.</p>
+    </header>
+
+    <section class="tool" id="app" aria-label="Speech topic explorer">
+      <noscript><p>This tool needs JavaScript to run.</p></noscript>
+    </section>
+
+    <section class="p-sec finding">
+      <h2>One finding</h2>
+      <p>The page opens on "tax": in 2025 Conservative MPs said it 11.8 times per 10,000 words they spoke, four times Labour MPs' rate of 2.9, and 107 of the 118 Conservatives who spoke used it; the topic model, in the fit used here, gives its tax and budget topic 16.5% of Conservative words and 7.5% of Labour's. Search "child poverty" and the SNP's rate, 4.4 per 10,000 words, is nearly four times Labour's 1.1, while the Conservatives' is 0.15.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>The idea</h2>
+      <p>Parties do not only disagree about answers; they disagree about which questions matter. Political scientists call this agenda-setting, and one way to measure it is to count what politicians talk about. A party that wants an election fought on immigration talks about immigration; one that wants it fought on public services talks about hospitals. Kevin Quinn and colleagues (2010) used a topic model of US Senate speeches to measure the attention the Senate gave to each subject over time, without coding speeches by hand.</p>
+      <p>Counting words also shows how differently two parties talk about the same subject. Burt Monroe, Michael Colaresi and Kevin Quinn (2008) showed that the obvious measures of which words "belong" to a party mislead: raw differences in frequency favour common words, and ratios favour rare ones. They proposed a log-odds ratio shrunk towards the overall frequency of each word, which ranks a word as distinctive only when the difference is both large and backed by many uses.</p>
+      <p>Such counts describe what was said in the chamber, not what anyone believes. Justin Grimmer and Brandon Stewart (2013) set out the rules for this kind of work: the models are useful and wrong, they help a reader but do not replace reading, and every result has to be checked against the texts. This page keeps the texts close: every count can be traced to excerpts of the speeches themselves.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>How it works</h2>
+      <h3>The speeches</h3>
+      <p>Every contribution in the House of Commons chamber on the 158 sitting days of 2025 (6 January to 18 December), from the official report (Hansard), with the speaking MP's party on the day from Parliament's Members API. Words spoken from the chair (the Speaker, the Deputy Speakers and the chairs of committees of the whole House) are left out, and so is text in square brackets, such as [Interruption.]. Tabled questions printed in the report count as the asking MP's words. Consecutive contributions by one MP in one debate count as one speech.</p>
+      <p>A party is shown on its own if its MPs said at least 30,000 words in the year. Independents and the smaller parties are pooled as one group; the page lists who is in it. "Independent" is how the record lists MPs without a party, not a party.</p>
+      <h3>Words and phrases</h3>
+      <p>Text is lower-cased, accents and apostrophes are removed (a possessive 's is dropped), and anything that is not a letter separates words, so "two-child" gives "two child" and "COVID-19" gives "covid". The search box uses the same rules. About 150 common function words (the, and, would…) are not counted on their own. A word can be searched if it was said at least 60 times in the year; a phrase of two or three words if it starts and ends with a content word, is not a form of address, was said at least 100 times and makes up at least a tenth of the uses of its less common end word (871 phrases qualified, under the cap of 1,000).</p>
+      <h3>How often</h3>
+      <p>For a term said <var>c</var><sub><var>g</var></sub> times by the MPs of group <var>g</var>, who spoke <var>n</var><sub><var>g</var></sub> words in all (function words included), the rate is</p>
+      <p class="eq"><var>r</var><sub><var>g</var></sub> = 10,000 · <var>c</var><sub><var>g</var></sub> / <var>n</var><sub><var>g</var></sub> &nbsp; per 10,000 words spoken.</p>
+      <p>The interval is the score interval for a Poisson count, the two solutions of (<var>c</var> − <var>λ</var>)² = 1.96² <var>λ</var>:</p>
+      <p class="eq"><var>λ</var> = <var>c</var> + 1.96²/2 ± 1.96 √(<var>c</var> + 1.96²/4), &nbsp; then 10,000 · <var>λ</var> / <var>n</var><sub><var>g</var></sub>.</p>
+      <p>It treats every word as an independent draw, which speeches are not, so it is too narrow; the page shows how many MPs of each group used the term (for the 1,500 most used terms and the examples) as a guard against a rate that rests on one speaker.</p>
+      <h3>Distinctive words</h3>
+      <p>For a word <var>w</var>, group <var>A</var> and comparison <var>B</var> (another party, or all other MPs), with counts <var>y</var>, totals <var>n</var> and a prior <var>α</var><sub><var>w</var></sub> = <var>α</var><sub>0</sub> · (share of all words that are <var>w</var>), with <var>α</var><sub>0</sub> = 1,000:</p>
+      <p class="eq"><var>δ</var><sub><var>w</var></sub> = log[(<var>y</var><sub><var>Aw</var></sub> + <var>α</var><sub><var>w</var></sub>) / (<var>n</var><sub><var>A</var></sub> + <var>α</var><sub>0</sub> − <var>y</var><sub><var>Aw</var></sub> − <var>α</var><sub><var>w</var></sub>)] − log[(<var>y</var><sub><var>Bw</var></sub> + <var>α</var><sub><var>w</var></sub>) / (<var>n</var><sub><var>B</var></sub> + <var>α</var><sub>0</sub> − <var>y</var><sub><var>Bw</var></sub> − <var>α</var><sub><var>w</var></sub>)],</p>
+      <p class="eq">var(<var>δ</var><sub><var>w</var></sub>) ≈ 1/(<var>y</var><sub><var>Aw</var></sub> + <var>α</var><sub><var>w</var></sub>) + 1/(<var>y</var><sub><var>Bw</var></sub> + <var>α</var><sub><var>w</var></sub>), &nbsp; <var>z</var><sub><var>w</var></sub> = <var>δ</var><sub><var>w</var></sub> / √var(<var>δ</var><sub><var>w</var></sub>).</p>
+      <p>This is the log-odds ratio with an informative Dirichlet prior of Monroe, Colaresi and Quinn (2008). Words are ranked by <var>z</var>; forms of address and the chamber's own vocabulary (hon., friend, Minister, Secretary of State and the like) are left out of these lists, because every party uses them to address the others. The value of <var>α</var><sub>0</sub>, how strongly each word is pulled towards its overall frequency, is this page's choice. The same z-score, for the searched term against all other MPs, is in the table of counts.</p>
+      <h3>How differently: the words around a term</h3>
+      <p>For the 300 most used terms and the examples, the data script collected every content word within five words either side of each use, by group. For each group with at least 30 uses it lists up to five words with the largest z-score against the other groups' contexts of the same term (the formula above, with the prior taken from the term's contexts pooled and <var>α</var><sub>0</sub> = 100), when that z-score is above 1.96. For the 40 most used terms and the examples it also kept one use per group with at least five uses, chosen at random with a fixed seed, with up to six words either side as Hansard prints them.</p>
+      <h3>The topic model</h3>
+      <p>A document is everything one MP said in one debate, kept if it has at least 50 content words. Each becomes a row of a matrix <var>X</var> with one column per word (content words that are not forms of address, appearing in at least 25 documents and at most 40% of them), weighted by tf-idf: (1 + ln tf) · ln(<var>N</var> / df), each row scaled to length 1. Non-negative matrix factorisation finds <var>W</var> ≥ 0 (documents by topics) and <var>H</var> ≥ 0 (topics by words) that make ‖<var>X</var> − <var>W</var><var>H</var>‖² small, by the multiplicative updates for squared error of Lee and Seung (2000), 250 rounds:</p>
+      <p class="eq"><var>H</var> ← <var>H</var> ∘ (<var>W</var>′<var>X</var>) / (<var>W</var>′<var>W</var><var>H</var>), &nbsp; <var>W</var> ← <var>W</var> ∘ (<var>X</var><var>H</var>′) / (<var>W</var><var>H</var><var>H</var>′),</p>
+      <p>with ∘ and / taken element by element. A topic's top words are the largest entries of its row of <var>H</var>. A document's topic shares are its row of <var>W</var> divided by the row's sum, and a party's share of a topic is the average of its documents' shares weighted by their length.</p>
+      <h3>How many topics</h3>
+      <p>A topic model returns as many topics as it is asked for, so the number has to be chosen. The data script fitted 10, 15, 20, 25 and 30 topics, three times each from seeded random starts, and measured two things for each size. Stability: for each topic, the Jaccard similarity between its ten top words and those of the most similar topic in another fit of the same size, averaged over topics and pairs of fits; a size whose topics come back the same from different starts is more trustworthy (the idea of Greene, O'Callaghan and Cunningham 2014, with a simpler matching of topics than theirs). Coherence: the mean normalised pointwise mutual information of pairs of a topic's ten top words, from how often they occur in the same documents, from −1 (never together) to 1 (always). The rule, fixed before the fits, takes the size with the highest stability. That was 10 topics (stability 0.690), just ahead of 25 (0.683), whose topics are more coherent (0.390 against 0.365). Ten topics are broad, and each joins subjects a reader would separate; the table under the topics shows both measures for every size.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>What this cannot tell you</h2>
+      <ul>
+        <li><strong>What a party believes.</strong> Words in the chamber follow the business of the day. The government answers every question put to it and opens most debates, so Labour's words include ministers' answers on every subject; opposition parties choose some of their subjects on their own days.</li>
+        <li><strong>Meaning.</strong> Counting "immigration" does not say whether it was praised or attacked. The context words and excerpts help, but only reading the debates settles it.</li>
+        <li><strong>Small parties precisely.</strong> Reform UK's and the Greens' handful of MPs spoke tens of thousands of words in the year, where Labour's spoke millions. A few speeches can move their rates a long way, and the intervals do not show it fully because they treat words as independent.</li>
+        <li><strong>The right number of topics.</strong> A topic model always returns the number of topics it is asked for. The table of stability and coherence shows how the choice was made, and topics are lists of words whose names are left to the reader. Even at ten topics, a fit from other random starts gives somewhat different topics: a tax and budget topic comes back, with the Conservatives giving it about twice Labour's share of their words, but the shares themselves move by a few percentage points from fit to fit.</li>
+        <li><strong>Anything outside the chamber.</strong> Westminster Hall debates, committees, written questions, the House of Lords, interviews and social media are not here.</li>
+        <li><strong>Words below the counting limits.</strong> Rare words, longer phrases and phrases that cross a stop word at either end cannot be searched.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Improvements and extensions</h2>
+      <ul>
+        <li>Follow a term or a topic month by month, to see which events moved the agenda.</li>
+        <li>Bootstrap over speeches or MPs to give rates and z-scores intervals that respect how speeches cluster.</li>
+        <li>Fit a structural topic model, which lets party and time shift both how much and how a topic is discussed.</li>
+        <li>Separate ministers' and shadow ministers' words from backbenchers', to set the business of the day apart from choice.</li>
+        <li>Add Westminster Hall and earlier years, and compare a party's language in government and in opposition.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Data and sources</h2>
+      <ul class="refs">
+        <li>Hansard, House of Commons, Commons Chamber, every sitting day of 2025 (158 days, 6 January to 18 December), from the Hansard API (<a href="https://hansard-api.parliament.uk" target="_blank" rel="noopener">hansard-api.parliament.uk</a>), retrieved 29 October 2026; MPs' parties and names on each day from the Members API (<a href="https://members-api.parliament.uk" target="_blank" rel="noopener">members-api.parliament.uk</a>), retrieved 3 November 2026. Contains Parliamentary information licensed under the <a href="https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/" target="_blank" rel="noopener">Open Parliament Licence v3.0</a>. Changed here: speeches are reduced to word and phrase counts by party, a topic model, the words around the most used terms and short excerpts, by <code>scripts/data/speeches.mjs</code> into <code>365projects/103/data.js</code>; excerpts are quoted as printed.</li>
+        <li>Monroe, B. L., Colaresi, M. P., and Quinn, K. M. (2008). Fightin' words: lexical feature selection and evaluation for identifying the content of political conflict. <em>Political Analysis</em>, 16(4), 372-403.</li>
+        <li>Quinn, K. M., Monroe, B. L., Colaresi, M., Crespin, M. H., and Radev, D. R. (2010). How to analyze political attention with minimal assumptions and costs. <em>American Journal of Political Science</em>, 54(1), 209-228.</li>
+        <li>Grimmer, J., and Stewart, B. M. (2013). Text as data: the promise and pitfalls of automatic content analysis methods for political texts. <em>Political Analysis</em>, 21(3), 267-297.</li>
+        <li>Lee, D. D., and Seung, H. S. (1999). Learning the parts of objects by non-negative matrix factorization. <em>Nature</em>, 401(6755), 788-791.</li>
+        <li>Lee, D. D., and Seung, H. S. (2000). Algorithms for non-negative matrix factorization. In <em>Advances in Neural Information Processing Systems 13</em> (NIPS 2000). MIT Press.</li>
+        <li>Greene, D., O'Callaghan, D., and Cunningham, P. (2014). How many topics? Stability analysis for topic models. In <em>Machine Learning and Knowledge Discovery in Databases (ECML PKDD 2014)</em>, Lecture Notes in Computer Science, 498-513. Springer.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../challenge-data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
