@@ -1,0 +1,7 @@
+{
+  "question": "Which fairness criteria does a voting rule break, and can any rule satisfy all of Arrow's conditions?",
+  "finding": "Across all 12,375 three-candidate profiles of up to 11 voters, every one of seven rules breaks at least one of Arrow's conditions: pairwise majority only social ordering, the dictatorship only non-dictatorship, instant runoff, the Borda count, Copeland and Schulze only independence of irrelevant alternatives, and plurality independence and weak Pareto (non-dictatorship judged with two or more voters).",
+  "limit": "The search covers small three-candidate profiles of strict rankings, so a criterion not broken in it may still break with more voters or candidates unless the page gives a reason it always holds.",
+  "sources": [],
+  "built": "2026-10-29"
+}

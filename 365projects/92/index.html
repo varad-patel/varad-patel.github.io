@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arrow's Theorem Explorer · 365 projects</title>
+  <meta name="description" content="Enter ranked ballots, pick a rule, and see which of Arrow's conditions and five other fairness criteria it breaks, each shown as concrete profiles found by search.">
+  <link rel="preload" href="../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    .d92-jump { gap: 2px 16px; }
+    .d92-jump a { padding: 6px 0; }
+    .d92-examples { gap: 6px 8px; }
+    .d92-examples .btn { white-space: normal; text-align: left; }
+    .d92-about { padding: 8px 12px; background: #fff; border: 1px solid var(--grid); overflow-wrap: anywhere; }
+    .d92-msg { font-size: 0.82rem; line-height: 1.4; }
+    .d92-msg:empty { display: none; }
+    .d92-msg ul { margin: 6px 0 0; padding-left: 1.2em; }
+    .d92-msg li { overflow-wrap: anywhere; }
+    .tool textarea { overflow-wrap: anywhere; }
+    .d92-summary { font-size: 1rem; line-height: 1.5; }
+    .d92-progress:empty { display: none; }
+    #d92-results, #d92-witnesses, #d92-arrow { scroll-margin-top: 12px; }
+    .tool .d92-h, .tool .d92-part > h2 { font-size: 1.08rem; margin: 0; }
+    .tool .d92-card h3 { font-size: 0.95rem; margin: 0 0 6px; }
+    .d92-part { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding-top: 22px; border-top: 1px solid var(--rule); }
+    .d92-witnesses { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .d92-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .d92-card { display: grid; gap: 8px; }
+    .d92-card p { margin: 0; }
+    .d92-profs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .d92-prof { display: grid; gap: 6px; align-content: start; padding: 8px 10px; border: 1px solid var(--grid); background: #fff; }
+    .d92-prof .btn { justify-self: start; white-space: normal; text-align: left; }
+    .d92-prof-title { font-weight: 600; font-size: 0.86rem; margin: 0; }
+    .d92-ballots { margin: 0; font-size: 0.85rem; line-height: 1.45; white-space: pre-wrap; }
+    .d92-list { margin: 4px 0 0; padding-left: 1.2em; font-size: 0.9rem; line-height: 1.5; }
+    .d92-list li + li { margin-top: 6px; }
+    .d92-list li, .d92-rt td, .d92-card p { overflow-wrap: anywhere; }
+    .d92-tag { font-weight: 400; color: var(--slate); }
+    .d92-bad { font-weight: 650; }
+    .d92-rt caption { font-weight: 600; font-size: 0.86rem; color: var(--slate); }
+    .tbl th[scope="row"] { font-weight: 600; border-bottom: 1px solid var(--grid); white-space: normal; }
+    .tbl.d92-rt th, .tbl.d92-rt td { white-space: normal; vertical-align: top; }
+    .d92-rt-box { container-type: inline-size; }
+    @container (max-width: 600px) {
+      .d92-rt, .d92-rt tbody, .d92-rt tr, .d92-rt th, .d92-rt td, .d92-rt caption { display: block; }
+      .d92-rt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .d92-rt tr { padding: 8px 0; border-bottom: 1px solid var(--grid); }
+      .d92-rt th[scope="row"], .d92-rt td { border: 0; padding: 1px 0; text-align: left; }
+      .d92-rt td::before { content: attr(data-label) ": "; color: var(--slate); font-weight: 400; }
+    }
+    .p-sec .eq { white-space: normal; }
+    .p-sec .refs li { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body class="proj" data-day="92">
+  <main class="wrap">
+    <header class="p-head">
+      <h1>Arrow's Theorem Explorer</h1>
+      <p class="lede">Every way of turning voters' rankings into a verdict breaks some rule of fairness. Enter ballots, pick a counting rule, and see which of Arrow's conditions and five other criteria it breaks, each violation shown as concrete profiles you can load and check.</p>
+    </header>
+
+    <section class="tool" id="app" aria-label="Fairness criteria explorer">
+      <noscript><p>This tool needs JavaScript to run.</p></noscript>
+    </section>
+
+    <section class="p-sec finding">
+      <h2>One finding</h2>
+      <p>Across every three-candidate profile of up to 11 voters (12,375 of them), each of the seven rules breaks at least one of Arrow's conditions, and the escape routes are narrow. Pairwise majority breaks only social ordering: two voters, A &gt; B &gt; C and B &gt; C &gt; A, already leave it with ties that do not chain. The dictatorship breaks only non-dictatorship. Instant runoff, the Borda count, Copeland and Schulze break only independence of irrelevant alternatives, and plurality breaks both independence and weak Pareto, for which one voter is enough: plurality ranks the two candidates that voter does not put first level. (Non-dictatorship is judged with two or more voters, since every rule here but plurality simply copies a lone voter.) On the 17 voters the page opens with, two voters moving the instant-runoff winner A up to first place make C win.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>The idea</h2>
+      <p>In 1950 Kenneth Arrow asked whether there is any way at all of turning individual rankings into a social ranking that respects a handful of conditions each of which looks undemanding: work for every combination of rankings, always produce a ranking, follow unanimous preferences, let the social verdict between two options depend only on how people rank those two, and give no single person the last word. He proved that with three or more options there is none. The theorem made Condorcet's paradox general: majority voting fails because it can cycle, and every alternative to it fails somewhere else.</p>
+      <p>Arrow's conditions are not the only standards a voting rule is held to. A rule should not punish a candidate for gaining support (monotonicity), should elect a candidate who beats every rival head to head and never one who loses to every rival (the Condorcet criteria), should never make a voter worse off for turning up (participation), and, when two electorates each elect the same candidate, should elect them when the two are counted together (consistency). Familiar rules break these too, and some of the breaks are forced: Moulin (1988) proved that with four or more candidates and at least 25 voters, every rule that always names a single winner and elects any Condorcet winner breaks participation (Brandt, Geist and Peters 2017 brought the number of voters down to 12).</p>
+      <p>Theorems like these say a violation exists somewhere. The tool finds one. For the rule you pick it checks your profile against each criterion, and it searches every small profile for a counterexample. A violation is always shown as one, two or three concrete profiles, so you can load them and see for yourself.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>How it works</h2>
+      <h3>The ballots and the rules</h3>
+      <p>Each line of the profile is a group of identical ballots: a count, a colon and all the candidates from first to last. Three or four candidates and up to 200 voters. Voter 1, who matters only to the dictatorship, is the first voter of the first line. Each rule gives a set of winners (several when it ties) and a social ranking, possibly with ties:</p>
+      <ul>
+        <li><strong>Plurality, the Borda count and Copeland</strong> rank candidates by their score: first preferences; <var>n</var> − 1 points for a first place down to 0 for last; head-to-head wins minus losses.</li>
+        <li><strong>Instant runoff and Schulze</strong> are defined by who wins, so they rank by repeated choice: the rule's winners form the top tier, the rule is run again on the candidates left (each ballot keeping its order of them) for the next tier, and so on. The counting code is day 89's, which follows every way of breaking a tie for last place in instant runoff.</li>
+        <li><strong>Pairwise majority</strong> puts <var>x</var> above <var>y</var> when more voters rank <var>x</var> above <var>y</var> than the reverse, level when as many do; its winners are the candidates nobody beats, which can be nobody.</li>
+        <li><strong>The dictatorship of voter 1</strong> copies voter 1's ranking.</li>
+      </ul>
+      <h3>Arrow's conditions</h3>
+      <p>As Morreau states them in the Stanford Encyclopedia, for a social welfare function <var>f</var> that takes each profile ⟨<var>R</var><sub>1</sub>, …, <var>R</var><sub><var>n</var></sub>⟩ of individual weak orderings of the alternatives <var>X</var> to a social relation:</p>
+      <ul>
+        <li><strong>Unrestricted domain (U)</strong>: the domain of <var>f</var> includes every list of <var>n</var> weak orderings of <var>X</var>.</li>
+        <li><strong>Social ordering (SO)</strong>: for every profile in the domain, <var>f</var>⟨<var>R</var><sub><var>i</var></sub>⟩ is a weak ordering of <var>X</var>.</li>
+        <li><strong>Weak Pareto (WP)</strong>: if every person strictly prefers <var>x</var> to <var>y</var>, so does society.</li>
+        <li><strong>Independence of irrelevant alternatives (I)</strong>: if two profiles have the same restriction to {<var>x</var>, <var>y</var>}, the social relations have the same restriction to {<var>x</var>, <var>y</var>}.</li>
+        <li><strong>Non-dictatorship (D)</strong>: there is no person <var>d</var> such that, at every profile in the domain, whenever <var>d</var> strictly prefers <var>x</var> to <var>y</var>, so does society.</li>
+      </ul>
+      <p class="eq"><strong>Arrow's theorem</strong> (as stated by Morreau): suppose there are more than two alternatives. Then no social welfare function <var>f</var> satisfies U, SO, WP, D and I.</p>
+      <p>The tool accepts every profile of strict rankings, which is part of Arrow's domain, so any violation it finds is a violation of Arrow's conditions as stated. Social ordering is checked by testing "at least as high as" for transitivity: if <var>x</var> is at least as high as <var>y</var> and <var>y</var> at least as high as <var>z</var>, <var>z</var> must not be above <var>x</var>. A relation with a cycle fails, and so does one whose ties do not chain (A level with B and with C, but B above C).</p>
+      <p>Arrow's conditions are about the social ranking, not only the winner, so a rule is judged on how it orders the losers too. Plurality ranks by first preferences, which leaves level every candidate nobody ranks first: with one voter A &gt; B &gt; C it puts B level with C although the voter prefers B, which breaks weak Pareto. As a way of picking a winner, plurality never elects a candidate whom every voter ranks below another, since such a candidate has no first preferences.</p>
+      <h3>The other five criteria, as checked here</h3>
+      <ul>
+        <li><strong>Monotonicity</strong>: if <var>x</var> is the only winner and some voters move <var>x</var> up their ranking, leaving the order of the others alone, <var>x</var> is still a winner. (The encyclopedia gives the idea, "moving up in the rankings should not adversely affect a candidate's chances to win", and notes there are several precise versions.)</li>
+        <li><strong>Condorcet winner criterion</strong>: a candidate who beats every other head to head by a strict majority is the only winner.</li>
+        <li><strong>Condorcet loser criterion</strong>: a candidate whom every other beats head to head is never among the winners.</li>
+        <li><strong>Participation</strong>: adding voters who all cast the same ranking never gives a result they like less than the result without them, both results having a winner. "Like less" means every winner without them is ranked above every winner with them. Its failure is the no-show paradox (Fishburn and Brams 1983).</li>
+        <li><strong>Consistency</strong> (reinforcement, as the encyclopedia states it): if two separate electorates have a winner in common, the winners of the two counted together are exactly the candidates that win in both.</li>
+      </ul>
+      <h3>Checking your profile</h3>
+      <p>Social ordering, weak Pareto and the Condorcet criteria are read off the profile. The others need a second profile, and the tool searches the profiles one change away from yours, keeping the change that involves the fewest voters:</p>
+      <ul>
+        <li><strong>Independence</strong>: for every pair <var>x</var>, <var>y</var>, every group and every other ranking that orders <var>x</var> and <var>y</var> as that group does, the last 1, 2, … voters of the group switch; does society's verdict on <var>x</var> and <var>y</var> change?</li>
+        <li><strong>Non-dictatorship</strong>: for each group, either one of its voters is overruled here, or the tool builds a profile where they are: another voter casts the group's ranking reversed and, if the rule still follows the group, the two voters swap ballots. A rule that treats voters alike must then overrule one of them. With a single voter, every one-voter profile is checked.</li>
+        <li><strong>Monotonicity</strong>: if one candidate wins alone, the last 1, 2, … voters of each group move them up 1, 2, … places. Then, for every candidate who does not win, the reverse: could moving them down have made them the only winner?</li>
+        <li><strong>Participation</strong>: 1 to <var>V</var> extra voters with any one ranking join (<var>V</var> being the number already voting, within the limit of 200), and 1, 2, … voters of each group stay at home.</li>
+        <li><strong>Consistency</strong>: every way of dividing the voters into two electorates, a group sending its first few voters to one of them, when there are at most 20,000 ways.</li>
+      </ul>
+      <h3>The search over small profiles</h3>
+      <p>A profile of three candidates is a count of how many voters cast each of the six rankings, so the profiles of 1 to 11 voters can all be listed: 12,375 of them. Each rule is run once on each, and then:</p>
+      <ul>
+        <li>social ordering, weak Pareto and the two Condorcet criteria are read off every profile;</li>
+        <li>independence compares every profile of up to 7 voters (1,715) with every profile in which one voter casts another ranking that keeps the pair's order. Any two profiles that agree on a pair are joined by such one-voter steps, and somewhere along the way the verdict must change, so this finds a violation among profiles of up to 7 voters whenever one exists;</li>
+        <li>monotonicity moves a sole winner up one place on one voter's ballot;</li>
+        <li>participation adds one voter, or two with the same ranking;</li>
+        <li>consistency joins every profile of up to 7 voters with every profile of up to 4, preferring a case where none of the shared winners wins the whole.</li>
+      </ul>
+      <p>The dictatorship depends on who voter 1 is, which a count of rankings does not record, so for it the two-profile criteria are settled by its definition. Where a rule satisfies a criterion at every profile, the tool says so and gives the reason; the tests check that the search never finds a counterexample to any of those statements. Elsewhere "not broken in the search" means only that: instant runoff breaks monotonicity, but its smallest three-candidate example needs 17 voters, more than the search covers.</p>
+      <h3>Why the search never finds a rule that passes</h3>
+      <p>Arrow's theorem is stated for rankings that may contain ties, and every profile here is strict. It still applies: Geanakoplos (2005) states the theorem with ties allowed, but every profile the first of his three proofs builds can be chosen with strict rankings, so the proof works on strict profiles alone. Its argument, in short: take an alternative <var>b</var> and let the voters one by one move <var>b</var> from the bottom of their rankings to the top. Unanimity forces society to follow at the end, and independence with transitivity forces society to keep <var>b</var> at the very bottom or the very top at every step, so one voter's move flips it. That voter turns out to decide every pair, which makes them a dictator. So any rule satisfying weak Pareto, independence and social ordering on these profiles is a dictatorship, and every rule here gives up one of the four conditions: pairwise majority keeps Pareto, independence and non-dictatorship but loses ordering; the dictatorship keeps the first three; instant runoff, Borda, Copeland and Schulze keep ordering and Pareto but lose independence; plurality keeps only ordering and non-dictatorship. With only two candidates there is nothing to escape: majority rule passes every condition, which is why the tool needs three.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>What this cannot tell you</h2>
+      <ul>
+        <li><strong>That a rule satisfies a criterion, from the search alone.</strong> The search covers small three-candidate profiles. A criterion marked "always holds" comes with a reason; one marked "not broken in the search" may still break with more voters or candidates, as instant runoff's monotonicity and Moulin's participation result show.</li>
+        <li><strong>Rankings with ties.</strong> Arrow allows individuals to be indifferent; the tool takes strict rankings only, a smaller domain. A rule that passes here might fail once ties are allowed, though the theorem holds on both.</li>
+        <li><strong>One reading of each criterion.</strong> Monotonicity, participation and consistency each have several precise versions, which differ in how they treat ties. The ones used here are stated above; another version can give another verdict on the same profile.</li>
+        <li><strong>A unique ranking for instant runoff and Schulze.</strong> These rules pick winners, and the ranking by repeated choice is one way to extend them to a ranking. Another extension could order the losers differently and so meet or break Arrow's conditions in other places.</li>
+        <li><strong>How often violations happen.</strong> The tool shows that a violation exists, not how likely it is in real elections; that depends on how voters' preferences are spread (day 93 measures one such frequency).</li>
+        <li><strong>Which criteria matter most.</strong> Arrow's theorem says something must give; which condition to give up is a question of values that no search answers.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Improvements and extensions</h2>
+      <ul>
+        <li>Extend the search to four candidates, where Moulin's theorem shows that, with enough voters, participation must fail for any Condorcet rule that always names one winner, using symmetry to keep the number of profiles manageable, and see whether this page's Copeland and Schulze, which name tied winners, fail it too.</li>
+        <li>Allow ties within ballots, covering Arrow's full domain, and show where rules that handle ties differently part company.</li>
+        <li>Add more rules (Kemeny, ranked pairs, Coombs, approval) and more criteria (independence of clones, later-no-harm).</li>
+        <li>Count, under random electorates, how often each criterion is broken, so that a rare failure and a common one can be told apart.</li>
+        <li>Walk through the proof of Arrow's theorem on a rule the visitor picks: find the pivotal voter for an alternative step by step.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Sources</h2>
+      <ul class="refs">
+        <li>Morreau, M. Arrow's theorem. In E. N. Zalta (ed.), <em>The Stanford Encyclopedia of Philosophy</em>, first published 2014, substantive revision 7 December 2025. Sections 3.1 and 3.2 give the conditions and the theorem as quoted above.</li>
+        <li>Pacuit, E. Voting methods. <em>The Stanford Encyclopedia of Philosophy</em>, first published 2011, substantive revision 24 June 2019. The examples are from its sections 3.1 to 4.2.</li>
+        <li>List, C. Social choice theory. <em>The Stanford Encyclopedia of Philosophy</em>, first published 2013, substantive revision 14 October 2022.</li>
+        <li>Arrow, K. J. (1950). A difficulty in the concept of social welfare. <em>Journal of Political Economy</em>, 58(4), 328-346.</li>
+        <li>Arrow, K. J. <em>Social Choice and Individual Values</em>. First edition 1951; second edition 1963.</li>
+        <li>Geanakoplos, J. (2005). Three brief proofs of Arrow's impossibility theorem. <em>Economic Theory</em>, 26(1), 211-215.</li>
+        <li>Moulin, H. (1988). Condorcet's principle implies the no show paradox. <em>Journal of Economic Theory</em>, 45(1), 53-64.</li>
+        <li>Brandt, F., Geist, C., and Peters, D. (2017). Optimal bounds for the no-show paradox via SAT solving. <em>Mathematical Social Sciences</em>, 90, 18-27. The conditions of Moulin's theorem (at least four alternatives and 25 voters) are as stated there.</li>
+        <li>Fishburn, P. C., and Brams, S. J. (1983). Paradoxes of preferential voting. <em>Mathematics Magazine</em>, 56(4), 207-214.</li>
+        <li>Young, H. P. (1975). Social choice scoring functions. <em>SIAM Journal on Applied Mathematics</em>, 28(4), 824-838.</li>
+        <li>Schulze, M. (2011). A new monotonic, clone-independent, reversal symmetric, and Condorcet-consistent single-winner election method. <em>Social Choice and Welfare</em>, 36(2), 267-303.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../challenge-data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
