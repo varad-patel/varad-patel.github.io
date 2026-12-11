@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Regime Instability Model · 365 projects</title>
+  <meta name="description" content="Pick a country and see the yearly risk of a coup or other irregular regime end that a survival model fitted to V-Dem regime histories gives it, what drives that risk, and how the model fares out of sample.">
+  <link rel="preload" href="../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    .d109-h { font-size: 1.15rem; margin: 6px 0 10px; }
+    .d109-part { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 14px; border-top: 1px solid var(--grid); scroll-margin-top: 12px; }
+    .d109-progress:empty { display: none; }
+    .d109-more summary { cursor: pointer; font-weight: 600; padding: 6px 0; width: fit-content; }
+    .d109-more[open] summary { margin-bottom: 8px; }
+    .d109-progress { margin: 0; }
+    .d109-src { overflow-wrap: anywhere; margin: 0; }
+    .d109-jump { display: flex; flex-wrap: wrap; gap: 2px 18px; }
+    .d109-jump a { padding: 6px 0; }
+    @media (min-width: 861px) { .d109-jump { display: none; } }
+    .d109-drivers { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; }
+    .d109-drivers li { display: grid; grid-template-columns: minmax(7.5em, 0.9fr) minmax(90px, 1.4fr) minmax(9em, 1fr); gap: 4px 12px; align-items: center; font-size: 0.9rem; }
+    .d109-dl { font-weight: 600; }
+    .d109-dv { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .d109-track { position: relative; height: 14px; background: color-mix(in srgb, var(--ink) 5%, transparent); }
+    .d109-track i { position: absolute; display: block; }
+    .d109-zero { left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--ink); }
+    .d109-ci { top: 6px; height: 2px; background: var(--ink); opacity: 0.55; }
+    .d109-bar { top: 2px; height: 10px; }
+    .d109-bar.up { background: #eb6834; }
+    .d109-bar.down { background: #2a78d6; }
+    @media (max-width: 520px) {
+      .d109-drivers li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .d109-track { grid-column: 1 / -1; grid-row: 2; }
+    }
+    /* Tables become short lists of labelled lines whenever their own box is narrower than the widest table here. */
+    .tbl.rt th, .tbl.rt td { white-space: normal; overflow-wrap: anywhere; }
+    .d109-tw { container-type: inline-size; }
+    .rt caption { font-weight: 600; font-size: 0.86rem; color: var(--slate); text-align: left; }
+    .rt th[scope="row"] { font-weight: 600; }
+    @container (max-width: 600px) {
+      .rt, .rt tbody, .rt tr, .rt th, .rt td, .rt caption { display: block; }
+      .rt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .rt tr { padding: 8px 0; border-bottom: 1px solid var(--grid); }
+      .rt th[scope="row"], .rt td { border: 0; padding: 1px 0; }
+      .rt td { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 14px; text-align: right; }
+      .rt td::before { content: attr(data-label); color: var(--slate); text-align: left; margin-right: auto; }
+    }
+    @media (max-width: 600px) {
+      .rt, .rt tbody, .rt tr, .rt th, .rt td, .rt caption { display: block; }
+      .rt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .rt tr { padding: 8px 0; border-bottom: 1px solid var(--grid); }
+      .rt th[scope="row"], .rt td { border: 0; padding: 1px 0; }
+      .rt td { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 14px; text-align: right; }
+      .rt td::before { content: attr(data-label); color: var(--slate); text-align: left; margin-right: auto; }
+    }
+  </style>
+</head>
+<body class="proj" data-day="109">
+  <main class="wrap">
+    <header class="p-head">
+      <h1>Regime Instability Model</h1>
+      <p class="lede">Pick a country and see the yearly risk of a coup, or another irregular end to its regime, that a survival model fitted to sixty years of regime histories attaches to its conditions, what moves that risk, and how well the model does on years it has not seen.</p>
+    </header>
+
+    <section class="tool" id="app" aria-label="Regime instability model">
+      <noscript><p>This tool needs JavaScript to run.</p></noscript>
+    </section>
+
+    <section class="p-sec finding">
+      <h2>One finding</h2>
+      <p>Leave every setting as it opens (coups, all six drivers, tested from 1990, learning from all earlier years). Refitted each year on earlier years only, the model ranked country-years well: the riskiest tenth of its 6,018 scores from 1990 to 2025 held 20 of the 49 coups, and a coup year outranked a quiet year 81% of the time (area under the curve 0.81). But its risks were too high: it expected 111.4 coups where 49 happened, and in all seven bands of predicted risk fewer coups happened than it predicted. The base rate, learned from the same coup-rich earlier years, was too high as well (it expected 125.9), and as probabilities the model's risks were no better than it (Brier score 0.00831 against 0.00824): the model beat the base rate on the country-years it scored below 2% and lost to it on those it scored at 2% or more, where its over-statement costs most.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>The idea</h2>
+      <p>Why do some governments fall to coups and uprisings while others last for generations? Political scientists have answered with lists of risk factors: poverty, slow growth, a recent coup, a regime that is neither a full democracy nor a closed autocracy. Londregan and Poole called the pattern in which one coup makes the next more likely the "coup trap". Goldstone and colleagues reported in 2010 that a model with few variables, led by a five-category measure of regime type, told countries that went on to have instability from those that stayed stable two years ahead with over 80% accuracy.</p>
+      <p>A survival model is the natural tool. Each year a regime is "at risk" of ending; the hazard is the chance that it ends this year given that it has lasted until now. Drivers measured the year before shift the hazard up or down. The output for a country is a yearly risk, and the drivers say why it is higher or lower than average.</p>
+      <p>Two cautions run through this page. First, a risk factor is an association, not a cause: poverty and coups go together, but that does not show that growth would prevent coups. Second, a model that fits the past can still mislead about the future, so this page scores the model only on years it had not seen, as a forecaster would have had to (though with today's revised figures, not those available at the time). That test shows a model that ranks well but whose levels drift as the world changes.</p>
+      <p>The risks shown are statistical associations in historical data. They are not predictions about any current government, and the page treats every country the same way: one formula, applied to each country's published figures.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>How it works</h2>
+      <h3>The event, defined exactly</h3>
+      <p>V-Dem (version 16) divides each country's history into regimes, "the set of formal and/or informal rules that are essential for choosing political leaders and/or maintaining political leaders in power", and records how each regime ended (variable v2regendtype, codebook section 3.5.1.2, 14 categories). In country-year data the regime shown for a year is the one in place on 31 December. So the tool says a regime ended in year <var>t</var> when the regime in place on 31 December of <var>t</var> − 1 is not the regime in place on 31 December of <var>t</var>, and takes the earlier regime's end type. An event is such an end whose type is in the chosen set:</p>
+      <ul>
+        <li><strong>Coup d'état:</strong> 0, a military coup d'état; 1, a coup d'état conducted by other groups than the military.</li>
+        <li><strong>Coup or popular uprising:</strong> 0, 1 and 8, popular uprising.</li>
+        <li><strong>Any irregular end:</strong> 0, 1, 2 (a self-coup by the sitting leader), 3 (assassination), 5 (loss in civil war), 6 (loss in inter-state war), 7 (foreign intervention) and 8. Natural death, guided or unguided liberalisation, other directed transformations and other processes (4, 9, 10, 11, 12) do not count.</li>
+      </ul>
+      <p>Three regime changes since 1951 carry end type 13, "the regime still exists", although the regime changed: Ecuador 2009, Serbia 2009 and Niger 2023, where the constitutional regime ended on 26 July 2023. The tool keeps V-Dem's coding and leaves those three country-years out, since their outcome is not recorded. A regime that began and ended within one calendar year leaves no trace in country-year data and cannot be counted.</p>
+      <h3>The model</h3>
+      <p>For country <var>i</var> in year <var>t</var>, with <var>y</var><sub><var>it</var></sub> = 1 if an event happened, the discrete-time logit hazard is</p>
+      <p class="eq">Pr(<var>y</var><sub><var>it</var></sub> = 1) = 1 / (1 + exp(−<var>η</var><sub><var>it</var></sub>)),</p>
+      <p class="eq"><var>η</var><sub><var>it</var></sub> = <var>β</var><sub>0</sub> + <var>β</var><sub>1</sub> log<sub>2</sub> <var>GDP</var> + <var>β</var><sub>2</sub> <var>growth</var> + <var>β</var><sub>3</sub> <var>dem</var> + <var>β</var><sub>4</sub> <var>dem</var><sup>2</sup> + <var>β</var><sub>5</sub> log<sub>2</sub>(1 + <var>age</var>) + <var>β</var><sub>6</sub> <var>past</var> + <var>β</var><sub>7</sub> <var>mob</var>,</p>
+      <p>every driver measured in year <var>t</var> − 1: GDP per person in constant 2015 dollars (World Bank); its growth over the previous year in per cent, capped at ±25 (78 of 9,409 country-years are capped); V-Dem's electoral democracy index (0 to 1) and its square, so that risk can peak between closed autocracy and full democracy; the regime's age in years on 1 January of <var>t</var>, from the start date V-Dem gives for it; the number of events of the chosen kind in the same country in the ten years before <var>t</var>; and V-Dem's expert estimate of mass mobilisation (v2cagenmob), "how frequent and large have events of mass mobilization been". Regime age makes this a survival model with duration dependence: each year a regime survives, the hazard can change. Every regime is at risk again after its predecessor falls, so repeated events in one country are allowed.</p>
+      <p>The coefficients maximise the log-likelihood Σ [<var>y</var> <var>η</var> − log(1 + e<sup><var>η</var></sup>)] by Newton-Raphson with step halving, on standardised drivers and then rescaled. The log-likelihood is concave, so there is one maximum; the tests start the fit from several points, reach the same answer, and match statsmodels to six decimals. Intervals use the cluster-robust (sandwich) covariance, clustered by country, (<var>H</var><sup>−1</sup> Σ<sub><var>g</var></sub> <var>s</var><sub><var>g</var></sub><var>s</var><sub><var>g</var></sub>′ <var>H</var><sup>−1</sup>) × <var>G</var>/(<var>G</var> − 1) × (<var>n</var> − 1)/(<var>n</var> − <var>p</var>), because one country's years are not independent draws.</p>
+      <h3>Reading the drivers</h3>
+      <p>The table gives each driver's odds ratio per stated unit, exp(<var>β</var> × unit), and the average change in yearly risk, in percentage points, when the driver moves from its 25th to its 75th percentile with everything else as observed (for recent events, from none to one), with a delta-method interval. Democracy enters as a curve, whose peak is at −<var>β</var><sub>3</sub> / 2<var>β</var><sub>4</sub>. With the defaults the odds ratios are 0.84 per doubling of income (95% interval 0.73 to 0.96), 0.84 per doubling of one plus regime age (0.74 to 0.95), 1.67 per coup in the last ten years (1.36 to 2.05) and 1.23 per point of mobilisation (1.07 to 1.41); growth's interval, 0.79 to 1.06 per five points, includes no effect, and risk peaks at 0.33 on the democracy index (0.28 to 0.38).</p>
+      <p>For the chosen country the tool takes its latest year with every driver, computes the risk with an interval built on the log-odds scale, <var>η</var> ± 1.96 √(<var>x</var>′<var>V</var><var>x</var>), and splits <var>η</var> into a part per driver, <var>β</var><sub><var>j</var></sub>(<var>x</var><sub><var>j</var></sub> − <var>x̄</var><sub><var>j</var></sub>), relative to the average country-year; exp of each part multiplies the odds. When the latest year is beyond the data's last year, the page says that it shows what the formula gives, not a forecast.</p>
+      <h3>The out-of-sample test</h3>
+      <p>For every year <var>T</var> from the chosen start to 2025 the model is refitted on country-years before <var>T</var> (or only the 20 years before) and predicts the country-years of <var>T</var>, whose outcomes it has not seen. Drivers are always from the year before, and the standardisation inside each refit is computed from its training years only, so nothing from <var>T</var> or later enters a refit; a test changes every outcome from <var>T</var> on and every driver measured in <var>T</var> or later, and checks that the predictions for <var>T</var> stay the same. It is still not a real-time test: the drivers are today's figures, with GDP revised since and V-Dem's indices and regime dates coded by experts who knew what came next. The comparison is the share of the same training country-years that had an event, the best forecast available without drivers. Scores: the Brier score, the mean of (<var>p</var> − <var>y</var>)<sup>2</sup>; the area under the ROC curve, the chance that a randomly chosen event year got a higher score than a randomly chosen quiet year (ties count a half); the share of events in the riskiest tenth of scores; the expected number of events, Σ<var>p</var>, against the observed; and a calibration table in bands of predicted risk, with Wilson 95% intervals for each band's observed share.</p>
+      <p>With all earlier years the coup model expects 111.4 coups from 1990 to 2025 against 49, and the base rate 125.9: in the country-years of the fit, coups were about three and a half times as frequent from 1962 to 1989 (2.9% a year) as from 1990 to 2025 (0.8%). Learning only from the 20 years before brings the model's total to 70.1 (the base rate's to 73.4) and its Brier score just below that of a base rate learned from the same 20 years (0.00809 against 0.00810), at a small cost in ranking (area 0.79).</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>What this cannot tell you</h2>
+      <ul>
+        <li><strong>Why regimes fall.</strong> The coefficients are associations in observational data. Poor countries may have coups because of things that also keep them poor; mobilisation may be a symptom of a crisis rather than its cause. Nothing here says what would happen if a driver changed.</li>
+        <li><strong>What will happen to any government.</strong> A yearly risk of 3% means that, in the past, about three in a hundred country-years with such conditions saw an event. It cannot say which ones, and the test shows that levels learned from earlier decades overstated later ones. The test also uses today's revised GDP figures and expert codings made with hindsight, so it is not a test a forecaster could have run at the time.</li>
+        <li><strong>Events the data do not record.</strong> Failed coups are not regime ends, and V-Dem's regime changes depend on its coders' judgement of when the rules changed. A regime that rose and fell within one calendar year is invisible here, and three changes without a recorded end type are left out.</li>
+        <li><strong>Countries without figures.</strong> The World Bank series starts in 1960 and misses many country-years (much of the Soviet bloc before 1990, Afghanistan before 2000, Somalia, Eritrea and others). With income or growth ticked those country-years drop out, and they are not missing at random.</li>
+        <li><strong>Rare events at small scale.</strong> There are about 150 coups in the fitted data. Intervals are wide, and a different but defensible choice (another lag, another cap on growth, another event set) moves the numbers.</li>
+        <li><strong>Measured conditions only.</strong> Military spending, ethnic exclusion, neighbours' coups and foreign backing are not in the model, and expert-coded measures such as mobilisation carry their own uncertainty, which the model ignores.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Improvements and extensions</h2>
+      <ul>
+        <li>Use V-Dem's country-date data, which records regimes by day, so that short-lived regimes and the exact timing of each end are counted.</li>
+        <li>Add a time-varying baseline (for example a smooth function of the calendar year, learned only from the past) so that the level of risk can follow the post-Cold War decline that the test exposes.</li>
+        <li>Fit a competing-risks model in which a regime can end in several ways (coup, uprising, guided reform), each with its own hazard.</li>
+        <li>Propagate V-Dem's measurement uncertainty by refitting on draws from its posterior distributions of the indices.</li>
+        <li>Compare with a model of failed and successful coup attempts, if an openly licensed list of attempts becomes available.</li>
+        <li>Add regional contagion: events in neighbouring countries in the previous year.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Data and sources</h2>
+      <ul class="refs">
+        <li>Coppedge, M., Gerring, J., Knutsen, C. H., Lindberg, S. I., Teorell, J., and others (2026). V-Dem Country-Year Dataset v16. Varieties of Democracy (V-Dem) Project. https://doi.org/10.23696/vdemds26. Variables v2regidnr, v2regendtype, v2reginfo, v2x_polyarchy and v2cagenmob, from the V-Dem Institute's vdemdata repository (v16 release, 17 March 2026). <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Retrieved 2 December 2026. Changes: regime changes turned into yearly event codes, regime age computed from the start dates in v2reginfo, values rounded; the bundled file is shared under the same licence.</li>
+        <li>World Bank, World Development Indicators: GDP per capita, constant 2015 US$ (NY.GDP.PCAP.KD). <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Retrieved 2 December 2026. Changes: rounded to whole dollars, joined to V-Dem countries by ISO code, growth computed from it.</li>
+        <li>Not used, because their terms do not allow republishing them here: Powell and Thyne's list of coups (its page states no licence); Archigos, the dataset of leaders (no licence stated, and it ends in 2015); ACLED (its licence allows only outputs that cannot be "reverse engineered to recreate the Licensed Content"). The Maddison Project Database is openly licensed but asks that every original source be cited whenever its figures are drawn, so the World Bank series is used instead.</li>
+        <li>Djuve, V. L., Knutsen, C. H., and Wig, T. (2020). Patterns of regime breakdown since the French Revolution. <em>Comparative Political Studies</em>, 53(6), 923-958.</li>
+        <li>Londregan, J. B., and Poole, K. T. (1990). Poverty, the coup trap, and the seizure of executive power. <em>World Politics</em>, 42(2), 151-183.</li>
+        <li>Goldstone, J. A., Bates, R. H., Epstein, D. L., Gurr, T. R., Lustik, M. B., Marshall, M. G., Ulfelder, J., and Woodward, M. (2010). A global model for forecasting political instability. <em>American Journal of Political Science</em>, 54(1), 190-208.</li>
+        <li>Hegre, H., Ellingsen, T., Gates, S., and Gleditsch, N. P. (2001). Toward a democratic civil peace? Democracy, political change, and civil war, 1816-1992. <em>American Political Science Review</em>, 95(1), 33-48.</li>
+        <li>Allison, P. D. (1982). Discrete-time methods for the analysis of event histories. <em>Sociological Methodology</em>, 13, 61-98.</li>
+        <li>Beck, N., Katz, J. N., and Tucker, R. (1998). Taking time seriously: time-series-cross-section analysis with a binary dependent variable. <em>American Journal of Political Science</em>, 42(4), 1260-1288.</li>
+        <li>Ward, M. D., Greenhill, B. D., and Bakke, K. M. (2010). The perils of policy by p-value: predicting civil conflicts. <em>Journal of Peace Research</em>, 47(4), 363-375.</li>
+        <li>Brier, G. W. (1950). Verification of forecasts expressed in terms of probability. <em>Monthly Weather Review</em>, 78(1), 1-3.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../challenge-data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
