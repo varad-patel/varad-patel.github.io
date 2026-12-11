@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Political Compass Rebuilt · 365 projects</title>
+  <meta name="description" content="Answer 28 policy questions from a large US survey and see where you sit on axes found in the answers of 16,304 respondents by principal component analysis.">
+  <link rel="preload" href="../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    .pc-top { display: flex; flex-wrap: wrap; gap: 10px 32px; align-items: baseline; justify-content: space-between; }
+    .tool p.pc-privacy { max-width: 60ch; }
+    .pc-jump { gap: 2px 18px; }
+    .pc-jump a { padding: 6px 0; }
+    .pc-part { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 22px; border-top: 1px solid var(--rule); scroll-margin-top: 12px; }
+    .tool h2.pc-h2 { font: 600 1.15rem/1.25 var(--serif); }
+    .tool p.pc-story { line-height: 1.5; max-width: 72ch; }
+    .pc-surveywrap { display: grid; gap: 14px; }
+    .pc-actions { gap: 8px 16px; align-items: center; }
+    .tool p.pc-sample:empty { display: none; }
+    .pc-survey { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 22px 32px; align-items: start; }
+    .pc-group { display: grid; gap: 12px; min-width: 0; }
+    .pc-group h3 { border-bottom: 1px solid var(--grid); padding-bottom: 4px; }
+    .pc-q { min-width: 0; display: grid; gap: 6px; }
+    .tool p.pc-qtext { font-size: 0.92rem; line-height: 1.4; }
+    .pc-seg span { padding: 6px 12px; font-size: 0.84rem; }
+    .pc-opts { display: grid; gap: 4px; }
+    .pc-opts label { display: flex; gap: 8px; align-items: flex-start; font-size: 0.9rem; line-height: 1.35; cursor: pointer; padding: 3px 0; }
+    .pc-opts input { margin-top: 3px; flex: none; }
+    .pc-checks { display: grid; gap: 6px; min-width: 0; }
+    .tool p.pc-checkslab { font-weight: 600; font-size: 0.9rem; }
+    .pc-msg:empty { display: none; }
+    .pc-moved { display: grid; gap: 8px; }
+    .pc-moved ol { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+    .pc-dim { color: var(--slate); }
+    .pc-axes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .pc-axestext { display: grid; gap: 14px; }
+    .pc-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px 32px; }
+    .pc-pair > div { display: grid; gap: 6px; align-content: start; }
+    .pc-pair ul { margin: 0; padding-left: 1.2em; }
+    .pc-rtbox { container-type: inline-size; }
+    .pc-rtbox .tbl th, .pc-rtbox .tbl td { white-space: normal; }
+    .pc-rtbox .tbl thead th { vertical-align: bottom; }
+    .pc-rtbox .tbl th[scope="row"] { font-weight: 400; }
+    .pc-rtbox caption { text-align: left; }
+    @container (max-width: 520px) {
+      .pc-rt, .pc-rt tbody, .pc-rt tr, .pc-rt th, .pc-rt td, .pc-rt caption { display: block; }
+      .pc-rt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .pc-rt tr { padding: 8px 0; border-bottom: 1px solid var(--grid); }
+      .tbl.pc-rt th[scope="row"], .tbl.pc-rt td { border: 0; padding: 1px 0; text-align: left; }
+      .tbl.pc-rt th[scope="row"] { font-weight: 700; }
+      .tbl.pc-rt td::before { content: attr(data-label) ": "; color: var(--slate); }
+    }
+  </style>
+</head>
+<body class="proj" data-day="115">
+  <main class="wrap">
+    <header class="p-head">
+      <h1>The Political Compass Rebuilt</h1>
+      <p class="lede">Answer 28 policy questions from a large survey of American adults and see where you sit on two axes that were found in the answers of 16,304 respondents, not drawn in advance. Then look at what the axes are made of, and watch them change when the questions change.</p>
+    </header>
+
+    <section class="tool" id="app" aria-label="Survey and position on data-derived axes">
+      <noscript><p>This tool needs JavaScript to run.</p></noscript>
+    </section>
+
+    <section class="p-sec finding">
+      <h2>One finding</h2>
+      <p>Among the 16,304 respondents who answered all 28 questions, one axis explains 30.9% of the variation in their answers, and its scores correlate 0.73 with where they place themselves on the survey's scale from "Very liberal" to "Very conservative". The second axis explains 7.5%. Its loadings are positive for 25 of the 28 questions, and its scores correlate 0.88 with the share of proposals a respondent supports, whatever the proposals are (0.87 among the 3,000 respondents bundled with the page, which part 3 uses). The second strongest pattern in these answers is therefore not a second ideology but how readily people answer "Support".</p>
+      <p>Press "Varimax rotation" in part 2 and the same plane is described as two different axes: support for one set of proposals, whose scores correlate 0.61 with self-placed ideology in the bundled sample, and support for the other, which correlates −0.45. Neither description is more correct than the other; they are two ways of naming the same two dimensions.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>The idea</h2>
+      <p>Political quizzes usually begin with the axes. The Political Compass, for example, scores people on an economic scale from left to right and a social scale that runs from libertarian to authoritarian; its analysis page explains that it "added a social scale" to the economic one. Either way, the axes are chosen first and the questions are scored onto them.</p>
+      <p>This page works the other way round. It takes the answers of thousands of real respondents and asks along which directions their answers vary together. Principal component analysis, introduced by Pearson (1901) as the search for "lines and planes of closest fit" and developed by Hotelling (1933), finds the direction in the space of answers along which respondents differ most, then the direction at right angles to it along which they differ most of what remains, and so on. Only afterwards are the axes named, by looking at which questions load on them.</p>
+      <p>There are good reasons to expect structure. Ansolabehere, Rodden and Snyder (2008) showed that averaging many survey items on the same broad issue area "eliminates a large amount of measurement error" and reveals preferences that are structured and stable, where single items look noisy. There are also good reasons to expect more than one dimension: Treier and Hillygus (2009) found that the belief systems of the American public "remain multidimensional", with many people liberal on one dimension and conservative on another. And there is a familiar trap. When every question asks whether you support something, some people tend to agree more than others, whatever the content; Billiet and McClendon (2000) model this response style, acquiescence, and find it strongly related to a respondent's "sum of agreements".</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>How it works</h2>
+      <h3>The survey</h3>
+      <p>The Cooperative Election Study (CES) is a large online survey of American adults run by a consortium of universities with YouGov. Its 2025 Common Content has 17,000 respondents; in odd years the study runs a single wave after the November elections. The guide to the 2024 study describes the method: respondents come from YouGov's opt-in internet panel, which is used to construct matched random samples, and the data come with weights. The 2025 release contains only the data and the questionnaire.</p>
+      <p>The page uses every support-or-oppose grid on gun regulation, immigration, the environment, housing and health care, transgender issues and five bills before Congress, and the four-way abortion question: 28 questions, shown with the questionnaire's wording and grouped as the questionnaire groups them. Two questions about confirming named people to the cabinet were left out because they ask about people rather than policies, and so was a grid of actions taken by the president, because it asks about policies as one named politician's record, which mixes views of the policy with views of the person. "Support" is coded 1 and "Oppose" 0; the abortion question keeps its codes from 1 ("never be permitted") to 4 ("always be able to obtain an abortion as a matter of personal choice"). None of these questions offers "Not sure"; a question a respondent skipped is blank in the file, and the 696 respondents who skipped any of the 28 are left out rather than filled in, which leaves 16,304. Every statistic uses the survey's weights (commonweight).</p>
+      <h3>Principal components</h3>
+      <p>Each answer <var>x<sub>j</sub></var> is standardised, <var>z<sub>j</sub></var> = (<var>x<sub>j</sub></var> − <var>m<sub>j</sub></var>)/<var>s<sub>j</sub></var>, with the weighted mean and standard deviation of question <var>j</var>, and <var>R</var> is the weighted correlation matrix of the 28 questions. Its eigen-decomposition</p>
+      <p class="eq"><var>R</var> = <var>V</var> Λ <var>V</var>ᵀ, &nbsp; <var>λ</var><sub>1</sub> ≥ <var>λ</var><sub>2</sub> ≥ … ≥ <var>λ</var><sub>28</sub>, &nbsp; Σ <var>λ<sub>k</sub></var> = 28</p>
+      <p>gives the axes, the columns <var>v<sub>k</sub></var> of <var>V</var>. Axis <var>k</var> explains the share <var>λ<sub>k</sub></var>/28 of the total variance. A respondent's score is <var>s<sub>k</sub></var> = Σ<sub><var>j</var></sub> <var>v<sub>jk</sub></var> <var>z<sub>j</sub></var> / √<var>λ<sub>k</sub></var>, so that the scores have weighted mean 0 and variance 1, and the loading of question <var>j</var> on axis <var>k</var>, <var>v<sub>jk</sub></var>√<var>λ<sub>k</sub></var>, is the correlation between the question and the axis. The data script fits this to the full survey; the page refits it in your browser, by Jacobi's method of plane rotations, whenever you change the questions, starting from the correlation matrix rounded to four decimals. With all 28 questions the page's loadings agree with the script's to within 0.0002, and a test checks it.</p>
+      <h3>Naming the axes</h3>
+      <p>An eigenvector's sign is arbitrary: −<var>v<sub>k</sub></var> is as good an axis as <var>v<sub>k</sub></var>. Axis 1 is turned so that its scores rise with the survey's ideology question (ideo5, 1 "Very liberal" to 5 "Very conservative"), the direction in which that scale is usually drawn; this is a convention, not a judgement. Its largest positive loadings are on building a wall between the U.S. and Mexico (0.76), cutting $9.4 billion from foreign aid and public broadcasting (0.69) and the tax bill (0.66); its largest negative loadings are on extending the Obamacare tax credits (−0.66), renewable electricity (−0.65) and stronger enforcement of the Clean Air and Clean Water Acts (−0.64). Axis 2 is turned so that its scores rise with the share of "Support" answers. Part 3 recomputes these descriptions for whichever questions you choose, and the page describes your position by these loadings and by the share of respondents below you, never with a political label.</p>
+      <h3>Your position</h3>
+      <p>Your answers are standardised with the survey's means and standard deviations, and your two scores <var>f</var> are the ones that best reproduce the answers you gave, by least squares on the loadings <var>L<sub>a</sub></var> of the questions you answered:</p>
+      <p class="eq"><var>f</var> = (<var>L<sub>a</sub></var>ᵀ<var>L<sub>a</sub></var>)⁻¹ <var>L<sub>a</sub></var>ᵀ <var>z<sub>a</sub></var></p>
+      <p>When every question is answered this is exactly the respondents' score formula, so you are placed on the same footing as they are; a skipped question is left out rather than filled in with a guess. The page asks for at least eight answers. The answers that contribute most to your axis 1 score are listed; every answer's part, added up, gives the score. The percentages are weighted shares of a random sample of 3,000 respondents bundled with the page, and the dark points are the weighted medians of the respondents who call themselves Democrats, Republicans and Independents (the survey's party identification question, pid3). In the full survey these medians are −0.86, 0.98 and −0.07 on axis 1. The cloud of respondents is shaped like an arch: people at either end of axis 1 support mainly one side's proposals and so say "Support" less often than people near the middle, who support popular proposals from both sides. In the sample, respondents who call themselves moderate average 0.13 on axis 2, and those who call themselves very liberal or very conservative −0.41 and −0.14.</p>
+      <h3>How many axes?</h3>
+      <p>The first eigenvalues are 8.66, 2.11, 1.29, 1.07 and 1.02. A common rule of thumb keeps every component with an eigenvalue above 1, which would keep five. Horn (1965) proposed comparing each eigenvalue with the eigenvalues of random data of the same size instead. The data script shuffles each question's answers among respondents 50 times, which keeps every question's split of answers but breaks the links between questions, and takes the 95th percentile of each eigenvalue: 1.13, 1.11 and 1.09 for the first three. Three components beat it, and the fourth (1.07 against 1.08) does not. The Marchenko-Pastur law gives the largest eigenvalue expected from <var>p</var> unrelated variables and <var>n</var> observations, about (1 + √(<var>p</var>/<var>n</var>))², which is 1.12 here with the weights' effective sample size of 8,580; again three components lie above it. The page shows two because a screen is flat. The third (4.6%) loads most on relaxing zoning (0.61), fewer police (0.46), tax incentives for low-income housing (0.42) and concealed-carry permits (0.39), and has no single theme.</p>
+      <h3>Factor analysis and rotation</h3>
+      <p>Principal components describe all the variance, including the part that is unique to each question. Factor analysis models only the variance that questions share. The data script also fits two and three factors by principal axis factoring, iterating the shared variance of each question from eight different starting values, which all reach the same answer. The factors' loadings match the components' almost exactly (congruence 0.9999 for the first, 0.994 for the second), so the axes are not an artefact of the method. Rotation is a different matter. Kaiser's (1958) varimax criterion turns the axes within the plane so that each question loads mainly on one of them. Here it turns the main axis and the agreement axis into "support for the proposals at one end" and "support for the proposals at the other end". The fit is identical; only the names change.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>What this cannot tell you</h2>
+      <ul>
+        <li><strong>What the questions would show with other wording.</strong> Every question but one asks whether you support a proposal, and the second axis is largely the habit of supporting. Wording also matters item by item. The proposal to "prohibit local municipalities and other public bodies from interfering with a person's ability to obtain a gender transition operation" protects access but is worded as a prohibition, and its loading on axis 1 is −0.16, against 0.59 for each of the other two questions on transgender issues; the data cannot say whether some respondents misread it. A question nearly everyone supports, such as background checks on all gun sales (93% weighted support), carries little information about differences and loads weakly.</li>
+        <li><strong>Anything outside the United States in 2025.</strong> The respondents are American adults interviewed after the November 2025 elections, from an opt-in panel matched and weighted to resemble the population. Several questions are about bills before Congress that year. A visitor from another country answers questions that may mean little there, and is compared with Americans.</li>
+        <li><strong>The structure of political thought.</strong> The axes are a property of these 28 questions, chosen by the survey's designers and then by this page. Leave out the environmental questions and the second axis's correlation with the share of "Support" answers falls from 0.87 to 0.65 in the sample; keep only the bills before Congress and it falls to 0.01. Principal components find the directions of greatest variance in the questions asked, not the dimensions of opinion in general.</li>
+        <li><strong>The best possible model of yes-or-no answers.</strong> Correlations between two-way answers understate how closely questions are related when most people answer one way, and principal components treat the abortion scale's four codes as equally spaced. Models built for such answers, such as item response theory, which Treier and Hillygus used, would be more accurate.</li>
+        <li><strong>What you are.</strong> Your scores say where your answers sit relative to American respondents in 2025, on axes fitted to them. They are not a label, and two people with the same scores can disagree on many questions.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Improvements and extensions</h2>
+      <ul>
+        <li>Fit the axes with tetrachoric correlations or an item response model that treats each answer as yes-or-no, and compare the loadings.</li>
+        <li>Model agreement explicitly, as Billiet and McClendon (2000) do with balanced sets of items, and show positions with it removed.</li>
+        <li>Add an uncertainty region around your position, from resampling the respondents and from the questions you skipped.</li>
+        <li>Repeat the analysis with earlier years of the CES, which asks some of the same questions every year, to see whether the axes move.</li>
+        <li>Add an open survey from another country whose licence allows its answers to be bundled, and compare its axes with these.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Sources</h2>
+      <p>Your answers are used only in this browser tab: the page makes no network requests and stores nothing.</p>
+      <ul class="refs">
+        <li>Schaffner, B., Pope, J., and Shih, M. (2026). CES Common Content, 2025. Harvard Dataverse, version 1.0. <a href="https://doi.org/10.7910/DVN/DFUGJR">doi:10.7910/DVN/DFUGJR</a>. Released under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>; retrieved 2 December 2026. The page bundles the wording of 28 questions, their weighted correlations, means and standard deviations, and the answers, weight, party identification and self-placed ideology of a random sample of 3,000 respondents, without any other information about them. Changes: questions and respondents selected, answers recoded, weights rescaled, statistics computed and rounded. The script that builds the file is <code>scripts/data/political_compass.py</code>.</li>
+        <li>Ansolabehere, S., Schaffner, B., and Pope, J. Guide to the 2024 Cooperative Election Study, second data release. In Cooperative Election Study Common Content, 2024, Harvard Dataverse, <a href="https://doi.org/10.7910/DVN/X11EP6">doi:10.7910/DVN/X11EP6</a>. The description of the sampling method.</li>
+        <li>Pearson, K. (1901). On lines and planes of closest fit to systems of points in space. <em>The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science</em>, 2(11), 559-572. <a href="https://doi.org/10.1080/14786440109462720">doi:10.1080/14786440109462720</a>.</li>
+        <li>Hotelling, H. (1933). Analysis of a complex of statistical variables into principal components. <em>Journal of Educational Psychology</em>, 24(6), 417-441, and 24(7), 498-520. <a href="https://doi.org/10.1037/h0071325">doi:10.1037/h0071325</a>, <a href="https://doi.org/10.1037/h0070888">doi:10.1037/h0070888</a>.</li>
+        <li>Kaiser, H. F. (1958). The varimax criterion for analytic rotation in factor analysis. <em>Psychometrika</em>, 23(3), 187-200. <a href="https://doi.org/10.1007/BF02289233">doi:10.1007/BF02289233</a>.</li>
+        <li>Horn, J. L. (1965). A rationale and test for the number of factors in factor analysis. <em>Psychometrika</em>, 30(2), 179-185. <a href="https://doi.org/10.1007/BF02289447">doi:10.1007/BF02289447</a>.</li>
+        <li>Marčenko, V. A., and Pastur, L. A. (1967). Distribution of eigenvalues for some sets of random matrices. <em>Mathematics of the USSR-Sbornik</em>, 1(4), 457-483. <a href="https://doi.org/10.1070/SM1967v001n04ABEH001994">doi:10.1070/SM1967v001n04ABEH001994</a>.</li>
+        <li>Ansolabehere, S., Rodden, J., and Snyder, J. M. (2008). The strength of issues: using multiple measures to gauge preference stability, ideological constraint, and issue voting. <em>American Political Science Review</em>, 102(2), 215-232. <a href="https://doi.org/10.1017/S0003055408080210">doi:10.1017/S0003055408080210</a>. Quoted from the abstract.</li>
+        <li>Treier, S., and Hillygus, D. S. (2009). The nature of political ideology in the contemporary electorate. <em>Public Opinion Quarterly</em>, 73(4), 679-703. <a href="https://doi.org/10.1093/poq/nfp067">doi:10.1093/poq/nfp067</a>. Quoted from the abstract.</li>
+        <li>Billiet, J. B., and McClendon, M. J. (2000). Modeling acquiescence in measurement models for two balanced sets of items. <em>Structural Equation Modeling</em>, 7(4), 608-628. <a href="https://doi.org/10.1207/S15328007SEM0704_5">doi:10.1207/S15328007SEM0704_5</a>. Quoted from the abstract.</li>
+        <li>The Political Compass. Analysis page, <a href="https://www.politicalcompass.org/analysis2">politicalcompass.org/analysis2</a>, read 11 December 2026.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../challenge-data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

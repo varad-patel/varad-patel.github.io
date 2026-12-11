@@ -1,0 +1,7 @@
+{
+  "question": "If the axes of a political map are found in real survey answers instead of chosen in advance, what are they, and where does a visitor sit on them?",
+  "finding": "In 16,304 answers to 28 policy questions from the 2025 Cooperative Election Study, the main axis explains 30.9% of the variation and correlates 0.73 with self-placed ideology, while the second (7.5%) is mostly how readily people answer \"Support\": it correlates 0.88 with the share of proposals a respondent supports.",
+  "limit": "The axes are a property of these 28 American questions and their wording: other questions, another country or another year would give other axes, and the second axis largely reflects the support-or-oppose format.",
+  "sources": ["CES Common Content 2025 (Schaffner, Pope and Shih 2026), CC0 1.0", "Pearson (1901)", "Horn (1965)", "Kaiser (1958)"],
+  "built": "2026-10-29"
+}
