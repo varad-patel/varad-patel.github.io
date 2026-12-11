@@ -1923,7 +1923,19 @@ window.CHALLENGE = {
    "concept": "Measuring democracy",
    "skills": "Data cleaning, index comparison",
    "section": 4,
-   "date": "2027-01-23"
+   "date": "2027-01-23",
+   "built": "2026-10-29",
+   "question": "Where do the main openly licensed democracy indices rank a country differently, and which components cause the gap?",
+   "finding": "In 2020 V-Dem's participatory democracy index places Singapore at percentile 15 to 16 of the 171 countries all eight indices rate and its egalitarian index at 50 to 51, a 33.9-point gap in which the local government index (scored 0) takes the largest Shapley share, 15.7 points; across the 171 countries the median largest gap is 13.5 points.",
+   "limit": "Percentile ranks drop the distances between scores and the uncertainty around them, and Freedom House, Polity5 and the EIU index could not be included because their terms do not allow republishing.",
+   "sources": [
+    "V-Dem v16 (CC BY-SA 4.0)",
+    "Lexical Index of Electoral Democracy (CC0)",
+    "Boix-Miller-Rosato (CC0)",
+    "World Bank WGI (CC BY 4.0)"
+   ],
+   "img": "img/106.jpg",
+   "url": "106/"
   },
   {
    "id": 107,
@@ -1932,7 +1944,17 @@ window.CHALLENGE = {
    "concept": "Modernisation theory",
    "skills": "Regression, lagged effects",
    "section": 4,
-   "date": "2027-01-24"
+   "date": "2027-01-24",
+   "built": "2026-10-29",
+   "question": "How much of the link between development and democracy survives lags, year effects and country fixed effects, and what still stands between that link and a causal claim?",
+   "finding": "Every five years from 1965 to 2025 in 173 countries, a doubling of GDP per person goes with an electoral democracy index 0.074 points higher five years later when countries are pooled (95% interval 0.057 to 0.090), but only 0.007 (-0.017 to 0.031) once each country is compared with itself and shared years are taken out.",
+   "limit": "Even with lags and fixed effects the estimates are associations: they cannot rule out reverse causality or causes that change within a country over time.",
+   "sources": [
+    "V-Dem v16 (CC BY-SA 4.0)",
+    "World Bank WDI (CC BY 4.0)"
+   ],
+   "img": "img/107.jpg",
+   "url": "107/"
   },
   {
    "id": 108,
