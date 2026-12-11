@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corruption and Development · 365 projects</title>
+  <meta name="description" content="Compare countries on corruption and income with two open measures, see how the link changes across countries and within them, and try instrumental variables in a simulated world.">
+  <link rel="preload" href="../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    .d112-h { font-size: 1.15rem; margin: 6px 0 4px; }
+    .d112-part { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding-top: 14px; border-top: 1px solid var(--grid); scroll-margin-top: 12px; }
+    .d112-src { overflow-wrap: anywhere; margin: 0; }
+    .d112-jump { display: flex; flex-wrap: wrap; gap: 2px 18px; }
+    .d112-jump a { padding: 6px 0; }
+    @media (min-width: 861px) { .d112-jump { display: none; } }
+    .d112-progress:empty { display: none; }
+    .d112-progress { margin: 0; }
+    .d112-presets { gap: 6px 8px; }
+    .d112-presets .btn { white-space: normal; text-align: left; }
+    .d112-sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px 24px; }
+    .tbl.rt th, .tbl.rt td { white-space: normal; overflow-wrap: anywhere; }
+    .d112-tw { container-type: inline-size; }
+    .rt caption { font-weight: 600; font-size: 0.86rem; color: var(--slate); text-align: left; }
+    .rt th[scope="row"] { font-weight: 600; }
+    @container (max-width: 560px) {
+      .rt, .rt tbody, .rt tr, .rt th, .rt td, .rt caption { display: block; }
+      .rt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .rt tr { padding: 8px 0; border-bottom: 1px solid var(--grid); }
+      .rt th[scope="row"], .rt td { border: 0; padding: 1px 0; }
+      .rt td { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 14px; text-align: right; }
+      .rt td::before { content: attr(data-label); color: var(--slate); text-align: left; margin-right: auto; }
+    }
+    @media (max-width: 560px) {
+      .rt, .rt tbody, .rt tr, .rt th, .rt td, .rt caption { display: block; }
+      .rt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .rt tr { padding: 8px 0; border-bottom: 1px solid var(--grid); }
+      .rt th[scope="row"], .rt td { border: 0; padding: 1px 0; }
+      .rt td { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 14px; text-align: right; }
+      .rt td::before { content: attr(data-label); color: var(--slate); text-align: left; margin-right: auto; }
+    }
+  </style>
+</head>
+<body class="proj" data-day="112">
+  <main class="wrap">
+    <header class="p-head">
+      <h1>Corruption and Development</h1>
+      <p class="lede">Richer countries are less corrupt. Compare countries on two open measures of corruption and on income, see how much of the link survives when each country is compared only with itself, and try the idea of an instrumental variable in a simulated world.</p>
+    </header>
+
+    <section class="tool" id="app" aria-label="Corruption and development explorer">
+      <noscript><p>This tool needs JavaScript to run.</p></noscript>
+    </section>
+
+    <section class="p-sec finding">
+      <h2>One finding</h2>
+      <p>With the page as it opens (V-Dem's index, 2025, nothing held fixed), each 0.1 more on V-Dem's political corruption index goes with 22.5% lower GDP per person across 164 countries (95% interval 19.4% to 25.6% lower), and the index alone matches 42% of the differences in log income. Within the same countries from 1996 to 2025, with each country's own level and each year's common shift removed, a rise of 0.1 goes with only 2.9% lower GDP per person (0.2% to 5.5% lower).</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>The idea</h2>
+      <p>Corruption, the use of public office for private gain, is one of the most common explanations offered for why some countries stay poor. Bribes act as a tax on investment, officials steer contracts to friends, and money meant for roads and schools disappears. In 1995 Paolo Mauro put numbers on the argument: across countries, subjective indices of corruption went with lower investment and so lower growth.</p>
+      <p>The difficulty is that the arrow can point the other way. Richer countries can afford well-paid civil servants, auditors and courts, and their citizens can afford to demand clean government; Glaeser and colleagues argued in 2004 that growth and human capital tend to come first and better institutions after. Both corruption and poverty may also come from something deeper, such as history or the capacity of the state. A scatter of countries cannot separate these stories.</p>
+      <p>Economists have two ways of trying. One is to compare each country with itself over time, which removes everything about a country that does not change. The other is an instrumental variable: something that shifts corruption but has no other route to income. The second idea is powerful and fragile, and this page explains it with a simulation rather than with an estimate it could not defend.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>How it works</h2>
+      <h3>The measures</h3>
+      <p><strong>V-Dem's political corruption index</strong> (v2x_corr, codebook section 5.7.1) runs from 0 to 1, higher meaning more corrupt. It is the average of four parts, public-sector corruption, executive corruption, legislative corruption and judicial corruption, each built from country experts' ratings by V-Dem's measurement model; V-Dem publishes a 68% interval for each value, which the comparison table shows. <strong>The World Bank's control of corruption estimate</strong> (Worldwide Governance Indicators) captures "perceptions of the extent to which public power is used for private gain"; it combines many surveys and expert ratings with an unobserved components model, is scaled roughly from −2.5 to 2.5 with higher meaning less corrupt, and comes with a standard error. It was published every two years before 2002. Income is GDP per person at purchasing power parity in constant 2021 international dollars (World Bank).</p>
+      <h3>Across countries</h3>
+      <p>For a chosen year the tool fits, by ordinary least squares over countries <var>i</var>,</p>
+      <p class="eq">ln <var>GDP</var><sub><var>i</var></sub> = <var>a</var> + <var>b</var> · <var>corruption</var><sub><var>i</var></sub> (+ <var>c</var> · <var>democracy</var><sub><var>i</var></sub> + region effects) + <var>e</var><sub><var>i</var></sub>,</p>
+      <p>and reports 100 (e<sup><var>b</var> × step</sup> − 1), the per cent difference in GDP per person for a step of 0.1 on V-Dem's index or 1 point on the World Bank's, with heteroskedasticity-robust (HC1) intervals. Holding V-Dem's six regions fixed, the 2025 association falls from 22.5% to 15.0% lower per 0.1, and the explained share rises from 42% to 72%. The World Bank measure gives 135% higher GDP per person for each point of control of corruption across the same 164 countries, with 53% of the variation matched.</p>
+      <p>The chart draws two lines: income regressed on corruption, and corruption regressed on income. Their slopes, <var>b</var> and <var>b</var>′, satisfy <var>b</var> × <var>b</var>′ = <var>R</var><sup>2</sup>, so they coincide only for a perfect fit. In 2025 the first line has a slope of −2.55 log points per unit of the index, the second, read the same way, −6.0. The data fix the correlation, not which variable responds to which.</p>
+      <h3>Within countries</h3>
+      <p>The within comparison fits</p>
+      <p class="eq">ln <var>GDP</var><sub><var>it</var></sub> = <var>α</var><sub><var>i</var></sub> + <var>λ</var><sub><var>t</var></sub> + <var>b</var> · <var>corruption</var><sub><var>it</var></sub> + <var>e</var><sub><var>it</var></sub></p>
+      <p>over 1996 to 2025, with one effect per country and one per year. By the Frisch-Waugh-Lovell theorem the country effects are removed by subtracting each country's own means and the year effects enter as demeaned year indicators, whose cross-products have closed forms, so the fit needs no matrix with a column per country. Intervals are clustered by country with the factor <var>G</var>/(<var>G</var> − 1) × (<var>n</var> − 1)/(<var>n</var> − <var>K</var>), <var>K</var> counting every country and year effect. For the World Bank measure the within estimate is 27.6% per point (18.5% to 37.3%), against 135% across countries. Both fits match statsmodels to nine decimals.</p>
+      <h3>Instrumental variables, as ideas</h3>
+      <p>Suppose a hidden trait <var>u</var>, say the capacity of the state, raises income and lowers corruption. Then the plain regression mixes the effect of corruption with the effect of <var>u</var>. An instrument <var>z</var> must satisfy two conditions: <strong>relevance</strong>, it moves corruption; and <strong>exclusion</strong>, it reaches income only through corruption and is unrelated to <var>u</var>. With one instrument the estimate is</p>
+      <p class="eq"><var>b</var><sub>IV</sub> = Cov(<var>z</var>, ln <var>GDP</var>) / Cov(<var>z</var>, <var>corruption</var>),</p>
+      <p>the instrument's link with income divided by its link with corruption. Relevance can be checked in the data (the first-stage <var>F</var> statistic; a common rule of thumb treats values below 10 as a warning of a weak instrument). Exclusion cannot: it is an argument about the world.</p>
+      <p>The best-known attempt in this literature is not about corruption itself. Acemoglu, Johnson and Robinson (2001) argued that where European settlers faced high mortality they set up extractive institutions that persisted, and used settler mortality as an instrument for current institutions (protection against expropriation), finding large effects of institutions on income per head. In a comment, Albouy (2012) showed that 36 of their 64 countries are assigned mortality rates from other countries, and that the rates mix records of labourers, bishops and soldiers, often on campaign; correcting for these issues, he found the link between mortality and expropriation risk not robust and the instrumental-variable estimates unreliable, often with infinite confidence intervals. Acemoglu, Johnson and Robinson (2012) answered that his corrections drop much of their sample and code a campaign indicator inconsistently, and that limiting outliers makes their results robust. Glaeser and colleagues (2004) argued more broadly that settlers brought human capital as well as institutions, which would break exclusion. For corruption itself, Mauro (1995) used ethnolinguistic fractionalisation as an instrument, which is open to the same kind of question: fractionalisation may affect income through routes other than corruption.</p>
+      <p>The simulation makes these points concrete. It draws 1,000 samples from <var>c</var> = <var>π</var><var>z</var> + <var>κ</var><var>u</var> + <var>e</var><sub>1</sub> and <var>y</var> = <var>β</var><var>c</var> − <var>κ</var><var>u</var> + <var>δ</var><var>z</var> + <var>e</var><sub>2</sub>, all standard normal, with your <var>β</var> (true effect), <var>κ</var> (confounding), <var>π</var> (instrument strength), <var>δ</var> (a direct path from the instrument to income) and sample size. As samples grow, OLS tends to <var>β</var> + (<var>δ</var><var>π</var> − <var>κ</var><sup>2</sup>)/(<var>π</var><sup>2</sup> + <var>κ</var><sup>2</sup> + 1) and IV to <var>β</var> + <var>δ</var>/<var>π</var>. With the first preset (<var>β</var> = −0.5, <var>κ</var> = 1, <var>π</var> = 0.6, 100 countries) the median OLS estimate is −0.92 and the median IV estimate −0.49, with a median first-stage <var>F</var> of 17.7 and 17% of samples below 10. A weak instrument scatters IV estimates widely; a direct path of 0.3 moves IV's limit to 0, further from the truth than OLS.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>What this cannot tell you</h2>
+      <ul>
+        <li><strong>Whether corruption makes countries poor.</strong> Every number in the regression panel is an association. Income may reduce corruption, a third factor may drive both, and the within-country estimate removes only what does not change over time.</li>
+        <li><strong>How much corruption there is.</strong> Both measures are ratings: V-Dem's by country experts, the World Bank's from surveys and assessments. Olken (2009) compared Indonesian villagers' perceptions of corruption in road projects with measured missing spending and found the perceptions informative but weak and biased. Raters who know a country is rich may also judge it cleaner, which would inflate the cross-country link.</li>
+        <li><strong>A credible instrumental-variable estimate.</strong> No instrument for corruption satisfies exclusion beyond doubt, and the settler-mortality series measures something else (the disease environment of colonial settlers, used for institutions in former colonies), so the page shows the method in simulation only.</li>
+        <li><strong>Small changes within countries.</strong> Corruption indices move slowly, so the within estimate rests on modest changes and is imprecise; measurement error in those changes also pulls it towards zero.</li>
+        <li><strong>Countries without figures.</strong> Places with no GDP figure at purchasing power parity drop out (about 164 to 167 countries remain in recent years), and they are not missing at random.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Improvements and extensions</h2>
+      <ul>
+        <li>Use V-Dem's posterior draws to carry the uncertainty in the corruption index into the regression.</li>
+        <li>Add lags: does a fall in corruption precede faster growth, or follow it?</li>
+        <li>Replace perceptions with measured outcomes where they exist, such as audit findings or price gaps in public procurement.</li>
+        <li>Compare the four parts of V-Dem's index (executive, public sector, legislative, judicial) one at a time.</li>
+        <li>Add an overidentified simulation with two instruments and a test of overidentifying restrictions, and show how little it can say when both instruments fail together.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Data and sources</h2>
+      <ul class="refs">
+        <li>Coppedge, M., Gerring, J., Knutsen, C. H., Lindberg, S. I., Teorell, J., and others (2026). V-Dem Country-Year Dataset v16. https://doi.org/10.23696/vdemds26. Variables v2x_corr (with v2x_corr_codelow and v2x_corr_codehigh), v2x_polyarchy and e_regionpol_6C. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Retrieved 2 December 2026. Changes: kept to three decimals and joined to World Bank series; the bundled file is shared under the same licence.</li>
+        <li>World Bank, Worldwide Governance Indicators, 2026 update: control of corruption, estimate (GOV_WGI_CC.EST) and standard error (GOV_WGI_CC.SE). <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Retrieved 2 December 2026. Changes: rounded to three decimals.</li>
+        <li>World Bank, World Development Indicators: GDP per capita, PPP, constant 2021 international $ (NY.GDP.PCAP.PP.KD); life expectancy at birth (SP.DYN.LE00.IN). <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Retrieved 2 December 2026. Changes: rounded and joined by ISO code.</li>
+        <li>Not used: Transparency International's Corruption Perceptions Index, whose content is licensed under CC BY-ND 4.0, where "it is not permitted to remix or change the content" (CPI 2024 FAQs); this page rounds, reshapes and joins every series.</li>
+        <li>Mauro, P. (1995). Corruption and growth. <em>Quarterly Journal of Economics</em>, 110(3), 681-712.</li>
+        <li>Acemoglu, D., Johnson, S., and Robinson, J. A. (2001). The colonial origins of comparative development: an empirical investigation. <em>American Economic Review</em>, 91(5), 1369-1401.</li>
+        <li>Albouy, D. Y. (2012). The colonial origins of comparative development: an empirical investigation: comment. <em>American Economic Review</em>, 102(6), 3059-3076.</li>
+        <li>Acemoglu, D., Johnson, S., and Robinson, J. A. (2012). The colonial origins of comparative development: an empirical investigation: reply. <em>American Economic Review</em>, 102(6), 3077-3110.</li>
+        <li>Glaeser, E. L., La Porta, R., Lopez-de-Silanes, F., and Shleifer, A. (2004). Do institutions cause growth? <em>Journal of Economic Growth</em>, 9(3), 271-303.</li>
+        <li>Olken, B. A. (2009). Corruption perceptions vs. corruption reality. <em>Journal of Public Economics</em>, 93(7-8), 950-964.</li>
+        <li>Staiger, D., and Stock, J. H. (1997). Instrumental variables regression with weak instruments. <em>Econometrica</em>, 65(3), 557-586.</li>
+        <li>Kaufmann, D., Kraay, A., and Mastruzzi, M. (2011). The Worldwide Governance Indicators: methodology and analytical issues. <em>Hague Journal on the Rule of Law</em>, 3(2), 220-246.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../challenge-data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

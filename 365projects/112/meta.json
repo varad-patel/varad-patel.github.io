@@ -1,0 +1,7 @@
+{
+  "question": "How closely does corruption track income across countries and within them, and what would an instrumental variable need to show that one causes the other?",
+  "finding": "In 2025 each 0.1 more on V-Dem's political corruption index goes with 22.5% lower GDP per person across 164 countries, but within the same countries from 1996 to 2025 a rise of 0.1 goes with only 2.9% lower GDP per person.",
+  "limit": "Both corruption measures are ratings, and neither the cross-country nor the within-country association shows which way the influence runs; the instrumental-variable section is a simulation, not an estimate.",
+  "sources": ["V-Dem", "World Bank"],
+  "built": "2026-10-29"
+}
