@@ -2094,7 +2094,19 @@ window.CHALLENGE = {
    "concept": "Ideology",
    "skills": "PCA, factor analysis",
    "section": 4,
-   "date": "2027-02-01"
+   "date": "2027-02-01",
+   "built": "2026-10-29",
+   "question": "If the axes of a political map are found in real survey answers instead of chosen in advance, what are they, and where does a visitor sit on them?",
+   "finding": "In 16,304 answers to 28 policy questions from the 2025 Cooperative Election Study, the main axis explains 30.9% of the variation and correlates 0.73 with self-placed ideology, while the second (7.5%) is mostly how readily people answer \"Support\": it correlates 0.88 with the share of proposals a respondent supports.",
+   "limit": "The axes are a property of these 28 American questions and their wording: other questions, another country or another year would give other axes, and the second axis largely reflects the support-or-oppose format.",
+   "sources": [
+    "CES Common Content 2025 (Schaffner, Pope and Shih 2026), CC0 1.0",
+    "Pearson (1901)",
+    "Horn (1965)",
+    "Kaiser (1958)"
+   ],
+   "img": "img/115.jpg",
+   "url": "115/"
   },
   {
    "id": 116,
@@ -2103,7 +2115,18 @@ window.CHALLENGE = {
    "concept": "Scientific method",
    "skills": "Multiple comparisons, p-values",
    "section": 5,
-   "date": "2027-02-02"
+   "date": "2027-02-02",
+   "built": "2026-10-29",
+   "question": "If a researcher may choose how to analyse an experiment after seeing the data, how often will pure noise produce a significant result, and can a correction for multiple comparisons undo it?",
+   "finding": "In 2,000 simulated studies of pure noise the preregistered analysis was significant in 5.1%, but a researcher free to take six common forks found an effect in 87.3%; Bonferroni over all 240 analyses brought that to 6.6%, not 5%, because dropping outliers before a t-test makes even one analysis significant 9.5% of the time.",
+   "limit": "The forks and the study are illustrative, so the size of the inflation shows what flexible analysis can do, not how often or how much it happens in any real field.",
+   "sources": [
+    "Simmons, Nelson and Simonsohn (2011)",
+    "Holm (1979)",
+    "Benjamini and Hochberg (1995)"
+   ],
+   "img": "img/116.jpg",
+   "url": "116/"
   },
   {
    "id": 117,
@@ -2112,7 +2135,19 @@ window.CHALLENGE = {
    "concept": "Science and incentives",
    "skills": "Power analysis, meta-analysis",
    "section": 5,
-   "date": "2027-02-03"
+   "date": "2027-02-03",
+   "built": "2026-10-29",
+   "question": "How do small studies, bias and the choice of what gets published shape a scientific literature, and how many of its findings would survive replication?",
+   "finding": "In a simulated field where 10% of hypotheses are true, groups have 20 people and 10% of failures are reported as findings, 80% of published findings are false and 12.5% replicate; making every study ten times larger removes the exaggeration of real effects but still leaves 57% of findings false, because bias then produces most of them.",
+   "limit": "The share of true hypotheses, the effect sizes and the amount of bias are chosen, not measured, so the simulator shows the consequences of assumptions rather than the state of any real field.",
+   "sources": [
+    "Ioannidis (2005)",
+    "Button et al. (2013)",
+    "Open Science Collaboration (2015)",
+    "Egger et al. (1997)"
+   ],
+   "img": "img/117.jpg",
+   "url": "117/"
   },
   {
    "id": 118,
