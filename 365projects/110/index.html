@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Protest Trends and Predictors · 365 projects</title>
+  <meta name="description" content="Pick a country and an issue and see how many protests against the government the Mass Mobilization project recorded each year from 1990 to 2019, the trend, and which economic and political factors go with more or fewer of them.">
+  <link rel="preload" href="../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    .d110-h { font-size: 1.15rem; margin: 6px 0 4px; }
+    .d110-part { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding-top: 14px; border-top: 1px solid var(--grid); scroll-margin-top: 12px; }
+    .d110-src { overflow-wrap: anywhere; margin: 0; }
+    .d110-jump { display: flex; flex-wrap: wrap; gap: 2px 18px; }
+    .d110-jump a { padding: 6px 0; }
+    @media (min-width: 861px) { .d110-jump { display: none; } }
+    .d110-more summary { cursor: pointer; font-weight: 600; padding: 6px 0; width: fit-content; }
+    .d110-rules { margin: 6px 0 0; padding-left: 1.2em; display: grid; gap: 4px; }
+    .d110-mix .hbar .name { white-space: normal; overflow: visible; overflow-wrap: anywhere; line-height: 1.25; }
+    .tbl.rt th, .tbl.rt td { white-space: normal; overflow-wrap: anywhere; }
+    .d110-tw { container-type: inline-size; }
+    .rt caption { font-weight: 600; font-size: 0.86rem; color: var(--slate); text-align: left; }
+    .rt th[scope="row"] { font-weight: 600; }
+    @container (max-width: 560px) {
+      .rt, .rt tbody, .rt tr, .rt th, .rt td, .rt caption { display: block; }
+      .rt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .rt tr { padding: 8px 0; border-bottom: 1px solid var(--grid); }
+      .rt th[scope="row"], .rt td { border: 0; padding: 1px 0; }
+      .rt td { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 14px; text-align: right; }
+      .rt td::before { content: attr(data-label); color: var(--slate); text-align: left; margin-right: auto; }
+    }
+    @media (max-width: 560px) {
+      .rt, .rt tbody, .rt tr, .rt th, .rt td, .rt caption { display: block; }
+      .rt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .rt tr { padding: 8px 0; border-bottom: 1px solid var(--grid); }
+      .rt th[scope="row"], .rt td { border: 0; padding: 1px 0; }
+      .rt td { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 14px; text-align: right; }
+      .rt td::before { content: attr(data-label); color: var(--slate); text-align: left; margin-right: auto; }
+    }
+  </style>
+</head>
+<body class="proj" data-day="110">
+  <main class="wrap">
+    <header class="p-head">
+      <h1>Protest Trends and Predictors</h1>
+      <p class="lede">Pick a country and an issue to see how many protests against the government the press recorded each year from 1990 to 2019, which way the count was heading, and which economic and political conditions went with more or fewer of them.</p>
+    </header>
+
+    <section class="tool" id="app" aria-label="Protest trends and predictors">
+      <noscript><p>This tool needs JavaScript to run.</p></noscript>
+    </section>
+
+    <section class="p-sec finding">
+      <h2>One finding</h2>
+      <p>Choose Prices and taxes as the issue and leave the factors as they open. Across 154 countries from 1992 to 2019, the 1,201 protests over prices and taxes were 38% fewer in election years than in other years (rate ratio 0.62, 95% interval 0.51 to 0.77). Switch to Within each country, which compares each country only with its own other years, and the ratio is 0.63 (0.50 to 0.78). Whether fewer such protests happen, fewer are reported while elections fill the news, or fewer are counted (the project's coding manual leaves out rallies at which parties campaign before an election), the counts cannot say.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>The idea</h2>
+      <p>Mancur Olson argued in 1965 that large groups find it hard to act together: each member gains from a policy change whether or not they turn out, so many stay home. Yet people do march, in large numbers and sometimes at great risk. Research on collective action asks when they do: when grievances sharpen (prices rise, jobs vanish), when the costs of protest fall (freer politics, elections that focus attention), or when people see others already in the streets.</p>
+      <p>Answering with data means counting protests, and almost every cross-national count comes from news reports. The Mass Mobilization project, run by David Clark and Patrick Regan, coded protests against governments in 162 countries from newspaper and agency reports: who demanded what, how many took part, and how the state responded. Its data are in the public domain.</p>
+      <p>Two things make such counts hard to read. Protest is clustered: a country with one protest in a year often has many, so counts vary far more than chance alone would make them. And the press is selective: a protest that no covered newspaper reported is not in the data. A regression on reported events mixes the question "when do people protest?" with "when does the press notice?". This page lets you run the regressions and keeps that second question in view.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>How it works</h2>
+      <h3>Counting rules</h3>
+      <p>The data are version 4.0 of the Mass Mobilization file (1 January 1990 to 31 March 2020), 17,145 rows. The project defines its events as cases where "50 or more protesters publicly demonstrate against government". Its coding manual (May 2015) leaves out political rallies, at which parties demonstrate for their positions ahead of an election, demonstrations between rival communities, and strikes in private industry that involve no state policy. Its coders searched the New York Times, the Washington Post, the Christian Science Monitor and The Times of London first, and regional papers and news agencies when those gave too few articles. The tool counts:</p>
+      <ul>
+        <li><strong>One event</strong> is one row with protest = 1 (15,239 rows). An event that lasts several days is one row with a start and an end date; the tool counts it once, in its start year (the file's year column equals the start year in every row).</li>
+        <li><strong>Zero</strong> is a country-year that the file records with protest = 0. A country-year not in the file at all (before a country existed, or Austria after 2015, which the file stops covering) is missing, not zero.</li>
+        <li><strong>Issues</strong> are the project's seven demand categories: labour and wages, land and farming, police brutality, political behaviour and process, prices and taxes, removal of a politician, social restrictions. An event lists up to four demands and is counted once under each distinct category it names, so the issue counts add to more than the total: 70.5% of the 15,143 events of 1990 to 2019 name political behaviour and process, 14.6% labour and wages, 12.3% the removal of a politician, 9.3% prices and taxes.</li>
+        <li><strong>Violence</strong> is the file's protesterviolence flag.</li>
+        <li><strong>Years</strong> run from 1990 to 2019. The 96 events of January to March 2020 are left out so that every year is complete. The file has no rows for the United States. Its "Yugoslavia", "Serbia and Montenegro" and "Serbia" are joined into V-Dem's Serbia, and "USSR" (1990 and 1991) into V-Dem's Russia.</li>
+      </ul>
+      <h3>Trend</h3>
+      <p>The trend fits log E[<var>y</var><sub><var>t</var></sub>] = <var>a</var> + <var>b</var>(<var>t</var> − <var>t̄</var>) by Poisson maximum likelihood and reports exp(<var>b</var>) − 1, the change per year. Its interval multiplies the Poisson variance by the dispersion <var>φ</var> = Σ (<var>y</var> − <var>μ</var>)<sup>2</sup>/<var>μ</var> / (<var>n</var> − 2) when that exceeds 1 (quasi-Poisson). For the world total <var>φ</var> is about 19, and the count rises by 2.4% a year (1.5% to 3.2%), from 572 events in 1990 to 814 in 2019, with the most, 857, in 2015.</p>
+      <h3>Associated factors</h3>
+      <p>For country <var>i</var> and year <var>t</var> (1992 to 2019), the count <var>y</var><sub><var>it</var></sub> is modelled as Poisson with mean</p>
+      <p class="eq">E[<var>y</var><sub><var>it</var></sub>] = exp(<var>α</var> + <var>x</var><sub><var>it</var></sub>′<var>β</var>) across countries, or exp(<var>α</var><sub><var>i</var></sub> + <var>x</var><sub><var>it</var></sub>′<var>β</var>) within each country,</p>
+      <p>with <var>x</var> taken from the year before: log<sub>2</sub> GDP per person (constant 2015 dollars) and its growth, capped at ±25%, from the World Bank; consumer price inflation, capped at 100% and counted in tens of points; log<sub>2</sub> population; V-Dem's electoral democracy index; optionally V-Dem's index of freedom of expression and alternative sources of information; plus an indicator for a legislative or presidential election in the same year (V-Dem), and the calendar year. Each rate ratio is exp(<var>β</var> × unit).</p>
+      <p>Poisson maximum likelihood is used for its robustness, not because the counts are Poisson: the estimates stay consistent as long as the mean is right, and the intervals use the cluster-robust covariance by country, which allows for overdispersion and for a country's years being alike (Santos Silva and Tenreyro 2006; Wooldridge 1999). Across countries the factor is <var>G</var>/(<var>G</var> − 1) × (<var>n</var> − 1)/(<var>n</var> − <var>p</var>). Within countries, each country's level <var>α</var><sub><var>i</var></sub> is concentrated out: with <var>n</var><sub><var>i</var></sub> the country's total, the log-likelihood becomes Σ<sub><var>i</var></sub>Σ<sub><var>t</var></sub> <var>y</var><sub><var>it</var></sub> log <var>p</var><sub><var>it</var></sub>, <var>p</var><sub><var>it</var></sub> = exp(<var>x</var><sub><var>it</var></sub>′<var>β</var>) / Σ<sub><var>s</var></sub> exp(<var>x</var><sub><var>is</var></sub>′<var>β</var>), which gives the same <var>β</var> as one dummy per country (Hausman, Hall and Griliches 1984). Countries with no events of the chosen kind, or only one year, carry no information and drop out; the factor is <var>G</var>/(<var>G</var> − 1). Both fits use Newton-Raphson on concave log-likelihoods and agree with statsmodels to six decimals.</p>
+      <p>Across countries, a doubling of population goes with 25% more reported events (rate ratio 1.25, 1.18 to 1.32), and 0.1 more on the democracy index with 7% more (1.07, 1.02 to 1.12). Tick Freedom of expression and the democracy ratio falls to 0.95 (0.85 to 1.06) while freedom of expression takes 1.12 (1.01 to 1.24): the two indices move together (correlation 0.90), and the data cannot say whether freer countries have more protest or a press that reports more of it.</p>
+      <h3>A check against another source</h3>
+      <p>V-Dem asks country experts "how frequent and large have events of mass mobilization been" each year (v2cagenmob). Across 4,705 country-years the correlation of log(1 + events) with that score is 0.36, and 0.31 once each country's own averages are removed. The two measures agree, but loosely. They also count different things: V-Dem's question takes in strikes and rallies organised by the state, while the protest file counts a strike only when it makes a demand of the state and leaves pro-government rallies out.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>What this cannot tell you</h2>
+      <ul>
+        <li><strong>How many protests happened.</strong> An event is in the file only if a source the coders read reported it. The sources column names the New York Times for 24% of events, Agence France-Presse for 12%, The Times of London for at least 11% (counting only citations that name London), the Washington Post for 11% and the Associated Press for 9%. Large, violent and capital-city protests, and countries already in the news, are likelier to be reported (selection bias), and what is reported about size and demands can be wrong (description bias).</li>
+        <li><strong>Whether a factor causes protest.</strong> Every rate ratio is an association. A factor that changes the press's attention (an election, a freer media, a famous capital) shifts the reported count without any change in protest. Elections also change what the coders count: the coding manual excludes rallies at which parties campaign before an election, so a protest over prices that becomes part of a campaign may drop out of the file in an election year. Fixed effects remove differences in reporting that are constant within a country, not those that change over time.</li>
+        <li><strong>Trends in protest as such.</strong> A rising count can mean more protest, more news coverage, more archives online for the coders to search, or more countries covered (146 in 1990, 160 from 2011 to 2015). The trend is a trend in this file.</li>
+        <li><strong>Small or peaceful mobilisation.</strong> Gatherings under 50 people, online campaigns, strikes not directed at the government and protests against companies are outside the definition.</li>
+        <li><strong>Precise intervals for small countries and rare issues.</strong> With few events the fits rest on a handful of country-years; the trend's interval also treats years as independent, which they are not.</li>
+        <li><strong>The years after 2019.</strong> The file stops in March 2020, so the protests of the pandemic years and after are not here.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Improvements and extensions</h2>
+      <ul>
+        <li>Weight events by the size categories the file records, so that a march of 100,000 counts for more than one of 100.</li>
+        <li>Add the state's response (accommodation, arrests, killings) as an outcome, and ask which conditions go with repression.</li>
+        <li>Compare with GDELT, which is openly licensed and machine-coded from many more outlets, to see how much the choice of sources moves the counts.</li>
+        <li>Model reporting directly: the number of articles about a country each year, as a control for media attention.</li>
+        <li>Use a negative binomial or a dynamic count model with last year's count, to separate persistence from new grievances.</li>
+        <li>Allow for spill-over between neighbouring countries, as in the Arab uprisings of 2011.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Data and sources</h2>
+      <ul class="refs">
+        <li>Clark, D., and Regan, P. (2016). Mass Mobilization Protest Data. Harvard Dataverse, V5 (data version 4.0, 1990 to March 2020). https://doi.org/10.7910/DVN/HTTWYL. <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. Retrieved through Dataverse's access API, which serves the same rows as the original CSV, on 2 December 2026 and again on 11 December 2026, with identical counts. Changes: events counted by country, year and issue; free-text columns not used.</li>
+        <li>Coppedge, M., Gerring, J., Knutsen, C. H., Lindberg, S. I., Teorell, J., and others (2026). V-Dem Country-Year Dataset v16. https://doi.org/10.23696/vdemds26. Variables v2x_polyarchy, v2x_freexp_altinf, v2xel_elecparl, v2xel_elecpres and v2cagenmob. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Retrieved 2 and 11 December 2026. Changes: rounded and joined to the protest counts; the bundled file is shared under the same licence.</li>
+        <li>World Bank, World Development Indicators: GDP per capita, constant 2015 US$ (NY.GDP.PCAP.KD); population (SP.POP.TOTL); inflation, consumer prices (FP.CPI.TOTL.ZG). <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Retrieved 2 and 11 December 2026. Changes: rounded and joined by ISO code.</li>
+        <li>Not used: ACLED, whose licence allows only outputs that cannot be "reverse engineered to recreate the Licensed Content" and requires an account; country-year counts by issue would recreate it.</li>
+        <li>Olson, M. (1965). <em>The Logic of Collective Action: Public Goods and the Theory of Groups</em>. Harvard University Press.</li>
+        <li>Earl, J., Martin, A., McCarthy, J. D., and Soule, S. A. (2004). The use of newspaper data in the study of collective action. <em>Annual Review of Sociology</em>, 30, 65-80.</li>
+        <li>McCarthy, J. D., McPhail, C., and Smith, J. (1996). Images of protest: dimensions of selection bias in media coverage of Washington demonstrations, 1982 and 1991. <em>American Sociological Review</em>, 61(3), 478-499.</li>
+        <li>Ortiz, D. G., Myers, D. J., Walls, N. E., and Diaz, M.-E. D. (2005). Where do we stand with newspaper data? <em>Mobilization</em>, 10(3), 397-419.</li>
+        <li>Weidmann, N. B. (2016). A closer look at reporting bias in conflict event data. <em>American Journal of Political Science</em>, 60(1), 206-218.</li>
+        <li>Hausman, J., Hall, B. H., and Griliches, Z. (1984). Econometric models for count data with an application to the patents-R&amp;D relationship. <em>Econometrica</em>, 52(4), 909-938.</li>
+        <li>Wooldridge, J. M. (1999). Distribution-free estimation of some nonlinear panel data models. <em>Journal of Econometrics</em>, 90(1), 77-97.</li>
+        <li>Santos Silva, J. M. C., and Tenreyro, S. (2006). The log of gravity. <em>Review of Economics and Statistics</em>, 88(4), 641-658.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../challenge-data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

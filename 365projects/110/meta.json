@@ -1,0 +1,7 @@
+{
+  "question": "How has the number of reported protests against governments changed since 1990, by country and issue, and which economic and political conditions go with more or fewer of them?",
+  "finding": "Across 154 countries from 1992 to 2019, protests over prices and taxes were 38% fewer in election years than in other years (rate ratio 0.62, 95% interval 0.51 to 0.77), and 37% fewer when each country is compared only with itself (0.63, 0.50 to 0.78).",
+  "limit": "The counts come from news reports, so every trend and association mixes how much protest there was with how much the press reported.",
+  "sources": ["Mass Mobilization Protest Data", "V-Dem", "World Bank"],
+  "built": "2026-10-29"
+}
