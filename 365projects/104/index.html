@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turnout Predictor · 365 projects</title>
+  <meta name="description" content="Enter a constituency's age, education, housing, health and other Census 2021 figures and get its predicted turnout from a model fitted on the 2024 UK general election in England and Wales, with the drivers and an honest held-out test.">
+  <link rel="preload" href="../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    .d104-jump { gap: 2px 16px; margin-bottom: 10px; align-items: baseline; }
+    .d104-jump a { padding: 6px 0; }
+    @media (min-width: 861px) { .d104-jump { display: none; } }
+    .tool [id^="d104-"] { scroll-margin-top: 12px; }
+    .stat .v { font-size: 1.35rem; }
+    .tool .stat, .tool .stat .n, .tool .hint, .tool p { overflow-wrap: anywhere; }
+    .tool .d104-h { font-size: 1.08rem; margin-top: 10px; }
+    .d104-unit { font-weight: 400; color: var(--slate); }
+    .d104-drivers .hbar .name { white-space: normal; overflow-wrap: anywhere; }
+    .d104-model summary { cursor: pointer; font-weight: 600; font-size: 0.92rem; width: fit-content; padding: 2px 0; }
+    .d104-model[open] summary { margin-bottom: 8px; }
+    .d104-model { display: grid; gap: 10px; }
+    /* Tables: columns when there is room, one short labelled list per row when their own box is narrower. */
+    .d104-rt-box { container-type: inline-size; min-width: 0; }
+    .tbl.d104-rt th, .tbl.d104-rt td { white-space: normal; overflow-wrap: anywhere; vertical-align: top; }
+    .tbl.d104-rt thead th { overflow-wrap: normal; }
+    .tbl.d104-rt td.num { overflow-wrap: normal; } /* numbers may wrap at spaces, never inside a number */
+    .tbl.d104-rt tbody th[scope="row"] { font-weight: 600; }
+    .d104-rt caption { font-weight: 600; font-size: 0.86rem; color: var(--slate); text-align: left; }
+    @container (max-width: 560px) {
+      .d104-rt, .d104-rt tbody, .d104-rt tr, .d104-rt th, .d104-rt td, .d104-rt caption { display: block; }
+      .d104-rt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .d104-rt tr { padding: 8px 0; border-bottom: 1px solid var(--grid); }
+      .tbl.d104-rt tbody th[scope="row"], .d104-rt td { border: 0; padding: 1px 0; }
+      .d104-rt td { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 14px; text-align: right; }
+      .d104-rt td::before { content: attr(data-label); color: var(--slate); text-align: left; margin-right: auto; }
+    }
+    .p-sec .eq { white-space: normal; }
+    .p-sec .refs li { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body class="proj" data-day="104">
+  <main class="wrap">
+    <header class="p-head">
+      <h1>Turnout Predictor</h1>
+      <p class="lede">Why do some constituencies vote and others stay at home? Set a district's age, education, housing, health and other characteristics, or start from a real constituency, and see the turnout a model fitted on the 2024 general election in England and Wales predicts, what drives it, and how far to trust it.</p>
+    </header>
+
+    <section class="tool" id="app" aria-label="Turnout predictor">
+      <noscript><p>This tool needs JavaScript to run.</p></noscript>
+    </section>
+
+    <section class="p-sec finding">
+      <h2>One finding</h2>
+      <p>Held out ten constituencies in a hundred at a time, the model predicts turnout in places it has not seen with a typical error of 2.8 points, against 7.0 points for guessing the average. Across all 575, a typical gap in the share aged 65 and over, or in the share with degrees, goes with 3.1 points higher turnout, and one in the share in bad health with 2.7 points lower. The share of full-time students goes with 2.1 points lower turnout on its own (tick only "Full-time students" under Model settings), but with the other characteristics held fixed the effect is 0.4 points and its interval includes zero: the student areas differ in other ways too.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>The idea</h2>
+      <p>Turnout at UK general elections varies far more between places than between elections. In 2024, valid votes came from 40.0% of the registered electors in Manchester Rusholme, the lowest in England and Wales, and from 75.2% in Harpenden and Berkhamsted, the highest. Political scientists have studied such differences for decades: Benny Geys (2006) reviewed the studies that compare turnout across places, João Cancela and Geys (2016) extended that review with 102 more, and Kaat Smets and Carolien van Ham (2013) reviewed the studies of which individuals vote.</p>
+      <p>This page asks the aggregate question with open data: how well do a constituency's census characteristics predict the share of its electors who voted, and which characteristics carry the prediction? It fits one model to all 575 constituencies of England and Wales and lets you move any characteristic to see what the model expects.</p>
+      <p>The answer is easy to misread. A model of places is not a model of people. If constituencies with many students have low turnout, that could be because students vote less, or because the neighbourhoods where students live have other residents who vote less, or because students are registered in two places. William Robinson showed in 1950 that correlations between areas can differ greatly from those between the individuals in them, and the tool repeats the warning beside every result.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>How it works</h2>
+      <h3>The data</h3>
+      <p>Turnout is the number of valid votes divided by the registered electorate, the House of Commons Library's definition, for the general election of 4 July 2024. Characteristics come from the 2021 census of England and Wales (Scotland and Northern Ireland hold separate censuses, so their 82 constituencies are left out). Four census tables are published by ONS for the 2024 constituencies directly; the others (age, qualifications, tenure and health) are published for the 188,880 census output areas, which the tool's data script adds up into constituencies with ONS's best-fit lookup. Those sums agree with ONS's own constituency totals of residents to within 0.13% (an output area can straddle a boundary).</p>
+      <h3>The model</h3>
+      <p>Turnout is a share between 0 and 1, so a straight line could predict impossible values. The tool fits a fractional logit (Papke and Wooldridge 1996): for constituency <var>i</var> with characteristics <var>x</var><sub><var>i</var></sub>,</p>
+      <p class="eq">E[<var>turnout</var><sub><var>i</var></sub> | <var>x</var><sub><var>i</var></sub>] = Λ(<var>β</var><sub>0</sub> + <var>β</var><sub>1</sub><var>x</var><sub>1<var>i</var></sub> + … + <var>β</var><sub><var>k</var></sub><var>x</var><sub><var>ki</var></sub>), &nbsp; Λ(<var>z</var>) = 1 / (1 + e<sup>−<var>z</var></sup>)</p>
+      <p>The coefficients maximise the Bernoulli quasi-likelihood Σ<sub><var>i</var></sub> [<var>y</var><sub><var>i</var></sub> log <var>p</var><sub><var>i</var></sub> + (1 − <var>y</var><sub><var>i</var></sub>) log(1 − <var>p</var><sub><var>i</var></sub>)], which gives consistent estimates whenever the mean is right, even though turnout is not a count of independent coin flips. The fit uses Newton's method (iteratively reweighted least squares) from a flat start. Each constituency counts equally. The shares enter as fractions; density enters as its base-10 logarithm.</p>
+      <h3>Uncertainty and the drivers</h3>
+      <p>Standard errors are robust ("sandwich", with the <var>n</var>/(<var>n</var> − <var>k</var>) correction): <var>V</var> = <var>A</var><sup>−1</sup><var>BA</var><sup>−1</sup>, with <var>A</var> = Σ <var>p</var><sub><var>i</var></sub>(1 − <var>p</var><sub><var>i</var></sub>) <var>x</var><sub><var>i</var></sub><var>x</var><sub><var>i</var></sub>′ and <var>B</var> = Σ (<var>y</var><sub><var>i</var></sub> − <var>p</var><sub><var>i</var></sub>)² <var>x</var><sub><var>i</var></sub><var>x</var><sub><var>i</var></sub>′. A logit coefficient is hard to read, so the table reports average marginal effects: the change in predicted turnout as one characteristic rises, averaged over all constituencies,</p>
+      <p class="eq"><var>AME</var><sub><var>k</var></sub> = (1/<var>n</var>) Σ<sub><var>i</var></sub> <var>β</var><sub><var>k</var></sub> <var>p</var><sub><var>i</var></sub> (1 − <var>p</var><sub><var>i</var></sub>)</p>
+      <p>shown for a rise of one standard deviation across constituencies (one typical gap), with 95% intervals by the delta method. The prediction for your district has a 95% interval for its expected value from the same covariance. That interval is narrow because it is about the average district with those characteristics; a real district scatters around it, so the tool also gives the range that held 90% of the held-out errors.</p>
+      <p>The bars under "What moves this prediction" set one characteristic at a time to the district's value, with the others at the average constituency's, and show how far the predicted turnout moves. The curve is not a straight line, so the moves need not add up to the gap between the district and the average.</p>
+      <h3>The held-out test</h3>
+      <p>Fitting and judging a model on the same constituencies flatters it. The tool splits the constituencies into ten random groups (seeded, so the split is the same every time), fits the model on nine and predicts the tenth, and repeats for each group; or it holds out one region at a time and predicts it from the other nine, a harder test of whether the relationships travel. It compares the model's errors with the best simple rule, predicting the average turnout of the training constituencies.</p>
+      <h3>Checks</h3>
+      <p>The tests fit simulated data with known coefficients and recover them, check the average marginal effects against numerical derivatives, compare the robust standard errors with the spread of estimates across simulated samples, and compare the fit on the real data with an independent implementation (statsmodels in Python).</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>What this cannot tell you</h2>
+      <ul>
+        <li><strong>How individuals behave.</strong> Every relationship here is between constituencies. It does not show that students, homeowners or older people vote more or less than anyone else.</li>
+        <li><strong>Causes.</strong> Characteristics travel together: places with more graduates also have better health and more homeowners. The model shares credit among them by arithmetic, and removing one changes the others' effects.</li>
+        <li><strong>What the census missed.</strong> How close the contest was, campaigning, candidates and the date of the election all matter and are not in the model. The census was taken in March 2021, during the pandemic, three years before the election.</li>
+        <li><strong>The register.</strong> Turnout is a share of registered electors, not of eligible adults. Areas where many people move, such as student areas, can have registers that are both incomplete and out of date, which moves turnout in ways that have nothing to do with willingness to vote.</li>
+        <li><strong>Elections outside England and Wales, or other years.</strong> The model is fitted to one election in 575 constituencies. A district unlike any of them gets an extrapolation, and the tool says so.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Improvements and extensions</h2>
+      <ul>
+        <li>Add the closeness of the previous result and the number of candidates, which aggregate studies often find matter.</li>
+        <li>Fit the 2017 and 2019 elections on their own boundaries and see whether the drivers are stable.</li>
+        <li>Add Scotland from the 2022 Scottish census, published separately by National Records of Scotland.</li>
+        <li>Allow for spatial correlation: neighbouring constituencies share unmeasured influences, so the intervals are too narrow.</li>
+        <li>Compare with individual-level survey data (for example the British Election Study, under its terms) to see where district and individual relationships disagree.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Data and sources</h2>
+      <ul class="refs">
+        <li>House of Commons Library, UK Parliament election results, general election of 4 July 2024 (<a href="https://electionresults.parliament.uk/">electionresults.parliament.uk</a>; database copy at github.com/ukparliament/psephology-datasette): electorate and valid votes by constituency. Contains Parliamentary information licensed under the <a href="https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/">Open Parliament Licence v3.0</a>. Retrieved 2 December 2026.</li>
+        <li>Office for National Statistics, Census 2021, tables TS001, TS004, TS006, TS007A, TS037, TS054, TS066 and TS067, from Nomis. Source: Office for National Statistics licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Retrieved 2 December 2026. Changes: output areas summed into constituencies; counts turned into the shares described above.</li>
+        <li>Office for National Statistics, OA (2021) to Westminster Parliamentary Constituency (July 2024) Best Fit Lookup in EW, Open Geography Portal. Source: Office for National Statistics licensed under the Open Government Licence v3.0. Retrieved 2 December 2026.</li>
+        <li>Papke, L. E., and Wooldridge, J. M. (1996). Econometric methods for fractional response variables with an application to 401(k) plan participation rates. <em>Journal of Applied Econometrics</em>, 11(6), 619-632.</li>
+        <li>Robinson, W. S. (1950). Ecological correlations and the behavior of individuals. <em>American Sociological Review</em>, 15(3), 351-357.</li>
+        <li>Geys, B. (2006). Explaining voter turnout: a review of aggregate-level research. <em>Electoral Studies</em>, 25(4), 637-663.</li>
+        <li>Cancela, J., and Geys, B. (2016). Explaining voter turnout: a meta-analysis of national and subnational elections. <em>Electoral Studies</em>, 42, 264-275.</li>
+        <li>Smets, K., and van Ham, C. (2013). The embarrassment of riches? A meta-analysis of individual-level research on voter turnout. <em>Electoral Studies</em>, 32(2), 344-359.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../challenge-data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

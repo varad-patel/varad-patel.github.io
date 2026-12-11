@@ -1,0 +1,7 @@
+{
+  "question": "How well do a constituency's census characteristics predict its turnout, and which of them carry the prediction?",
+  "finding": "Fitted on the 575 constituencies of England and Wales at the 2024 general election, the model predicts held-out turnout with a typical error of 2.8 points against 7.0 for the average, and the student share's link with lower turnout (2.1 points per typical gap on its own) shrinks to 0.4 points, within its interval of zero, once the other characteristics are held fixed.",
+  "limit": "Relationships between constituencies do not show how individuals behave: a district-level link is not evidence about who in the district votes.",
+  "sources": ["House of Commons Library (Open Parliament Licence)", "ONS Census 2021 (Open Government Licence)"],
+  "built": "2026-10-29"
+}
