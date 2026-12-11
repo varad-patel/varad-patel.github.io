@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polarisation Index · 365 projects</title>
+  <meta name="description" content="Pick a country and period and see how far apart its parties stand over time, by five distance measures on expert-coded party positions, and how partisan the language of the House of Commons has been since 2005.">
+  <link rel="preload" href="../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    .d102-jump { gap: 2px 16px; margin-bottom: 10px; align-items: baseline; }
+    .d102-jump a { padding: 6px 0; }
+    @media (min-width: 861px) { .d102-jump { display: none; } }
+    .tool [id^="d102-"] { scroll-margin-top: 12px; }
+    .stat .v { font-size: 1.35rem; }
+    .tool .stat, .tool .stat .n, .tool .hint, .tool p { overflow-wrap: anywhere; }
+    .tool .d102-h { font-size: 1.08rem; margin-top: 10px; }
+    .d102-speech { display: grid; gap: 12px; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--rule); }
+    .d102-tag { font-weight: 400; color: var(--slate); }
+    .d102-current th, .d102-current td { background: #eef3fb; }
+    .d102-all summary { cursor: pointer; font-weight: 600; font-size: 0.92rem; width: fit-content; padding: 2px 0; }
+    .d102-all[open] summary { margin-bottom: 8px; }
+    /* Tables: columns when there is room, one short labelled list per row when their own box is narrower. */
+    .d102-rt-box { container-type: inline-size; min-width: 0; }
+    .tbl.d102-rt th, .tbl.d102-rt td { white-space: normal; overflow-wrap: anywhere; vertical-align: top; }
+    .tbl.d102-rt thead th { overflow-wrap: normal; }
+    .tbl.d102-rt td.num { overflow-wrap: normal; } /* numbers may wrap at spaces, never inside a number */
+    .tbl.d102-rt tbody th[scope="row"] { font-weight: 600; }
+    .d102-rt caption { font-weight: 600; font-size: 0.86rem; color: var(--slate); text-align: left; }
+    @container (max-width: 640px) {
+      .d102-rt, .d102-rt tbody, .d102-rt tr, .d102-rt th, .d102-rt td, .d102-rt caption { display: block; }
+      .d102-rt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .d102-rt tr { padding: 8px 0; border-bottom: 1px solid var(--grid); }
+      .tbl.d102-rt tbody th[scope="row"], .d102-rt td { border: 0; padding: 1px 0; }
+      .d102-rt td { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 14px; text-align: right; }
+      .d102-rt td::before { content: attr(data-label); color: var(--slate); text-align: left; margin-right: auto; }
+    }
+    .p-sec .eq { white-space: normal; }
+    .p-sec .refs li { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body class="proj" data-day="102">
+  <main class="wrap">
+    <header class="p-head">
+      <h1>Polarisation Index</h1>
+      <p class="lede">Are a country's parties moving apart? Pick a country and a period and see how far apart its parties stand at each election, by five stated distance measures, and how much the answer depends on which measure you pick. Below, the same question for the words spoken in the House of Commons.</p>
+    </header>
+
+    <section class="tool" id="app" aria-label="Polarisation explorer">
+      <noscript><p>This tool needs JavaScript to run.</p></noscript>
+    </section>
+
+    <section class="p-sec finding">
+      <h2>One finding</h2>
+      <p>The tool opens on the United Kingdom. On V-Party's economic left-right scale, Dalton's index fell from 4.21 in 1983 to 1.63 in 2001 and rose to 5.56 in 2019, the lowest and highest of the 13 elections since 1970 that V-Party codes (it has no row for February 1974), yet a straight-line trend over the whole period cannot be told from flat: the change is a U, not a drift. Switch "Position measured" to Immigration and the same elections show a rise. In the Commons, the leave-out partisanship of two-word phrases rose from 0.526 in 2005 to 0.558 in 2022 (a trend of 0.004 to 0.015 per decade), while the plug-in estimate sits 0.04 to 0.06 higher in every year: most of what the naive measure shows is the bias it is known for.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>The idea</h2>
+      <p>Polarisation is a word with several meanings. Commentators use it for voters who dislike each other (affective polarisation), for voters whose opinions have spread apart, and for parties that offer increasingly different programmes. This page measures the last: the distance between parties' positions, weighted by their support. Giovanni Sartori's <em>Parties and Party Systems</em> (1976) argued that systems with large ideological distances between parties work differently from those where parties crowd the centre, and Russell Dalton (2008) proposed the index used here as a simple way to compare the distance across countries and years.</p>
+      <p>Any such index rests on choices: which dimension (economics, immigration), whose judgement of the parties' positions, how to weight a large party against a small one, and whether to look at the spread of all parties or the gap between the two largest. Different choices can tell different stories about the same country, and the tool shows all of them side by side, with a table that counts how many say polarisation rose.</p>
+      <p>A second way to measure polarisation looks not at programmes but at language. Matthew Gentzkow, Jesse Shapiro and Matt Taddy (2019) asked how well an observer could guess a member of the US Congress's party from a single phrase, and showed that the obvious estimate of that is badly biased upwards when many phrases are rare. The tool applies their method to Labour and Conservative MPs in the House of Commons, where Andrew Peterson and Arthur Spirling (2018) had measured polarisation by how well a classifier could tell the parties' speeches apart.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>How it works</h2>
+      <h3>Party positions</h3>
+      <p>Positions come from V-Party (version 2), for which 711 experts rated parties at each election from 1970 to 2019. As a rule they coded every party that won more than 5% of the vote. The ratings are combined by V-Dem's Bayesian measurement model; the tool uses the version translated back to the original scale ("_osp"): economic left-right from 0 (far left) to 6 (far right), and immigration from 0 (strongly opposes) to 4 (strongly supports). Both are stretched linearly to 0 to 10 (multiplied by 10/6 and 10/4) so that every measure has the same range. A party's weight is its vote share (or seat share); the shares of the parties that are measured are rescaled to sum to one. Party names are V-Party's. For the UK its "Liberal Party" row stands for the Liberal Democrats from 1992 to 2015, and in 1983 and 1987 it carries the vote of the SDP-Liberal Alliance (25.4% and 22.6%) but only the Liberals' seats (2.6%), which matters only for the seat-weighted measure.</p>
+      <h3>The five measures</h3>
+      <p>For parties <var>i</var> with positions <var>x</var><sub><var>i</var></sub> on 0 to 10 and weights <var>w</var><sub><var>i</var></sub> summing to one:</p>
+      <p class="eq">Dalton's index: <var>PI</var> = 10 · √( Σ<sub><var>i</var></sub> <var>w</var><sub><var>i</var></sub> ((<var>x</var><sub><var>i</var></sub> − <var>x̄</var>) / 5)² ), &nbsp; <var>x̄</var> = Σ<sub><var>i</var></sub> <var>w</var><sub><var>i</var></sub> <var>x</var><sub><var>i</var></sub></p>
+      <p>Dalton's formula weights by vote share; the documentation of the Comparative Study of Electoral Systems computes the index with shares in per cent, which has the same effect as the factor 10 here. <var>PI</var> is twice the weighted standard deviation of the positions: 0 when every party stands at one point and 10 when the weight is split equally between the two ends of the scale. The tool computes it with vote shares (Dalton's choice), with seat shares (parties with seats only), and with every party weighted equally. The other two measures ignore size: the distance between the two parties with most votes, and the range between the two most distant parties.</p>
+      <h3>Uncertainty in the positions</h3>
+      <p>V-Party gives for each position an interval holding 70% of the measurement model's probability, which its codebook calls approximately one standard deviation each side. The shaded band redraws every position 400 times from a normal distribution with that standard deviation (kept within the scale) and shows where 90% of the recomputed index values fall. It covers the experts' disagreement, not the choice of measure.</p>
+      <h3>Trends</h3>
+      <p>The trend is the least-squares slope of the measure against the election date, given per decade, with a 95% interval from Student's <var>t</var> with <var>n</var> − 2 degrees of freedom. The tool says "rises" or "falls" only when the interval excludes zero, and needs four elections to say anything. It treats elections as independent and the trend as a straight line, both strong assumptions.</p>
+      <h3>Partisanship of speech</h3>
+      <p>Let <var>q</var><sup>R</sup> and <var>q</var><sup>L</sup> be the probabilities with which Conservative and Labour MPs use each phrase <var>j</var>. Gentzkow, Shapiro and Taddy define partisanship as the probability that an observer who starts at even odds assigns to the speaker's true party after hearing one phrase (equations 3 and 4 of their 2019 article):</p>
+      <p class="eq"><var>π</var> = ½ <var>q</var><sup>R</sup> · <var>ρ</var> + ½ <var>q</var><sup>L</sup> · (1 − <var>ρ</var>), &nbsp; <var>ρ</var><sub><var>j</var></sub> = <var>q</var><sup>R</sup><sub><var>j</var></sub> / (<var>q</var><sup>R</sup><sub><var>j</var></sub> + <var>q</var><sup>L</sup><sub><var>j</var></sub>)</p>
+      <p>It is 0.5 when the parties speak alike. The plug-in estimate (their equation 6) replaces the probabilities by each party's observed phrase frequencies. Because a phrase heard only a few times will often come mostly from one party by chance, that estimate is biased upwards, more so the rarer the phrases. The leave-out estimate (their equation 8) scores each MP's own phrase frequencies <var>q̂</var><sub><var>i</var></sub> with <var>ρ̂</var> computed from everyone else's speech, and averages within each party:</p>
+      <p class="eq"><var>π̂</var><sub>LO</sub> = ½ · mean<sub><var>i</var> ∈ R</sub> <var>q̂</var><sub><var>i</var></sub> · <var>ρ̂</var><sub>−<var>i</var></sub> + ½ · mean<sub><var>i</var> ∈ L</sub> <var>q̂</var><sub><var>i</var></sub> · (1 − <var>ρ̂</var><sub>−<var>i</var></sub>)</p>
+      <p>As a check the leave-out estimate is recomputed ten times with the party labels shuffled among the same MPs, which should give 0.5; the grey line shows it does. The text is the Commons chamber's Hansard for 12 days a year, spread evenly through the days that Hansard's calendar lists for the Commons (in 2006 and 2008 one of the 12 falls in the September recess and has no chamber debate, so those years have 11), from 2005 (the first year in which the Hansard API names the speaker of nearly every contribution) to 2025. Each MP's party on the day comes from Parliament's Members API; contributions from the chair are dropped. Words are put in lower case, apostrophes and hyphens are removed, and Snowball's English stop words and Commons forms of address ("hon.", "friend", "member") are dropped. A phrase is a single remaining word or two consecutive remaining words, and counts only if at least two MPs used it and it was said at least 10 times in the year. Unlike the original, words are not reduced to stems.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>What this cannot tell you</h2>
+      <ul>
+        <li><strong>Whether voters are polarised.</strong> These are distances between parties, as experts judge them, and between MPs' words. Voters' own views and their feelings about the other side need survey data.</li>
+        <li><strong>Positions that experts did not see.</strong> V-Party codes parties with more than 5% of the vote, so small parties at the edges are left out, and its positions stop in 2019. Experts can also anchor on a party's reputation: some parties keep the same score for decades.</li>
+        <li><strong>Which dimension matters.</strong> Two dimensions are offered. A system can converge on economics while diverging on immigration, as the UK's numbers suggest, and neither is "the" polarisation.</li>
+        <li><strong>Ideology from words.</strong> In the Commons the governing party answers questions and the opposition asks them, so part of the partisanship of speech is the language of government against opposition, and it changes when government changes hands. Topics also move with events. Twelve days a year is a sample, not the record: a year's count holds 22,000 to 41,000 two-word phrases from about 1,000 to 1,750 distinct ones, so each year's figure also depends on which days were drawn and what was debated on them. The shuffled-label check measures the noise from the party labels, not from the choice of days.</li>
+        <li><strong>A reliable trend from a dozen elections.</strong> Elections are few and not independent, and a straight line is a crude summary. The intervals are wide for good reason.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Improvements and extensions</h2>
+      <ul>
+        <li>Add ParlGov's party positions (released under CC0), which cover every party but give one fixed position per party, to separate changes in positions from changes in votes.</li>
+        <li>Offer a measure that rewards clustering into opposed camps, such as the polarisation measure of Esteban and Ray (1994).</li>
+        <li>Count the whole Hansard rather than a sample, stem the words, and fit Gentzkow, Shapiro and Taddy's penalised estimator, which also controls for speaker characteristics.</li>
+        <li>Apply the speech measure to other parliaments with open records, and compare it with the expert positions country by country.</li>
+        <li>Link to open survey microdata to put voters' positions beside the parties'.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Data and sources</h2>
+      <ul class="refs">
+        <li>Lindberg, S. I., Düpont, N., Higashijima, M., Kavasoglu, Y. B., Marquardt, K. L., Bernhard, M., Döring, H., Hicken, A., Laebens, M., Medzihorsky, J., Neundorf, A., Reuter, O. J., Ruth-Lovell, S., Weghorst, K. R., Wiesehomeier, N., Wright, J., Alizada, N., Bederke, P., Gastaldi, L., Grahn, S., Hindle, G., Ilchenko, N., von Römer, J., Wilson, S., Pemstein, D., and Seim, B. (2022). Varieties of Party Identity and Organization (V-Party) Dataset V2. Varieties of Democracy (V-Dem) Project. Distributed in the V-Dem Institute's vdemdata package (github.com/vdeminstitute/vdemdata). The package is released under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU General Public License v3</a>, and the selection bundled with this page (party names, vote and seat shares, two positions and their interval half-widths, rounded) is shared under the same licence, whose full text goes with this page as <a href="gpl-3.0.txt">gpl-3.0.txt</a>; the script that makes it is scripts/data/polarisation_positions.py in this site's repository. V-Dem's statement that its data are under CC BY-SA 4.0 names the main V-Dem dataset, not V-Party, and the V-Party codebook is marked "All rights reserved", so which terms V-Dem intends for V-Party is not settled. Retrieved 2 December 2026.</li>
+        <li>Hansard, House of Commons, via the Hansard API, and the UK Parliament Members API. Contains Parliamentary information licensed under the <a href="https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/">Open Parliament Licence v3.0</a>. Only yearly statistics are bundled. Retrieved 2 December 2026.</li>
+        <li>Dalton, R. J. (2008). The quantity and the quality of party systems: party system polarization, its measurement, and its consequences. <em>Comparative Political Studies</em>, 41(7), 899-920.</li>
+        <li>Gentzkow, M., Shapiro, J. M., and Taddy, M. (2019). Measuring group differences in high-dimensional choices: method and application to congressional speech. <em>Econometrica</em>, 87(4), 1307-1340.</li>
+        <li>Peterson, A., and Spirling, A. (2018). Classification accuracy as a substantive quantity of interest: measuring polarization in Westminster systems. <em>Political Analysis</em>, 26(1), 120-128.</li>
+        <li>Düpont, N., Kavasoglu, Y. B., Lührmann, A., and Reuter, O. J. (2022). A global perspective on party organizations. Validating the Varieties of Party Identity and Organization Dataset (V-Party). <em>Electoral Studies</em>, 75, 102423.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../challenge-data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

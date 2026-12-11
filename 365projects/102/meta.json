@@ -1,0 +1,7 @@
+{
+  "question": "How far apart do a country's parties stand at each election, and does the answer change with the distance measure, the dimension and the weights chosen?",
+  "finding": "In the UK, Dalton's index of economic left-right polarisation fell from 4.21 in 1983 to 1.63 in 2001 and rose to 5.56 in 2019 with no clear straight-line trend since 1970, while the leave-out partisanship of Commons speech rose from 0.526 in 2005 to 0.558 in 2022.",
+  "limit": "Positions are experts' judgements of parties with more than 5% of the vote, and the partisanship of speech also reflects the difference between government and opposition, so neither measures how polarised voters are.",
+  "sources": ["V-Party (V-Dem Institute, via vdemdata, GPL-3)", "Hansard (Open Parliament Licence)"],
+  "built": "2026-10-29"
+}
