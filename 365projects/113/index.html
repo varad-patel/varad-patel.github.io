@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Policy Diffusion Curves · 365 projects</title>
+  <meta name="description" content="Pick one of 724 policies and see how it spread across the US states: S-curves fitted to the adoption dates, a map year by year, and two tests of whether states followed their neighbours.">
+  <link rel="preload" href="../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    .d113-block { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding-top: 14px; border-top: 1px solid var(--grid); }
+    .tool .d113-block > h2 { font-size: 1.05rem; margin: 0; }
+    .d113-head { display: grid; gap: 4px; overflow-wrap: anywhere; }
+    .d113-title { font-weight: 700; font-size: 1.05rem; }
+    .d113-src { overflow-wrap: anywhere; }
+    .d113-presets { gap: 6px 8px; }
+    /* The policy list holds 724 options. Without size containment each change of choice makes the browser measure every
+       option again (about 30 ms in Chromium, enough to stall a click). app.js fixes the list's own height first. */
+    #app select.d113-big { contain: size; }
+    .d113-presets .btn { white-space: normal; text-align: left; }
+    .d113-msg:empty { display: none; }
+    .d113-progress:empty { display: none; }
+    .d113-jump { gap: 2px 16px; }
+    .d113-jump a { padding: 6px 0; }
+    @media (min-width: 861px) { .d113-jump { display: none; } }
+    #d113-h-curve, #d113-h-map, #d113-h-nb { scroll-margin-top: 12px; }
+    .d113-map { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 3px; max-width: 560px; }
+    .d113-tile { aspect-ratio: 1; min-width: 0; padding: 0; border: 1px solid var(--rule); border-radius: 3px; font: 600 clamp(0.6rem, 2.4vw, 0.8rem)/1 var(--sans); cursor: pointer; background: var(--grid); color: var(--ink); }
+    .d113-tile.done { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .d113-tile.now { background: #b5483a; color: #fff; border-color: #b5483a; }
+    .d113-tile.wait { background: #e8eee9; color: var(--ink); }
+    .d113-tile.out { background: #fff; color: var(--slate); border-style: dashed; }
+    .d113-tile.sel { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--focus); }
+    .d113-tile:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .d113-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; }
+    .d113-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .d113-legend i { display: inline-block; width: 14px; height: 14px; border: 1px solid var(--rule); border-radius: 2px; }
+    .d113-legend i.done { background: var(--ink); border-color: var(--ink); }
+    .d113-legend i.now { background: #b5483a; border-color: #b5483a; }
+    .d113-legend i.wait { background: #e8eee9; }
+    .d113-legend i.out { background: #fff; border-style: dashed; }
+    .d113-detail { overflow-wrap: anywhere; }
+    .tool .d113-detail h3 { margin-bottom: 4px; }
+    .p-sec .eq { white-space: normal; overflow-wrap: anywhere; }
+    .p-sec .refs li { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body class="proj" data-day="113">
+  <main class="wrap">
+    <header class="p-head">
+      <h1>Policy Diffusion Curves</h1>
+      <p class="lede">Lotteries, seat-belt laws and medical marijuana each reached the American states one at a time. Pick one of 724 policies and see how it spread: the adoption curve with two fitted S-curves, a map year by year, and two tests of whether states followed their neighbours.</p>
+    </header>
+
+    <section class="tool" id="app" aria-label="Policy diffusion explorer">
+      <noscript><p>This tool needs JavaScript to run.</p></noscript>
+    </section>
+
+    <section class="p-sec finding">
+      <h2>One finding</h2>
+      <p>State lotteries, as the page opens (44 states, New Hampshire in 1964 to Wyoming in 2013): a logistic curve puts the half-way year in 1984 and takes 29.1 years to go from 10% to 90% of adopters, explaining 98.5% of the variation in the cumulative count, but a cumulative normal curve, which assumes no imitation at all, explains 98.3%. The shape cannot tell them apart. The neighbours can: when a state adopted, 45.7% of its neighbours already had, against 31.3% for the states still waiting, a gap no reshuffle of the same years out of 1,999 matched (p below 0.001), and with a separate rate for each year a state whose neighbours had all adopted had 10.2 times the odds of adopting of a state whose neighbours had none. Press "Old-age assistance (1930s)" for the opposite: 40 of 48 states in 1936, the year after the Social Security Act of 14 August 1935 offered federal grants for old-age assistance (Title I), and a neighbour gap of −0.2 points.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>The idea</h2>
+      <p>Federal systems are often called laboratories: one state tries a policy and others copy it if it works. Jack Walker's 1969 study of 88 programmes found that some states tend to adopt new policies early, and that adoptions cluster by region. Virginia Gray (1973) took a model from the study of how innovations spread between people: if a state's chance of adopting grows with the number that already have, because states watch and learn from each other, the cumulative number of adopters should trace an S-shaped curve, slow at first, fast in the middle, slow again as the last holdouts remain.</p>
+      <p>The trouble is that an S-curve is what many processes give. If every state decides on its own, but they differ in how ready they are (in revenue needs, public opinion, the party in power), and readiness rises over time or follows a bell-shaped spread, the adoption dates also add up to an S. The cumulative normal curve the tool fits beside the logistic is that story: each state decides alone, at a time drawn from a bell curve, and the two shapes are close enough that the dates alone rarely tell them apart. Volden, Ting and Carpenter (2008) showed formally that much of the accepted evidence of diffusion could come from governments that act independently and learn only from their own experience. A common shock, such as a federal law, a court ruling or a national fashion, makes many states move at once without any of them copying another.</p>
+      <p>Frances and William Berry (1990) answered with event history analysis: follow each state year by year until it adopts, and ask whether the chance of adopting in a given year rises with the number of neighbours that already have, while also allowing for the state's own circumstances. That separates timing that is common to all states from timing that depends on who a state's neighbours are. The tool lets you see both kinds of evidence for any policy in the State Policy Innovation and Diffusion database: how well the curves fit, and whether neighbours mattered.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>How it works</h2>
+      <h3>The data</h3>
+      <p>The State Policy Innovation and Diffusion (SPID) database, version 1.2 (Boehmke and colleagues), records the year each US state first adopted each of 724 policies, 17,823 adoptions between 1691 and 2017, compiled from academic studies and from bodies such as the Uniform Law Commission. The tool shows, for each policy, the source SPID took its dates from. A state with no recorded adoption has none in that source, which may have stopped looking at some point; SPID does not say when, so curves are fitted only from the year before the first adoption to the year of the last. Policies from Walker's 1969 study leave out Alaska and Hawaii, as SPID's documentation says, so for them the pool is 48 states.</p>
+      <p>Two states are neighbours when the Census Bureau's 2026 county adjacency file lists a pair of their counties sharing a boundary of positive length. That includes boundaries in water, such as Michigan and Illinois in Lake Michigan, and leaves out the two Four Corners point contacts. Alaska and Hawaii have no neighbours and are left out of both neighbour tests.</p>
+      <h3>The two curves</h3>
+      <p>Let <var>N</var>(<var>t</var>) be the number of states that had adopted by the end of year <var>t</var>. The <strong>logistic</strong> curve is the solution of d<var>N</var>/d<var>t</var> = (<var>r</var>/<var>K</var>) <var>N</var>(<var>K</var> − <var>N</var>), in which adoption speeds up with the number that have adopted and slows as the remaining states run out:</p>
+      <p class="eq"><var>N</var>(<var>t</var>) = <var>K</var> / (1 + e<sup>−<var>r</var>(<var>t</var> − <var>t</var><sub>0</sub>)</sup>)</p>
+      <p><var>K</var> is the ceiling, <var>t</var><sub>0</sub> the year the curve passes half of it, and <var>r</var> the steepness: the curve goes from 10% to 90% of <var>K</var> in ln(81)/<var>r</var> years. The <strong>cumulative normal</strong> curve is what independent adoption gives if each state's adoption year is drawn from a normal distribution with mean <var>μ</var> and standard deviation <var>σ</var>:</p>
+      <p class="eq"><var>N</var>(<var>t</var>) = <var>K</var> · Φ((<var>t</var> − <var>μ</var>) / <var>σ</var>)</p>
+      <p>Its 10-to-90 span is 2 × 1.2816 × <var>σ</var> years. The two curves are almost the same shape (a logistic with <var>r</var> is close to a normal with <var>σ</var> = π / (<var>r</var>√3)), which is the point: one comes from imitation, the other from no interaction at all.</p>
+      <h3>Fitting</h3>
+      <p>Both curves are fitted by least squares to (<var>t</var>, <var>N</var>(<var>t</var>)) for every year from the one before the first adoption to the last. For fixed steepness and midpoint the best ceiling has a closed form, <var>K</var> = Σ<var>g</var><sub><var>t</var></sub><var>N</var><sub><var>t</var></sub> / Σ<var>g</var><sub><var>t</var></sub>², where <var>g</var> is the curve with <var>K</var> = 1; it is held between the number of adopters and the number of eligible states (or fixed at the latter, if you choose). Because the squared error is a quadratic in <var>K</var>, the best value inside that range is the unconstrained one clipped to it. The search then covers steepness from 0.01 to 5 a year on a logarithmic grid of 40 values and the midpoint from 20 years before the first adoption to 60 after the last, and refines the five best separated grid points with the Nelder-Mead method. The page says whether all five reach the same minimum. The tests check the fit against exact curves and against an independent dense grid search.</p>
+      <p>The R² printed is 1 − (residual sum of squares) / (total sum of squares) on the cumulative counts. Cumulative counts always rise, so R² is high for almost any S-shaped curve; the yearly bars show how well the curve tracks the adoptions year by year.</p>
+      <h3>The neighbour gap and its permutation test</h3>
+      <p>For each adoption by state <var>s</var> in year <var>t</var>, let <var>x</var><sub><var>s</var>,<var>t</var></sub> be the share of <var>s</var>'s neighbours that had adopted by the end of year <var>t</var> − 1, and let <var>x̄</var><sub><var>t</var></sub> be the average of the same share over every state that had not adopted before year <var>t</var> (the adopters included). The gap is</p>
+      <p class="eq"><var>G</var> = (1 / <var>E</var>) Σ<sub>adoptions</sub> (<var>x</var><sub><var>s</var>,<var>t</var></sub> − <var>x̄</var><sub><var>t</var></sub>)</p>
+      <p>over the <var>E</var> adoptions. If states adopted with no regard to their neighbours, adopters would be no more surrounded by earlier adopters than the states still waiting, and <var>G</var> would be near zero. To judge how far from zero is far, the tool shuffles the states' outcomes (each adoption year, and each "no adoption") at random among the states 1,999 times, which keeps the timing curve exactly but scrambles the geography, and recomputes <var>G</var> each time. The one-sided p-value is (1 + the number of shuffles with a gap at least as large) / 2,000. The shuffles use a fixed seed, so the page always shows the same value.</p>
+      <h3>The event-history model</h3>
+      <p>Each state not yet adopting is followed year by year from the first adoption anywhere to the last. For state <var>s</var> in year <var>t</var>, a logit model gives the chance that it adopts that year:</p>
+      <p class="eq">log(<var>p</var><sub><var>s</var>,<var>t</var></sub> / (1 − <var>p</var><sub><var>s</var>,<var>t</var></sub>)) = <var>a</var><sub><var>t</var></sub> + <var>b</var> · <var>x</var><sub><var>s</var>,<var>t</var></sub></p>
+      <p>With "a rate for each year", <var>a</var><sub><var>t</var></sub> is a separate constant for every year, which absorbs anything that hit all states at once; years in which no state, or every state at risk, adopted say nothing about <var>b</var> and are dropped. With "a smooth trend", <var>a</var><sub><var>t</var></sub> = <var>c</var><sub>0</sub> + <var>c</var><sub>1</sub><var>τ</var> + <var>c</var><sub>2</sub><var>τ</var>², where <var>τ</var> is the time since the first adoption as a share of the whole period. The model is fitted by maximum likelihood with Newton-Raphson steps; with year constants, each step is solved through the Schur complement of the diagonal block of years, so it stays fast with hundreds of years. e<sup><var>b</var></sup> is the ratio of the odds of adopting for a state whose neighbours had all adopted to one whose neighbours had none, and its 95% interval is e<sup><var>b</var> ± 1.96·se</sup>. The tests check the method against the closed-form log odds ratio of a two-by-two table and against a model with explicit year indicators. This is a stripped-down version of Berry and Berry's model: theirs also includes each state's fiscal, political and economic circumstances, which are not in this data.</p>
+      <h3>Long work</h3>
+      <p>The curve search, the 1,999 shuffles and the logit run in slices of about 12 milliseconds, so the page does not freeze, and choosing another policy cancels the work in progress.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>What this cannot tell you</h2>
+      <ul>
+        <li><strong>Diffusion from the shape of the curve.</strong> A logistic fit is consistent with imitation, but a cumulative normal from independent decisions fits almost as well on nearly every policy, and a common shock can produce either. The curve describes the timing; it does not explain it.</li>
+        <li><strong>Copying from a neighbour effect.</strong> Neighbours share economies, media markets, migration and political leanings. A state may adopt after its neighbours because it faces the same pressures a little later, not because it watched them. A regional shock is invisible to a test that only knows who borders whom. This is Galton's problem, which Braun and Gilardi (2006) discuss for policy diffusion.</li>
+        <li><strong>Other channels of diffusion.</strong> Shipan and Volden (2008) separate learning, economic competition, imitation and coercion; states also take cues from ideologically similar states, and Mallinson (2021) finds the pull of contiguous neighbours declining over time. Borders are only one network, and the tests cannot say which mechanism is at work.</li>
+        <li><strong>What a state's own circumstances did.</strong> The event-history model here has only time and neighbours. Berry and Berry's version also includes each state's political, economic and social characteristics; without them, part of the neighbour effect may stand in for a state characteristic that is regionally clustered.</li>
+        <li><strong>Exact dates.</strong> SPID compiles sources that define "adoption" differently (enactment, effective date, a first law of a type) and records only the first adoption. Some heaps in the first year are the start of a source's window, and a policy's later repeal is not recorded.</li>
+        <li><strong>The ceiling.</strong> A fitted ceiling below the number of states may mean the policy stopped spreading or that the source stopped looking. The data cannot say which.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Improvements and extensions</h2>
+      <ul>
+        <li>Fit the Bass model, which splits adoption into an external part (independent or common shocks) and an internal part (imitation), and show how weakly the two are identified from one curve.</li>
+        <li>Add state characteristics, such as income, party control and ideology, to the event-history model, as Berry and Berry did, and compare neighbour networks with ideological ones, as Mallinson does.</li>
+        <li>Pool many policies in one model with policy and year effects, the approach SPID was built for, to estimate which states lead and which follow (Boehmke and colleagues infer a diffusion network this way).</li>
+        <li>Simulate a common-shock world and a pure-imitation world with the same timing and run both tests on each, to show how often each test is fooled.</li>
+        <li>Use the date a law took effect where sources give both, and follow repeals as well as adoptions.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Data and sources</h2>
+      <ul class="refs">
+        <li>Boehmke, F. J., Brockway, M., Desmarais, B. A., Harden, J. J., LaCombe, S., Linder, F., and Wallach, H. State Policy Innovation and Diffusion (SPID) Database v1.2. Harvard Dataverse, <a href="https://doi.org/10.7910/DVN/CVYSR7">doi:10.7910/DVN/CVYSR7</a>. <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. Retrieved 2 December 2026. Each policy's dates come from the source the tool names for it. Changes: state names replaced by numbers.</li>
+        <li>US Census Bureau, 2026 County Adjacency File (county_adjacency2026.txt). Public domain. Retrieved 2 December 2026. Changes: reduced to pairs of neighbouring states as described above.</li>
+        <li>Boehmke, F. J., Brockway, M., Desmarais, B. A., Harden, J. J., LaCombe, S., Linder, F., and Wallach, H. (2020). SPID: a new database for inferring public policy innovativeness and diffusion networks. <em>Policy Studies Journal</em>, 48(2), 517-545.</li>
+        <li>Walker, J. L. (1969). The diffusion of innovations among the American states. <em>American Political Science Review</em>, 63(3), 880-899.</li>
+        <li>Gray, V. (1973). Innovation in the states: a diffusion study. <em>American Political Science Review</em>, 67(4), 1174-1185.</li>
+        <li>Berry, F. S., and Berry, W. D. (1990). State lottery adoptions as policy innovations: an event history analysis. <em>American Political Science Review</em>, 84(2), 395-415.</li>
+        <li>Volden, C., Ting, M. M., and Carpenter, D. P. (2008). A formal model of learning and policy diffusion. <em>American Political Science Review</em>, 102(3), 319-332.</li>
+        <li>Braun, D., and Gilardi, F. (2006). Taking "Galton's problem" seriously: towards a theory of policy diffusion. <em>Journal of Theoretical Politics</em>, 18(3), 298-322.</li>
+        <li>Mallinson, D. J. (2021). Who are your neighbors? The role of ideology and decline of geographic proximity in the diffusion of policy innovations. <em>Policy Studies Journal</em>, 49(1), 67-88.</li>
+        <li>Shipan, C. R., and Volden, C. (2008). The mechanisms of policy diffusion. <em>American Journal of Political Science</em>, 52(4), 840-857.</li>
+        <li>Bass, F. M. (1969). A new product growth for model consumer durables. <em>Management Science</em>, 15(5), 215-227.</li>
+        <li>Social Security Act, approved 14 August 1935, Title I, Grants to States for Old-Age Assistance. US National Archives, Milestone Documents, <a href="https://www.archives.gov/milestone-documents/social-security-act">archives.gov/milestone-documents/social-security-act</a>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../challenge-data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

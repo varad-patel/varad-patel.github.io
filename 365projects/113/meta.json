@@ -1,0 +1,7 @@
+{
+  "question": "When a policy spreads across the US states, does the timing show states following their neighbours, or only an S-shaped curve that independent decisions or a common shock could also produce?",
+  "finding": "For state lotteries (44 states, 1964 to 2013) a logistic S-curve and a cumulative normal curve with no imitation fit the adoption dates almost equally well (R² 0.985 and 0.983), but adopting states had 45.7% of their neighbours ahead of them against 31.3% for states still waiting, a gap no reshuffle out of 1,999 matched, and a state whose neighbours had all adopted had 10.2 times the odds of adopting that year of a state whose neighbours had none.",
+  "limit": "A fitted S-curve cannot distinguish diffusion from independent adoption or a common shock, and a neighbour effect may reflect causes that neighbouring states share rather than copying.",
+  "sources": ["State Policy Innovation and Diffusion (SPID) Database", "US Census Bureau"],
+  "built": "2026-10-29"
+}
