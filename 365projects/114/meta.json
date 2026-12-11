@@ -1,0 +1,7 @@
+{
+  "question": "When the same referendum question is worded two ways, how far must the wording move voters before it decides the result, and why does answering both versions yourself hide the effect?",
+  "finding": "In a simulated electorate split 50:50, a wording that moves every voter by 0.3 of the spread of attitudes gives 55.3% against 44.7%, enough to decide the result and detectable with 344 respondents per version (80% power at the 5% level), while the shift behind Tversky and Kahneman's 72% and 22% would make half the voters switch if asked afresh but only one in five when 60% of second answers copy the first.",
+  "limit": "The framing sensitivity, the noise in answering and the pull to repeat are set by hand, not estimated from any electorate, and one person answering both versions cannot show a wording effect.",
+  "sources": [],
+  "built": "2026-10-29"
+}

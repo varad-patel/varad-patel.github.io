@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Referendum Wording Lab · 365 projects</title>
+  <meta name="description" content="Answer two documented wordings of the same referendum question in random order and see whether you switched, next to a simulated electorate in which you set how far the wording moves voters.">
+  <link rel="preload" href="../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    .d114-part { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .d114-part + .d114-part { padding-top: 14px; border-top: 1px solid var(--grid); }
+    .tool .d114-part > h2 { font-size: 1.05rem; margin: 0; }
+    .d114-card { display: grid; gap: 10px; overflow-wrap: anywhere; }
+    .d114-card > * { margin: 0; }
+    .d114-fs { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 8px; }
+    .d114-legend { padding: 0; font-weight: 700; font-size: 0.9rem; color: var(--slate); }
+    .d114-legend:focus { outline: none; }
+    .d114-legend:focus-visible, .d114-result:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .d114-intro { margin: 0; }
+    .d114-question { margin: 0; font-size: 1.1rem; font-weight: 700; }
+    .d114-opts { display: grid; gap: 8px; }
+    .d114-opt { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 4px; cursor: pointer; background: #fff; min-height: 44px; }
+    .d114-opt input { margin: 3px 0 0; flex: none; width: 18px; height: 18px; accent-color: var(--ink); }
+    .d114-opt:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+    .d114-opt:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .d114-msg:empty { display: none; }
+    .tool .d114-result { margin: 0; font-size: 1.05rem; }
+    .tool .d114-card h3 { margin: 4px 0 0; }
+    .d114-answers { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+    .d114-history { display: grid; gap: 6px; }
+    .d114-history:empty { display: none; }
+    .d114-history > * { margin: 0; }
+    .d114-list { margin: 0; padding-left: 1.4em; }
+    .d114-verdict { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+    .d114-progress:empty { display: none; }
+    .d114-presets { gap: 6px 8px; }
+    .d114-presets .btn { white-space: normal; text-align: left; }
+    .p-sec .eq { white-space: normal; overflow-wrap: anywhere; }
+    .p-sec .refs li { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body class="proj" data-day="114">
+  <main class="wrap">
+    <header class="p-head">
+      <h1>Referendum Wording Lab</h1>
+      <p class="lede">In 2015 the Electoral Commission advised Parliament to change the EU referendum question from a Yes or No question to Remain or Leave, because a yes/no question was seen as favouring one answer. Answer two documented wordings of the same question yourself, in an order chosen at random, and see whether you switched, next to a simulated electorate in which you set how far the wording moves voters.</p>
+    </header>
+
+    <section class="tool" id="app" aria-label="Referendum wording lab">
+      <noscript><p>This tool needs JavaScript to run.</p></noscript>
+    </section>
+
+    <section class="p-sec finding">
+      <h2>One finding</h2>
+      <p>In a simulated electorate split 50:50 under a neutral wording, a wording that moves every voter by 0.3 of the spread of attitudes (the page's defaults) gives the first option 55.3% under one version and 44.7% under the other, so the wording alone decides the result, and a split-ballot survey would need 344 respondents per version to detect the difference (80% power at the 5% level). Press "Match Tversky and Kahneman": the shift that turns 71.6% into 22.0% would make 49.9% of voters switch if they answered both versions afresh, yet choose "Both versions", with 60% of second answers copying the first, and only 19.9% switch.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>The idea</h2>
+      <p>A referendum puts one question to a whole electorate, and whoever drafts the law chooses its words. In the United Kingdom the Political Parties, Elections and Referendums Act 2000 requires the Electoral Commission to assess the intelligibility of a proposed referendum question and publish its views. Its guidelines say a question should be clear, simple and neutral: it should not encourage voters to consider one response more favourably than another. In January 2013, asked by the Scottish Government following the Edinburgh Agreement, the Commission found the Scottish Government's proposed question, "Do you agree that Scotland should be an independent country?", plain and easy to understand, but advised that "Do you agree…?" could lead people towards voting yes; it recommended "Should Scotland be an independent country?", which was the question on 18 September 2014.</p>
+      <p>The EU question went the other way round. In October 2013, assessing a private member's bill that asked "Do you think that the United Kingdom should be a member of the European Union?", the Commission recommended "Should the United Kingdom remain a member of the European Union?" with Yes and No, or a version naming both choices if Parliament preferred. The 2015 Bill used the yes/no version. In September 2015 the Commission, having heard clearer concerns, particularly from would-be campaigners to leave, that a yes/no question invited voters to look on remaining more favourably, recommended "Should the United Kingdom remain a member of the European Union or leave the European Union?" with the answers Remain and Leave. The Government accepted it and that question was asked on 23 June 2016. The Commission's research, focus groups and one-to-one interviews, found no evidence that the wording changed its participants' voting preferences; its worry was whether campaigners and voters would accept the result.</p>
+      <p>Whether a wording moves votes is an empirical question, and the classic demonstration is Tversky and Kahneman's (1981) disease problem: two groups of students were given the same choice between a certain and a risky programme, described once in lives saved and once in lives lost. With lives saved, 72% of 152 chose the certain programme; with lives lost, 22% of 155 did. Survey researchers test wordings the same way, giving random halves of a sample different versions in a split ballot (Schuman and Presser, 1977). Chong and Druckman (2007) separate equivalency frames like the disease problem, logically identical descriptions of the same outcome, from emphasis frames, which stress different considerations; referendum wordings sit in between, naming one option or both, or asking for agreement, which some people give more readily than they give a choice (Krosnick, 1999).</p>
+      <p>The page puts two things side by side because they are easy to confuse. Whether you, answering both versions in a row, give the same answer says little about whether a wording moves an electorate: most people notice the repeat and keep their first answer. A split ballot measures the shift between groups, and a small shift can decide a close vote. Zaller and Feldman (1992) argued that a survey answer is drawn from whatever considerations are at the top of a person's head, so the same person can answer the same question differently on different days; the model's noise in answering stands for that.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>How it works</h2>
+      <h3>Answering it yourself</h3>
+      <p>Each pair holds two versions of one question: the EU question as in the 2015 Bill and as recommended and used, the Scottish question as proposed and as recommended, and the disease problem described in lives saved and in lives lost (paraphrased from Tversky and Kahneman, whose respondents saw only one version each). "Begin" draws the order with a fair coin and says which version comes first before you answer. Each option in one version is matched with the option that means the same in the other (Yes with Remain, No with Leave, the certain programme with the certain programme), so the page judges a switch by meaning, not by position. Your answers are kept in the page's memory only, to show you your own result and a list for this visit: nothing is written to cookies or browser storage and nothing is sent anywhere, and reloading the page forgets them.</p>
+      <h3>The simulated electorate</h3>
+      <p>Each voter <var>i</var> has an attitude <var>a</var><sub><var>i</var></sub> drawn from a normal distribution with mean <var>μ</var> and standard deviation 1. Asked version A they choose the first option when</p>
+      <p class="eq"><var>a</var><sub><var>i</var></sub> + <var>s</var>/2 + <var>e</var><sub><var>i</var></sub> &gt; 0</p>
+      <p>and asked version B when <var>a</var><sub><var>i</var></sub> − <var>s</var>/2 + <var>e</var>′<sub><var>i</var></sub> &gt; 0, where <var>e</var> and <var>e</var>′ are fresh draws of answer noise from a normal distribution with standard deviation <var>τ</var>. The framing sensitivity <var>s</var> is how far version A pushes towards the first option compared with version B, in units of the spread of attitudes. For the two referendum questions the electorate is generic: it speaks only of "the first option" and versions A and B, because which way a real wording pushes, and how far, is not known (the Electoral Commission's research found no evidence that the EU wordings changed participants' voting preferences), so the page leaves both to you rather than suggest that either campaign was helped. Only the disease problem, which has measured shares, names its option. With <var>σ</var> = √(1 + <var>τ</var>²), the share choosing the first option under each version is</p>
+      <p class="eq"><var>p</var><sub>A</sub> = Φ((<var>μ</var> + <var>s</var>/2) / <var>σ</var>),&nbsp;&nbsp; <var>p</var><sub>B</sub> = Φ((<var>μ</var> − <var>s</var>/2) / <var>σ</var>)</p>
+      <p>where Φ is the standard normal distribution function. "Support with a neutral wording" sets <var>p</var><sub>0</sub>, the share with no framing, and the page solves <var>μ</var> = <var>σ</var> Φ<sup>−1</sup>(<var>p</var><sub>0</sub>).</p>
+      <h3>Who switches</h3>
+      <p>A voter who answers both versions afresh shares the attitude between the two answers but not the noise, so the two latent values have correlation <var>ρ</var> = 1/<var>σ</var>². With <var>u</var> = (<var>μ</var> + <var>s</var>/2)/<var>σ</var> and <var>v</var> = (<var>μ</var> − <var>s</var>/2)/<var>σ</var>, the share whose answers differ is</p>
+      <p class="eq">P(switch) = Φ(<var>u</var>) + Φ(<var>v</var>) − 2 Φ<sub>2</sub>(<var>u</var>, <var>v</var>; <var>ρ</var>)</p>
+      <p>where Φ<sub>2</sub> is the bivariate normal distribution function, computed as the integral of φ(<var>x</var>) Φ((<var>v</var> − <var>ρx</var>) / √(1 − <var>ρ</var>²)) from −∞ to <var>u</var> by Simpson's rule on 2,000 intervals. With "Both versions", each voter answers both in random order and a share <var>π</var> of second answers simply copy the first ("Pull to repeat"). Then the share who switch falls to (1 − <var>π</var>) P(switch), and since half the voters see each version second, each version's measured share moves towards the other's by <var>π</var>(<var>p</var><sub>A</sub> − <var>p</var><sub>B</sub>)/2, so the gap the survey sees is (1 − <var>π</var>)(<var>p</var><sub>A</sub> − <var>p</var><sub>B</sub>).</p>
+      <h3>Matching published shares</h3>
+      <p>Two published shares fix <var>μ</var> and <var>s</var> at a given noise: <var>s</var> = <var>σ</var>(Φ<sup>−1</sup>(<var>p</var><sub>A</sub>) − Φ<sup>−1</sup>(<var>p</var><sub>B</sub>)) and <var>μ</var> = <var>σ</var>(Φ<sup>−1</sup>(<var>p</var><sub>A</sub>) + Φ<sup>−1</sup>(<var>p</var><sub>B</sub>))/2. For 72% and 22% with no noise, <var>s</var> = 1.355; "Match Tversky and Kahneman" uses the current noise and rounds the two sliders to their steps (46% and, at the default noise of 0.5, 1.50), which gives 71.6% and 22.0%. The inverse of Φ uses Acklam's rational approximation.</p>
+      <h3>Drawing the voters and testing the gap</h3>
+      <p>The simulation draws each voter's attitude and noise from a seeded generator, so the same settings and seed always give the same electorate, and it runs in slices of about 12 milliseconds so that 100,000 voters do not freeze the page. With a split ballot a fair coin gives each voter one version. The gap between the versions is tested with the pooled two-proportion z-test, <var>z</var> = (<var>p̂</var><sub>A</sub> − <var>p̂</var><sub>B</sub>) / √(<var>p̂</var>(1 − <var>p̂</var>)(1/<var>n</var><sub>A</sub> + 1/<var>n</var><sub>B</sub>)), with an unpooled 95% interval. With both versions the answers are paired, and the page uses McNemar's test on the <var>b</var> voters who chose the first option only under A and the <var>c</var> only under B: <var>z</var> = (<var>b</var> − <var>c</var>)/√(<var>b</var> + <var>c</var>), with the interval for the paired difference <var>d</var> = (<var>b</var> − <var>c</var>)/<var>n</var> using the standard error √(((<var>b</var> + <var>c</var>)/<var>n</var> − <var>d</var>²)/<var>n</var>). The respondents a split ballot needs per version, for a two-sided test at the 5% level with 80% power, are</p>
+      <p class="eq"><var>n</var> = (<var>z</var><sub>0.975</sub> √(2<var>p̄</var>(1 − <var>p̄</var>)) + <var>z</var><sub>0.8</sub> √(<var>p</var><sub>A</sub>(1 − <var>p</var><sub>A</sub>) + <var>p</var><sub>B</sub>(1 − <var>p</var><sub>B</sub>)))² / (<var>p</var><sub>A</sub> − <var>p</var><sub>B</sub>)²</p>
+      <p>rounded up, with <var>p̄</var> the average of the two shares. The tests check the formulas against hand-worked cases and known orthant probabilities, check that large simulations agree with the formulas in both designs, and check that with no framing the split-ballot test finds a difference in about 5% of electorates.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>What this cannot tell you</h2>
+      <ul>
+        <li><strong>Whether a wording would move you in a real vote.</strong> Answering both versions within a minute, knowing they are the same question, is not a test of the wording: most people keep their first answer, which is what "Pull to repeat" models. Only a comparison between groups who each saw one version can show a wording effect.</li>
+        <li><strong>Wording from order, for one person.</strong> With a single visitor the version answered first and the wording cannot be separated; the random order balances them only across many people, and the page keeps no record of anyone else.</li>
+        <li><strong>How large real wording effects are.</strong> The framing sensitivity is set by hand. Tversky and Kahneman's shift comes from students answering a hypothetical in a classroom; a referendum comes after months of campaigning, and Druckman (2001) found that framing works less well when the source is not credible. The Electoral Commission's research on the EU wording was qualitative: it found no evidence that the wording changed participants' voting preferences, but says itself that it did not measure how many voters might answer a particular way and could not capture influence people are unaware of.</li>
+        <li><strong>Who is moved.</strong> The model shifts every voter by the same amount, with attitudes and noise both normal. A wording might move only the undecided, or move groups in opposite directions, and then the same pair of shares would imply a different number of switchers.</li>
+        <li><strong>The noise and the pull.</strong> Nothing on the page estimates how much answers wobble or how many people copy their first answer; the defaults are illustrative, and the switching rates depend on both.</li>
+        <li><strong>Legitimacy.</strong> The Commission's concern in 2015 was whether a result would be accepted, not only whether votes would move. A model of vote shares says nothing about trust.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Improvements and extensions</h2>
+      <ul>
+        <li>Add other documented pairs, such as "forbid" against "not allow" (Rugg, 1941) and spending on "welfare" against "assistance to the poor" (Smith, 1987; Rasinski, 1989), each checked against its source.</li>
+        <li>Fit the framing sensitivity and the noise to a real split-ballot experiment that also re-interviewed the same people, so both could be estimated rather than set.</li>
+        <li>Let the wording move only voters near the middle, a mixture of shifted and unshifted voters, and compare how many switch for the same pair of shares.</li>
+        <li>Ask the second version after a delay, or after unrelated questions, to show how the pull to repeat weakens.</li>
+        <li>Show how many respondents a referendum poll would need to detect a one-point wording effect, and how often published polls could have done so.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Sources</h2>
+      <ul class="refs">
+        <li>Electoral Commission (2013). <a href="https://www.electoralcommission.org.uk/sites/default/files/pdf_file/Referendum-on-independence-for-Scotland-our-advice-on-referendum-question.pdf">Referendum on independence for Scotland: advice of the Electoral Commission on the proposed referendum question</a>. January 2013. Retrieved 2 December 2026.</li>
+        <li>Electoral Commission (2013). <a href="https://www.electoralcommission.org.uk/sites/default/files/pdf_file/EU-referendum-question-assessment-report.pdf">Referendum on the United Kingdom's membership of the European Union: advice of the Electoral Commission on the referendum question included in the European Union (Referendum) Bill</a>. October 2013. Retrieved 2 December 2026.</li>
+        <li>Electoral Commission (2014). <a href="https://www.electoralcommission.org.uk/sites/default/files/pdf_file/Scottish-independence-referendum-report.pdf">Scottish independence referendum: report on the referendum held on 18 September 2014</a>. December 2014. Retrieved 2 December 2026.</li>
+        <li>Electoral Commission (2015). <a href="https://www.electoralcommission.org.uk/sites/default/files/2019-08/EU-referendum-question-assessment-report.pdf">Referendum on membership of the European Union: assessment of the Electoral Commission on the proposed referendum question</a>. September 2015. Retrieved 2 December 2026.</li>
+        <li>Electoral Commission (2016). <a href="https://www.electoralcommission.org.uk/sites/default/files/pdf_file/2016-EU-referendum-report.pdf">The 2016 EU referendum: report on the 23 June 2016 referendum on the UK's membership of the European Union</a>. September 2016. Retrieved 2 December 2026.</li>
+        <li>Tversky, A., and Kahneman, D. (1981). The framing of decisions and the psychology of choice. <em>Science</em>, 211(4481), 453-458. Problems 1 and 2; the page's wording is a paraphrase.</li>
+        <li>Schuman, H., and Presser, S. (1977). Question wording as an independent variable in survey analysis. <em>Sociological Methods &amp; Research</em>, 6(2), 151-170.</li>
+        <li>Zaller, J., and Feldman, S. (1992). A simple theory of the survey response: answering questions versus revealing preferences. <em>American Journal of Political Science</em>, 36(3). <a href="https://doi.org/10.2307/2111583">doi:10.2307/2111583</a>.</li>
+        <li>Krosnick, J. A. (1999). Survey research. <em>Annual Review of Psychology</em>, 50, 537-567.</li>
+        <li>Chong, D., and Druckman, J. N. (2007). Framing theory. <em>Annual Review of Political Science</em>, 10, 103-126.</li>
+        <li>Druckman, J. N. (2001). On the limits of framing effects: who can frame? <em>Journal of Politics</em>, 63(4), 1041-1066.</li>
+        <li>Rugg, D. (1941). Experiments in wording questions: II. <em>Public Opinion Quarterly</em>, 5(1), 91-92.</li>
+        <li>Smith, T. W. (1987). That which we call welfare by any other name would smell sweeter: an analysis of the impact of question wording on response patterns. <em>Public Opinion Quarterly</em>, 51(1), 75-83.</li>
+        <li>Rasinski, K. A. (1989). The effect of question wording on public support for government spending. <em>Public Opinion Quarterly</em>, 53(3), 388-394.</li>
+        <li>McNemar, Q. (1947). Note on the sampling error of the difference between correlated proportions or percentages. <em>Psychometrika</em>, 12(2), 153-157.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../challenge-data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
