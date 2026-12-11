@@ -1981,7 +1981,17 @@ window.CHALLENGE = {
    "concept": "Political stability",
    "skills": "Survival analysis",
    "section": 4,
-   "date": "2027-01-26"
+   "date": "2027-01-26",
+   "built": "2026-10-29",
+   "question": "Which conditions went with a higher yearly risk that a regime ends in a coup or another irregular way, and does a model of them hold up on years it has not seen?",
+   "finding": "Refitted each year on earlier years only, the coup model put 20 of the 49 coups of 1990 to 2025 in the riskiest tenth of its 6,018 scores (area under the curve 0.81), but its risks were too high in every band of predicted risk (111.4 coups expected) and its Brier score (0.00831) was no better than that of a base rate learned from the same years (0.00824).",
+   "limit": "The risks are statistical associations in historical regime data, not causes and not predictions about any current government, and their level drifts as the frequency of coups changes.",
+   "sources": [
+    "V-Dem",
+    "World Bank"
+   ],
+   "img": "img/109.jpg",
+   "url": "109/"
   },
   {
    "id": 110,
@@ -1990,7 +2000,18 @@ window.CHALLENGE = {
    "concept": "Collective action",
    "skills": "Time series, regression",
    "section": 4,
-   "date": "2027-01-27"
+   "date": "2027-01-27",
+   "built": "2026-10-29",
+   "question": "How has the number of reported protests against governments changed since 1990, by country and issue, and which economic and political conditions go with more or fewer of them?",
+   "finding": "Across 154 countries from 1992 to 2019, protests over prices and taxes were 38% fewer in election years than in other years (rate ratio 0.62, 95% interval 0.51 to 0.77), and 37% fewer when each country is compared only with itself (0.63, 0.50 to 0.78).",
+   "limit": "The counts come from news reports, so every trend and association mixes how much protest there was with how much the press reported.",
+   "sources": [
+    "Mass Mobilization Protest Data",
+    "V-Dem",
+    "World Bank"
+   ],
+   "img": "img/110.jpg",
+   "url": "110/"
   },
   {
    "id": 111,
@@ -2008,7 +2029,17 @@ window.CHALLENGE = {
    "concept": "Institutions and growth",
    "skills": "Regression, instrumental-variable ideas",
    "section": 4,
-   "date": "2027-01-29"
+   "date": "2027-01-29",
+   "built": "2026-10-29",
+   "question": "How closely does corruption track income across countries and within them, and what would an instrumental variable need to show that one causes the other?",
+   "finding": "In 2025 each 0.1 more on V-Dem's political corruption index goes with 22.5% lower GDP per person across 164 countries, but within the same countries from 1996 to 2025 a rise of 0.1 goes with only 2.9% lower GDP per person.",
+   "limit": "Both corruption measures are ratings, and neither the cross-country nor the within-country association shows which way the influence runs; the instrumental-variable section is a simulation, not an estimate.",
+   "sources": [
+    "V-Dem",
+    "World Bank"
+   ],
+   "img": "img/112.jpg",
+   "url": "112/"
   },
   {
    "id": 113,
