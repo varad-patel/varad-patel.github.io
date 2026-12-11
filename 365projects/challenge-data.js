@@ -1845,7 +1845,17 @@ window.CHALLENGE = {
    "concept": "Polarisation",
    "skills": "Distance metrics, word-frequency embeddings",
    "section": 4,
-   "date": "2027-01-19"
+   "date": "2027-01-19",
+   "built": "2026-10-29",
+   "question": "How far apart do a country's parties stand at each election, and does the answer change with the distance measure, the dimension and the weights chosen?",
+   "finding": "In the UK, Dalton's index of economic left-right polarisation fell from 4.21 in 1983 to 1.63 in 2001 and rose to 5.56 in 2019 with no clear straight-line trend since 1970, while the leave-out partisanship of Commons speech rose from 0.526 in 2005 to 0.558 in 2022.",
+   "limit": "Positions are experts' judgements of parties with more than 5% of the vote, and the partisanship of speech also reflects the difference between government and opposition, so neither measures how polarised voters are.",
+   "sources": [
+    "V-Party (V-Dem Institute, via vdemdata, GPL-3)",
+    "Hansard (Open Parliament Licence)"
+   ],
+   "img": "img/102.jpg",
+   "url": "102/"
   },
   {
    "id": 103,
@@ -1873,7 +1883,17 @@ window.CHALLENGE = {
    "concept": "Participation",
    "skills": "Logistic regression",
    "section": 4,
-   "date": "2027-01-21"
+   "date": "2027-01-21",
+   "built": "2026-10-29",
+   "question": "How well do a constituency's census characteristics predict its turnout, and which of them carry the prediction?",
+   "finding": "Fitted on the 575 constituencies of England and Wales at the 2024 general election, the model predicts held-out turnout with a typical error of 2.8 points against 7.0 for the average, and the student share's link with lower turnout (2.1 points per typical gap on its own) shrinks to 0.4 points, within its interval of zero, once the other characteristics are held fixed.",
+   "limit": "Relationships between constituencies do not show how individuals behave: a district-level link is not evidence about who in the district votes.",
+   "sources": [
+    "House of Commons Library (Open Parliament Licence)",
+    "ONS Census 2021 (Open Government Licence)"
+   ],
+   "img": "img/104.jpg",
+   "url": "104/"
   },
   {
    "id": 105,
@@ -1882,7 +1902,19 @@ window.CHALLENGE = {
    "concept": "Representation",
    "skills": "Gallagher index, election returns",
    "section": 4,
-   "date": "2027-01-22"
+   "date": "2027-01-22",
+   "built": "2026-10-29",
+   "question": "How far does each party's share of the seats stray from its share of the votes, and how much does the answer depend on the electoral system and on who counts as a party?",
+   "finding": "In the UK in 2024 Labour won 33.7% of the votes and 63.2% of the seats and Reform UK 14.3% and 0.8%, a Gallagher index of 23.64 that matches Gallagher's published figure and is the highest of the 19 elections here, against 0.98 for the Netherlands in 2025.",
+   "limit": "Votes cast under first past the post are shaped by that system, so comparing them with a proportional allocation is arithmetic, not a forecast of another system's result.",
+   "sources": [
+    "House of Commons Library (Open Parliament Licence)",
+    "Bhavnani India National and State Election Dataset (CC0)",
+    "Die Bundeswahlleiterin",
+    "Kiesraad (CC0)"
+   ],
+   "img": "img/105.jpg",
+   "url": "105/"
   },
   {
    "id": 106,
