@@ -1,0 +1,7 @@
+{
+  "question": "How far does each party's share of the seats stray from its share of the votes, and how much does the answer depend on the electoral system and on who counts as a party?",
+  "finding": "In the UK in 2024 Labour won 33.7% of the votes and 63.2% of the seats and Reform UK 14.3% and 0.8%, a Gallagher index of 23.64 that matches Gallagher's published figure and is the highest of the 19 elections here, against 0.98 for the Netherlands in 2025.",
+  "limit": "Votes cast under first past the post are shaped by that system, so comparing them with a proportional allocation is arithmetic, not a forecast of another system's result.",
+  "sources": ["House of Commons Library (Open Parliament Licence)", "Bhavnani India National and State Election Dataset (CC0)", "Die Bundeswahlleiterin", "Kiesraad (CC0)"],
+  "built": "2026-10-29"
+}

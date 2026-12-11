@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seats versus Votes · 365 projects</title>
+  <meta name="description" content="Pick an election from India, the UK, Germany or the Netherlands and compare each party's share of the votes with its share of the seats, with the Gallagher and Loosemore-Hanby indices and the effective number of parties.">
+  <link rel="preload" href="../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    .d105-jump { gap: 2px 16px; margin-bottom: 10px; align-items: baseline; }
+    .d105-jump a { padding: 6px 0; }
+    @media (min-width: 861px) { .d105-jump { display: none; } }
+    .tool [id^="d105-"] { scroll-margin-top: 12px; }
+    .stat .v { font-size: 1.35rem; }
+    .tool .stat, .tool .stat .n, .tool .hint, .d105-verdict, .d105-source { overflow-wrap: anywhere; }
+    .tool .d105-h { font-size: 1.08rem; margin-top: 10px; }
+    .d105-verdict { margin: 0; line-height: 1.5; }
+    .d105-examples { gap: 6px 8px; margin-top: 6px; }
+    .d105-examples .btn { white-space: normal; text-align: left; }
+    .d105-custom textarea { width: 100%; overflow-wrap: anywhere; }
+    .d105-msg:empty { display: none; }
+    .d105-more { margin-top: 8px; }
+    /* The party table: columns when there is room, one short labelled list per row when its own box is narrower. */
+    .d105-rt-box { container-type: inline-size; min-width: 0; }
+    .tbl.d105-rt th, .tbl.d105-rt td { white-space: normal; overflow-wrap: anywhere; vertical-align: top; }
+    .tbl.d105-rt thead th { overflow-wrap: normal; }
+    .tbl.d105-rt td.num { overflow-wrap: normal; } /* numbers may wrap at spaces, never inside a number */
+    .tbl.d105-rt tbody th[scope="row"] { font-weight: 600; min-width: 10em; }
+    .d105-rt caption { font-weight: 600; font-size: 0.86rem; color: var(--slate); text-align: left; }
+    @container (max-width: 660px) {
+      .d105-rt, .d105-rt tbody, .d105-rt tr, .d105-rt th, .d105-rt td, .d105-rt caption { display: block; }
+      .d105-rt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .d105-rt tr { padding: 8px 0; border-bottom: 1px solid var(--grid); }
+      .tbl.d105-rt tbody th[scope="row"], .d105-rt td { border: 0; padding: 1px 0; min-width: 0; }
+      .d105-rt td { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 14px; text-align: right; }
+      .d105-rt td::before { content: attr(data-label); color: var(--slate); text-align: left; margin-right: auto; }
+    }
+    .p-sec .eq { white-space: normal; }
+    .p-sec .refs li { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body class="proj" data-day="105">
+  <main class="wrap">
+    <header class="p-head">
+      <h1>Seats versus Votes</h1>
+      <p class="lede">An electoral system turns votes into seats, and some do it far more evenly than others. Pick an election from the UK, India, Germany or the Netherlands, or type your own, and see each party's share of the votes against its share of the seats, with three standard scores.</p>
+    </header>
+
+    <section class="tool" id="app" aria-label="Seats and votes explorer">
+      <noscript><p>This tool needs JavaScript to run.</p></noscript>
+    </section>
+
+    <section class="p-sec finding">
+      <h2>One finding</h2>
+      <p>The tool opens on the UK general election of 2024. Labour won 33.7% of the votes and 63.2% of the seats, and Reform UK 14.3% of the votes and 0.8% of the seats. The Gallagher index is 23.64, the same as Michael Gallagher's published figure, and the highest of the 19 elections bundled here; the Netherlands in 2025 has the lowest, 0.98. Choose Sainte-Laguë under "Compare with seats in proportion to votes" and the 650 seats shared by national votes would give Labour 225, the Conservatives 158, Reform UK 95 and the Liberal Democrats 82, the figures Gallagher gives in his notes.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>The idea</h2>
+      <p>Every democracy has to decide how votes become seats, and the decision matters as much as the votes. Under first past the post, used for the House of Commons and the Lok Sabha, each constituency elects whoever comes first, so a party with a modest national lead can win a large majority, and a party with many votes spread thinly can win almost nothing. Under list proportional representation, used for the Dutch Tweede Kamer, seats are shared in proportion to votes across the whole country. Germany's mixed system shares the Bundestag's seats by second (list) votes among the parties that pass a 5% threshold (with exceptions), and since 2025 a constituency winner takes a seat only if the party's second votes cover it.</p>
+      <p>Political scientists measure how far a result strays from proportionality with a disproportionality index. John Loosemore and Victor Hanby proposed in 1971 to add up the gaps between each party's vote and seat shares and halve the total: the share of seats held by parties beyond what their votes would give them. Michael Gallagher argued in 1991 for a least-squares version that squares the gaps first, so that one large gap counts for more than many small ones, and his index has become the usual measure. Its companion, the effective number of parties of Markku Laakso and Rein Taagepera (1979), counts parties weighted by their size, once for votes and once for seats. The difference between the two counts shows how much a system concentrates representation.</p>
+      <p>The numbers feed arguments outside the classroom. In 2024 one UK party won nearly two thirds of the seats with a third of the votes. Defenders of first past the post reply that proportionality is not the only aim: a system that manufactures majorities produces single-party governments that voters can remove. The tool takes no side in that argument. It measures one thing, the match between votes and seats, and shows how much the measure depends on choices about who counts as a party.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>How it works</h2>
+      <h3>The data</h3>
+      <p>For each election the tool holds every party's national votes and seats. For the UK (2010 to 2024) and India (1977 to 2014) these are the candidates' votes summed over all constituencies, and a seat goes to the candidate with most votes in each constituency. For Germany (2025) the votes are the second votes, on which seats are shared, and for the Netherlands (2023 and 2025) the list votes. Votes are valid votes only, so shares are shares of the votes counted for someone, not of the electorate. India's "None of the above" (2014) is not a party and is left out. India's totals are for the constituencies that voted in each general election: 529 of 542 in 1980 (12 of Assam's 14 seats and one of Meghalaya's two did not vote), 542 in 1984 (with the polls held in Assam and Punjab in 1985), 529 in 1989 (Assam did not vote) and 534 in 1991 (Jammu and Kashmir did not vote and three constituencies in Bihar and Uttar Pradesh are missing; Punjab, which voted in February 1992, is included). A party's candidates are grouped by its name or its abbreviation, so a party whose name is spelt two ways, or whose abbreviation is missing in one constituency, is still one party.</p>
+      <h3>The indices</h3>
+      <p>Write <var>v</var><sub><var>i</var></sub> and <var>s</var><sub><var>i</var></sub> for party <var>i</var>'s share of the votes and of the seats, in per cent for the two disproportionality indices and as fractions for the effective numbers.</p>
+      <p class="eq">Gallagher (least squares): <var>LSq</var> = √( ½ Σ<sub><var>i</var></sub> (<var>v</var><sub><var>i</var></sub> − <var>s</var><sub><var>i</var></sub>)² )</p>
+      <p class="eq">Loosemore-Hanby: <var>D</var> = ½ Σ<sub><var>i</var></sub> |<var>v</var><sub><var>i</var></sub> − <var>s</var><sub><var>i</var></sub>|</p>
+      <p class="eq">Effective number of parties: <var>N</var><sub>v</sub> = 1 / Σ<sub><var>i</var></sub> <var>v</var><sub><var>i</var></sub>², &nbsp; <var>N</var><sub>s</sub> = 1 / Σ<sub><var>i</var></sub> <var>s</var><sub><var>i</var></sub>²</p>
+      <p>Both disproportionality indices are 0 when every party's seat share equals its vote share. <var>D</var> is the total excess of the over-represented parties, which equals the total shortfall of the rest. <var>LSq</var> lies between 0 and <var>D</var> (they are equal when there are only two gaps of equal size), and it grows less than <var>D</var> when the same total gap is spread over many small parties. <var>N</var> equals the number of parties when they are all the same size and falls towards 1 as one party dominates.</p>
+      <h3>Who counts as a party</h3>
+      <p>The indices change with the units they are given. Gallagher's notes ask for every party winning more than 0.1% of the votes to be listed separately and for each independent candidate to be treated as a party of its own; the tool does this by default. Winning independents are kept one by one. Losing independents are kept as a count, a vote total and a sum of squared votes: they have no seats, so each contributes <var>v</var><sub><var>i</var></sub>² to the sums, and the sum of squares gives exactly what listing them one by one would give (a test checks this). The two controls undo Gallagher's rules on purpose: "One group" treats all independents as a single party, and "Lump small parties into Others" merges every unit below a chosen share, as sources that print only an "Others" line do. The UK Speaker, who stands without a party, is a unit of his own.</p>
+      <h3>Seats in proportion to votes</h3>
+      <p>The comparison shares the same number of seats among the registered parties by their national votes, as one nationwide district. The Speaker and independent candidates are left out, as in Gallagher's illustration for the UK in 2024. D'Hondt gives the next seat to the party with the largest <var>V</var> / (<var>k</var> + 1), where <var>V</var> is its votes and <var>k</var> the seats it holds so far; Sainte-Laguë uses <var>V</var> / (2<var>k</var> + 1). On the textbook case of 100, 80, 30 and 20 thousand votes for 8 seats, D'Hondt gives 4, 3, 1 and 0 seats and Sainte-Laguë 3, 3, 1 and 1. Largest remainder gives each party the whole number of Hare quotas (total votes divided by seats) it has and the leftover seats to the largest remainders. A threshold removes parties below a share of all valid votes before the seats are shared. Ties are broken by votes and then by name, and the tool says when that happened.</p>
+      <h3>Checks</h3>
+      <p>The bundled results are tested against Gallagher's "Election indices" (16 June 2025 edition). For the UK in 2024, India in 2014, Germany in 2025 and the Netherlands in 2023 all three figures agree to the published two decimals. For the UK in 2010 to 2019 and India in 2009 they agree to within 0.06 (index) and 0.015 (effective number). India in 2004 differs: 4.82 here against Gallagher's 4.53, with effective numbers of votes of 7.56 against 7.59. The seats agree (his effective number of seats, 6.52, matches), and the votes here agree with the Election Commission's totals as reprinted in the Statistical Abstract India 2006: 389,779,784 valid votes, 103,408,949 for Congress, 86,371,561 for the BJP and 16,549,900 for independents. Counting the independents as one party gives 5.35, and lumping parties below 0.1%, 0.5% or 1% into Others gives 4.82, 4.79 and 4.73, so the gap does not come from how independents or small parties are counted. Gallagher does not state his source for that election, and the difference is left unexplained.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>What this cannot tell you</h2>
+      <ul>
+        <li><strong>What would happen under another system.</strong> Under first past the post many people vote for their second choice to stop their last choice, and parties do not campaign where they cannot win. The proportional comparison is arithmetic on votes cast under the real rules, not a forecast.</li>
+        <li><strong>Where the votes were.</strong> National shares hide geography. A party whose votes are concentrated, such as the Scottish National Party (4.7% of UK votes and 56 seats in 2015), does well under first past the post for reasons the national index cannot show.</li>
+        <li><strong>Which index is right.</strong> Gallagher's and Loosemore and Hanby's indices weigh gaps differently and can rank two elections in opposite orders. Both treat a seat gained by a large party and one gained by a small party as equal.</li>
+        <li><strong>How alliances fought.</strong> In India parties contest as alliances, and Gallagher computes 2019 and 2024 with the two blocs as units. This page counts parties, and the bundled Indian data end in 2014.</li>
+        <li><strong>India after 2014.</strong> The Election Commission of India's website states its copyright without an open licence, and the Trivedi Centre's Lok Dhaba data allow non-commercial use only, which is not an open licence. The Indian elections here come from Rikhil Bhavnani's compilation of the Commission's reports, released under CC0, which ends in 2014.</li>
+        <li><strong>Turnout and invalid votes.</strong> Shares are of valid votes. People who did not vote, or whose ballots were rejected, are outside every number here.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Improvements and extensions</h2>
+      <ul>
+        <li>Add the UK back to 1918 and India from 1951 when open copies can be read, to show disproportionality over a century.</li>
+        <li>Let the visitor group Indian parties into their alliances, as Gallagher does, and compare the two counts.</li>
+        <li>Work at constituency level: plot each party's seats against its votes region by region, and fit a seats-votes curve to measure bias and responsiveness separately.</li>
+        <li>Add other disproportionality measures, such as the Sainte-Laguë index, and show where they disagree in ranking the elections.</li>
+        <li>Allocate seats region by region with district magnitudes, as real proportional systems do, instead of one nationwide district.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Data and sources</h2>
+      <ul class="refs">
+        <li>House of Commons Library, UK Parliament election results, 2010 to 2024 general elections (<a href="https://electionresults.parliament.uk/">electionresults.parliament.uk</a>; database copy at github.com/ukparliament/psephology-datasette). Contains Parliamentary information licensed under the <a href="https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/">Open Parliament Licence v3.0</a>. Retrieved 2 December 2026. Changes: candidates' votes summed by party; losing independents kept as totals.</li>
+        <li>Bhavnani, R. R. (2014). India National and State Election Dataset. Harvard Dataverse, <a href="https://doi.org/10.7910/DVN/26526">doi:10.7910/DVN/26526</a>, version 4 (2018); national file version 2.0 (2017). <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. Compiled from the Election Commission of India's reports. Retrieved 2 December 2026.</li>
+        <li>Die Bundeswahlleiterin, Bundestagswahl 2025, final result, open data (<a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html">bundeswahlleiterin.de</a>). Reuse with source note under the <a href="https://www.bundeswahlleiterin.de/info/impressum.html">terms in the Impressum</a>. Changed: only national second votes and seats by party are kept. Retrieved 2 December 2026.</li>
+        <li>Kiesraad, Verkiezingsuitslag Tweede Kamer 2023 and 2025 (<a href="https://data.overheid.nl/dataset/verkiezingsuitslag-tweede-kamer-2025">data.overheid.nl</a>). <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. Retrieved 2 December 2026.</li>
+        <li>Gallagher, M. Election indices (edition of 16 June 2025). Trinity College Dublin, Department of Political Science.</li>
+        <li>Ministry of Statistics and Programme Implementation, Government of India (2006). Statistical Abstract India 2006, chapter 38: Electoral statistics (source: Election Commission of India). Used only to check the 2004 totals.</li>
+        <li>Gallagher, M. (1991). Proportionality, disproportionality and electoral systems. <em>Electoral Studies</em>, 10(1), 33-51.</li>
+        <li>Loosemore, J., and Hanby, V. J. (1971). The theoretical limits of maximum distortion: some analytic expressions for electoral systems. <em>British Journal of Political Science</em>, 1(4), 467-477.</li>
+        <li>Laakso, M., and Taagepera, R. (1979). "Effective" number of parties: a measure with application to West Europe. <em>Comparative Political Studies</em>, 12(1), 3-27.</li>
+        <li>Sainte-Laguë, A. (1910). La représentation proportionnelle et la méthode des moindres carrés. <em>Annales scientifiques de l'École normale supérieure</em>, 27, 529-542.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../challenge-data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
