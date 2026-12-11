@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Replication Crisis Simulator · 365 projects</title>
+  <meta name="description" content="Set study size, bias and what journals publish, and watch a simulated literature fill with false and exaggerated findings that fail to replicate.">
+  <link rel="preload" href="../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    .rc-top { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: end; justify-content: space-between; }
+    .rc-alpha { min-width: min(100%, 260px); }
+    .rc-jump { gap: 2px 18px; }
+    .rc-jump a { padding: 6px 0; }
+    .rc-part { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 22px; border-top: 1px solid var(--rule); scroll-margin-top: 12px; }
+    .tool h2.rc-h2 { font: 600 1.15rem/1.25 var(--serif); }
+    .tool p.rc-story { line-height: 1.5; }
+    .rc-presets { gap: 6px; }
+    .rc-msg:empty { display: none; }
+    .rc-pair { gap: 12px 16px; }
+    .tool p.rc-progress:empty { display: none; }
+    .out .note { overflow-wrap: anywhere; }
+    .rc-rtbox { container-type: inline-size; }
+    .rc-rtbox .tbl th, .rc-rtbox .tbl td { white-space: normal; }
+    .rc-rtbox .tbl thead th { vertical-align: bottom; }
+    .rc-rtbox .tbl th[scope="row"] { font-weight: 400; }
+    @container (max-width: 520px) {
+      .rc-rt, .rc-rt tbody, .rc-rt tr, .rc-rt th, .rc-rt td, .rc-rt caption { display: block; }
+      .rc-rt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .rc-rt tr { padding: 8px 0; border-bottom: 1px solid var(--grid); }
+      .tbl.rc-rt th[scope="row"], .tbl.rc-rt td { border: 0; padding: 1px 0; text-align: left; }
+      .tbl.rc-rt th[scope="row"] { font-weight: 700; }
+      .tbl.rc-rt td::before { content: attr(data-label) ": "; color: var(--slate); }
+    }
+  </style>
+</head>
+<body class="proj" data-day="117">
+  <main class="wrap">
+    <header class="p-head">
+      <h1>Replication Crisis Simulator</h1>
+      <p class="lede">Set how large studies are, how much bias creeps in and what journals choose to publish, then watch a simulated field fill with findings that are false, exaggerated or impossible to replicate, and see what a meta-analysis of that record concludes.</p>
+    </header>
+
+    <section class="tool" id="app" aria-label="Replication crisis simulator">
+      <noscript><p>This tool needs JavaScript to run.</p></noscript>
+    </section>
+
+    <section class="p-sec finding">
+      <h2>One finding</h2>
+      <p>With the opening settings (10% of tested hypotheses true, real effects of 0.4 standard deviations, 20 people per group, 10% bias, only findings published, seed 117), 80.0% of the 3,293 published findings in the simulated field are false; the exact value is 80.8%. Real effects are published at 2.03 times their true size, ignoring sign (exact 2.01), and only 12.5% of findings replicate in studies two and a half times as large (exact 11.5%).</p>
+      <p>Press "200" under the group size. Power rises from 23% to 98% and the exaggeration disappears (1.01), yet 57.3% of findings are still false (exact 57.1%): with large studies, most false findings come from bias, not from chance. In part 2, with no true effect, the 33 published studies out of 300 pool to 0.06 (95% interval 0.02 to 0.10, p = 0.007), while Egger's test does not flag the funnel (p = 0.485).</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>The idea</h2>
+      <p>A journal's pages are not a random sample of the studies that were run. Three filters stand between an experiment and the published record. Small studies often miss real effects. Bias, from flexible analysis to selective reporting, turns some failures into apparent successes. And journals prefer positive, significant results, so the failures that remain tend to stay in the file drawer: the "file drawer problem" of Rosenthal (1979).</p>
+      <p>Ioannidis (2005) put the first two filters into one formula. Let <var>R</var> be the pre-study odds that a tested relationship is true, 1 − <var>β</var> the power of a study, <var>α</var> its significance level and <var>u</var> the proportion of "probed analyses that would not have been 'research findings'" but are reported as such because of bias. Then the chance that a claimed finding is true, its positive predictive value, is</p>
+      <p class="eq">PPV = ([1 − <var>β</var>]<var>R</var> + <var>uβR</var>) / (<var>R</var> + <var>α</var> − <var>βR</var> + <var>u</var> − <var>uα</var> + <var>uβR</var>)</p>
+      <p>Without bias a finding is more likely true than false only if (1 − <var>β</var>)<var>R</var> &gt; <var>α</var>. Among his corollaries: "The smaller the studies conducted in a scientific field, the less likely the research findings are to be true", and the same for smaller effects. Low power does a second kind of damage. A small study of a real effect can only reach significance by overestimating it, so the published estimates of real effects are too large; Button and colleagues (2013) argued that the low power of many neuroscience studies leads to "overestimates of effect size and low reproducibility of results". Gelman and Carlin (2014) call the two errors type S, an estimate with the wrong sign, and type M, the factor by which the size is exaggerated.</p>
+      <p>When the Open Science Collaboration (2015) replicated 100 experimental and correlational studies from three psychology journals with high-powered designs, 97% of the original studies had significant results and 36% of the replications did, and the replication effects were half the magnitude of the originals. The simulator shows how numbers like these can arise without anyone inventing data. It cannot show that this is what happened in any particular field.</p>
+      <p>Pooling studies in a meta-analysis is meant to average away the noise, but if publication depends on the result, the pool inherits the filter. A funnel plot, which Egger and colleagues (1997) describe as a plot of effect estimates against sample size, shows the gap the filter leaves; their regression test measures how lopsided it is.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>How it works</h2>
+      <h3>One study</h3>
+      <p>Every study compares two groups of <var>n</var> people. With probability <var>π</var> the hypothesis is true and the groups differ by <var>d</var> standard deviations; otherwise they do not differ. The null hypothesis is that the two group means are equal, tested with Student's two-sample t-test, two-sided, with 2<var>n</var> − 2 degrees of freedom. A study is a finding when p &lt; <var>α</var>, in either direction, as in Ioannidis's framework. Its estimate is Cohen's <var>d</var>: the difference in means divided by the pooled standard deviation.</p>
+      <p>Instead of drawing every participant, the simulation draws the two numbers the test needs from their exact distributions: the difference in means, normal with mean <var>d</var> (or 0) and variance 2/<var>n</var>, and the pooled variance, an independent chi-squared variable with 2<var>n</var> − 2 degrees of freedom divided by its degrees of freedom (a gamma draw by the method of Marsaglia and Tsang, 2000). The random numbers come from the kit's seeded generator, so a seed always gives the same field.</p>
+      <h3>Bias, publication and replication</h3>
+      <p>Each study that is not significant is reported as a finding with probability <var>u</var>. The simulation has to say what such a result looks like: it assumes the reported p-value is spread evenly between <var>α</var>/2 and <var>α</var>, just significant, in the direction the data pointed. Every finding is published; any other study is published with probability <var>q</var>. Every finding is then replicated once by an honest study with <var>m</var> times as many people per group (rounded), which succeeds if it is significant in the same direction.</p>
+      <h3>Exact values</h3>
+      <p>Write <var>T</var> = (<var>Z</var> + <var>δ</var>)/<var>S</var> for the t statistic, with <var>Z</var> standard normal, <var>δ</var> = <var>d</var>√(<var>n</var>/2) and <var>S</var> = √(χ²<sub><var>ν</var></sub>/<var>ν</var>), and <var>c</var> for the critical value. Every exact value is an average over <var>S</var> of normal probabilities, taken by Simpson's rule on log <var>S</var>:</p>
+      <p class="eq">P(<var>T</var> &gt; <var>c</var>) = E<sub><var>S</var></sub>[1 − Φ(<var>cS</var> − <var>δ</var>)], &nbsp; power 1 − <var>β</var> = P(<var>T</var> &gt; <var>c</var>) + P(<var>T</var> &lt; −<var>c</var>)</p>
+      <p>A study of a real effect becomes a finding with probability (1 − <var>β</var>) + <var>uβ</var> and a study of no effect with probability <var>α</var> + <var>u</var>(1 − <var>α</var>), so</p>
+      <p class="eq">PPV = <var>π</var>[(1 − <var>β</var>) + <var>uβ</var>] / (<var>π</var>[(1 − <var>β</var>) + <var>uβ</var>] + (1 − <var>π</var>)[<var>α</var> + <var>u</var>(1 − <var>α</var>)])</p>
+      <p>which is Ioannidis's formula with <var>R</var> = <var>π</var>/(1 − <var>π</var>). With the power, odds and bias of the nine examples in his Table 4 it gives his nine PPVs, and the tests check all of them. The exaggeration ratio, Gelman and Carlin's type M error, is the average size of the published estimate of a real effect, ignoring its sign, divided by the true effect. It uses the partial means</p>
+      <p class="eq">E[<var>T</var>; <var>T</var> &gt; <var>c</var>] = E<sub><var>S</var></sub>[(<var>δ</var>(1 − Φ(<var>cS</var> − <var>δ</var>)) + φ(<var>cS</var> − <var>δ</var>))/<var>S</var>]</p>
+      <p>and its mirror image below −<var>c</var>, which counts with its sign reversed, plus the biased reports, whose average |<var>t</var>| is computed from 65 points between <var>α</var>/2 and <var>α</var>. Even with no filter at all the estimate runs slightly high, because the average of 1/<var>S</var> is a little above 1: about 1.02 with 20 people per group. A replication of a real finding in the right direction succeeds with probability P(<var>T</var><sub>rep</sub> &gt; <var>c</var><sub>rep</sub>), one in the wrong direction with P(<var>T</var><sub>rep</sub> &lt; −<var>c</var><sub>rep</sub>), and a replication of a false finding with <var>α</var>/2. The table under the histogram sets each simulated value beside its exact value, and the tests require them to agree within simulation error.</p>
+      <h3>The meta-analysis</h3>
+      <p>Part 2 runs <var>K</var> studies of one true effect, with group sizes spread evenly on a log scale between the smallest and the largest. The standard error of each estimate is taken as √(2/<var>n</var>), its value when the true effect is small. The fixed-effect pooled estimate weights each study by the inverse of its variance:</p>
+      <p class="eq"><var>d̄</var> = Σ <var>w<sub>i</sub></var><var>d<sub>i</sub></var> / Σ <var>w<sub>i</sub></var>, &nbsp; <var>w<sub>i</sub></var> = 1/SE<sub><var>i</var></sub>², &nbsp; SE(<var>d̄</var>) = 1/√(Σ <var>w<sub>i</sub></var>)</p>
+      <p>with a 95% interval of ±1.96 standard errors. Egger's test regresses each published study's standard normal deviate, <var>d<sub>i</sub></var>/SE<sub><var>i</var></sub>, on its precision, 1/SE<sub><var>i</var></sub>, by least squares and tests the intercept with a t-test on <var>K</var> − 2 degrees of freedom. Dividing the fitted line by the precision gives <var>d</var> = slope + intercept × SE, so the slope is the effect a study with no sampling error would show; Stanley and Doucouliagos (2014) study when such regressions correct publication bias and when they do not.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>What this cannot tell you</h2>
+      <ul>
+        <li><strong>The state of any real field.</strong> The share of true hypotheses, the size of real effects and the amount of bias are unknown in practice. The simulator works out the consequences of numbers you choose; it does not measure them.</li>
+        <li><strong>What bias really looks like.</strong> Bias here is one number, the same for every study, and a biased result is assumed to be reported as just significant. Real bias varies with the team, the topic and the size of the study, and some of it inflates estimates without changing which results count as findings.</li>
+        <li><strong>Whether a replication "worked" in a richer sense.</strong> Success here means significant in the same direction, one of several definitions the Open Science Collaboration used; they also checked whether the original effect lay inside the replication's 95% confidence interval, and rated subjectively whether each effect had replicated.</li>
+        <li><strong>The behaviour of real meta-analyses.</strong> Part 2 assumes one true effect shared by every study; real effects vary between studies, and most meta-analyses use random-effects models that allow for this. Egger and colleagues warn that their test has limited power when it rests on a few small trials.</li>
+        <li><strong>Exact standard errors in part 2.</strong> √(2/<var>n</var>) leaves out a term of about <var>d</var>²/(4<var>n</var>) that matters only when effects are large.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Improvements and extensions</h2>
+      <ul>
+        <li>Let real effects vary in size, and add a random-effects meta-analysis that estimates the spread between studies.</li>
+        <li>Add other corrections for publication bias, such as the PEESE estimator of Stanley and Doucouliagos (2014), selection models and p-curve, and compare how often each recovers the truth.</li>
+        <li>Let several teams test the same hypothesis, for which Ioannidis gives the PPV as <var>R</var>(1 − <var>β</var><sup><var>n</var></sup>)/(<var>R</var> + 1 − [1 − <var>α</var>]<sup><var>n</var></sup> − <var>Rβ</var><sup><var>n</var></sup>) for <var>n</var> independent studies without bias.</li>
+        <li>Add registered reports, in which a journal accepts a study before the results are known, and let a finding count only after a successful replication.</li>
+        <li>Let bias depend on study size, which is when funnel plots and Egger's test are most and least informative.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Sources</h2>
+      <p>The studies are simulated in your browser; nothing is downloaded.</p>
+      <ul class="refs">
+        <li>Ioannidis, J. P. A. (2005). Why most published research findings are false. <em>PLoS Medicine</em>, 2(8), e124. <a href="https://doi.org/10.1371/journal.pmed.0020124">doi:10.1371/journal.pmed.0020124</a>. The PPV formulas, the corollaries quoted and Table 4.</li>
+        <li>Button, K. S., Ioannidis, J. P. A., Mokrysz, C., Nosek, B. A., Flint, J., Robinson, E. S. J., and Munafò, M. R. (2013). Power failure: why small sample size undermines the reliability of neuroscience. <em>Nature Reviews Neuroscience</em>, 14(5), 365-376, with an erratum in 14(6), 451. <a href="https://doi.org/10.1038/nrn3475">doi:10.1038/nrn3475</a>. The quotation is from the abstract.</li>
+        <li>Open Science Collaboration (2015). Estimating the reproducibility of psychological science. <em>Science</em>, 349(6251), aac4716. <a href="https://doi.org/10.1126/science.aac4716">doi:10.1126/science.aac4716</a>. The figures quoted are from the abstract.</li>
+        <li>Gelman, A., and Carlin, J. (2014). Beyond power calculations: assessing type S (sign) and type M (magnitude) errors. <em>Perspectives on Psychological Science</em>, 9(6), 641-651. <a href="https://doi.org/10.1177/1745691614551642">doi:10.1177/1745691614551642</a>.</li>
+        <li>Egger, M., Davey Smith, G., Schneider, M., and Minder, C. (1997). Bias in meta-analysis detected by a simple, graphical test. <em>BMJ</em>, 315(7109), 629-634. <a href="https://doi.org/10.1136/bmj.315.7109.629">doi:10.1136/bmj.315.7109.629</a>.</li>
+        <li>Rosenthal, R. (1979). The file drawer problem and tolerance for null results. <em>Psychological Bulletin</em>, 86(3), 638-641. <a href="https://doi.org/10.1037/0033-2909.86.3.638">doi:10.1037/0033-2909.86.3.638</a>.</li>
+        <li>Stanley, T. D., and Doucouliagos, H. (2014). Meta-regression approximations to reduce publication selection bias. <em>Research Synthesis Methods</em>, 5(1), 60-78. <a href="https://doi.org/10.1002/jrsm.1095">doi:10.1002/jrsm.1095</a>.</li>
+        <li>Marsaglia, G., and Tsang, W. W. (2000). A simple method for generating gamma variables. <em>ACM Transactions on Mathematical Software</em>, 26(3), 363-372. <a href="https://doi.org/10.1145/358407.358414">doi:10.1145/358407.358414</a>. The gamma draws.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../challenge-data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "question": "How do small studies, bias and the choice of what gets published shape a scientific literature, and how many of its findings would survive replication?",
+  "finding": "In a simulated field where 10% of hypotheses are true, groups have 20 people and 10% of failures are reported as findings, 80% of published findings are false and 12.5% replicate; making every study ten times larger removes the exaggeration of real effects but still leaves 57% of findings false, because bias then produces most of them.",
+  "limit": "The share of true hypotheses, the effect sizes and the amount of bias are chosen, not measured, so the simulator shows the consequences of assumptions rather than the state of any real field.",
+  "sources": ["Ioannidis (2005)", "Button et al. (2013)", "Open Science Collaboration (2015)", "Egger et al. (1997)"],
+  "built": "2026-10-29"
+}
