@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Democracy and Development · 365 projects</title>
+  <meta name="description" content="Pick a democracy measure and a development measure, lag one on the other, add year and country fixed effects, and see how much of the famous link between income and democracy survives, with the reasons it is still not causation.">
+  <link rel="preload" href="../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    .d107-presets { gap: 6px 8px; align-items: center; }
+    .d107-presets .btn { white-space: normal; text-align: left; }
+    .d107-source { overflow-wrap: anywhere; padding-top: 10px; border-top: 1px solid var(--grid); }
+    .d107-years { gap: 0 14px; }
+    .d107-jump { gap: 2px 16px; margin-bottom: 8px; }
+    .d107-jump a { padding: 6px 0; }
+    @media (min-width: 861px) { .d107-jump { display: none; } }
+    .stat .v { font-size: 1.35rem; overflow-wrap: anywhere; }
+    .d107-progress:empty { display: none; }
+    .d107-caveats { margin-top: 18px; }
+    .d107-caveats h2 { margin-top: 0; font-size: 1.15rem; }
+    .d107-list li { margin-bottom: 8px; }
+    .d107-current th, .d107-current td { background: color-mix(in srgb, var(--c7, #4a3aa7) 9%, transparent); }
+    .d107-rt caption { text-align: left; font-weight: 600; font-size: 0.86rem; color: var(--slate); padding-bottom: 6px; }
+    .d107-rt th[scope="row"] { font-weight: 600; }
+    .d107-rt thead th { vertical-align: bottom; }
+    .tbl.d107-rt th, .tbl.d107-rt td { white-space: normal; }
+    .d107-tbl { container: d107t / inline-size; }
+    @container d107t (max-width: 640px) {
+      .d107-rt, .d107-rt tbody, .d107-rt tr, .d107-rt th, .d107-rt td, .d107-rt caption { display: block; }
+      .d107-rt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .d107-rt tr { padding: 8px 4px; border-bottom: 1px solid var(--grid); }
+      .d107-rt th[scope="row"], .d107-rt td { border: 0; padding: 1px 0; }
+      .d107-rt td, .d107-rt td.num { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 14px; text-align: right; white-space: normal; overflow-wrap: anywhere; }
+      .d107-rt td::before { content: attr(data-label); color: var(--slate); text-align: left; margin-right: auto; }
+    }
+    .p-sec .refs li { overflow-wrap: anywhere; }
+    @media (max-width: 600px) { .p-sec .eq { white-space: normal; } }
+  </style>
+</head>
+<body class="proj" data-day="107">
+  <main class="wrap">
+    <header class="p-head">
+      <h1>Democracy and Development</h1>
+      <p class="lede">Richer countries are more democratic. Pick a democracy measure and a development measure, lag one on the other, compare countries only with themselves, and see how much of that link is left, and why what is left is still not proof of cause.</p>
+    </header>
+
+    <section class="tool" id="app" aria-label="Democracy and development panel regressions">
+      <noscript><p>This tool needs JavaScript to run.</p></noscript>
+    </section>
+
+    <section class="p-sec finding">
+      <h2>One finding</h2>
+      <p>The page opens on GDP per person and V-Dem's electoral democracy index five years later, observed every five years from 1965 to 2025 in 173 countries. Pooling every country-year, a doubling of GDP per person goes with an index 0.074 points higher (95% interval 0.057 to 0.090, on a 0 to 1 scale). Press "Country and year effects (Acemoglu et al. 2008)": comparing each country only with itself, after taking out what all countries shared in each period, the estimate falls to 0.007 points per doubling (−0.017 to 0.031), and the data can no longer tell it from zero. Country effects alone keep almost all of the link (0.073), because in most countries income and democracy both rose over these decades: it is the year effects together with the country effects that remove it.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>The idea</h2>
+      <p>Modernisation theory holds that economic development makes democracy more likely. Seymour Martin Lipset made the classic case in 1959: comparing European, English-speaking and Latin American countries grouped as more and less democratic, he found wealth, industrialisation, urbanisation and education higher among the more democratic, and argued that development, not least through education, gives democracy better conditions to take hold and last.</p>
+      <p>Two questions have dominated the debate since. Does development cause countries to become democracies, or only help democracies survive? Przeworski and Limongi (1997), with data on 135 countries from 1950 to 1990, found that the level of development did not affect the chance of a transition to democracy but that affluence made democracies more stable. Boix and Stokes (2003) replied that, with sample selection and specification handled differently, development did raise the chance of democratisation. The second question is whether the correlation is causal at all. Acemoglu, Johnson, Robinson and Yared (2008) showed that adding country fixed effects to the standard panel regression removes the statistical association between income and democracy; their instrumental-variables estimates also showed no causal effect, and they argued that the cross-country correlation reflects divergent development paths since historical critical junctures. Benhabib, Corvalan and Spiegel (2013) answered that once the bounds of democracy scores are modelled (many countries sit at the top or bottom of the scale), the positive relation survives country fixed effects.</p>
+      <p>The causal arrow can also run the other way. Acemoglu, Naidu, Restrepo and Robinson (2019), with country fixed effects and the dynamics of GDP controlled, estimated that democratisations raise GDP per person by about 20 per cent in the long run. The tool lets you run both directions with the same models, which is the plainest way to see why a correlation, even a lagged one, cannot settle which way causation runs.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>How it works</h2>
+      <h3>The data</h3>
+      <p>Democracy is V-Dem's electoral democracy index (<code>v2x_polyarchy</code>) or liberal democracy index (<code>v2x_libdem</code>), both from 0 to 1, from the V-Dem Country-Year Dataset v16. Development is one of four World Development Indicators: GDP per person in constant 2015 US dollars (<code>NY.GDP.PCAP.KD</code>), life expectancy at birth (<code>SP.DYN.LE00.IN</code>), the urban share of the population (<code>SP.URB.TOTL.IN.ZS</code>) and infant mortality per 1,000 live births (<code>SP.DYN.IMRT.IN</code>). The last three are estimates made by UN agencies (World Population Prospects, World Urbanization Prospects and the Inter-agency Group for Child Mortality Estimation), not direct counts. GDP per person and infant mortality enter as natural logarithms, so their coefficients are about proportional changes. Countries are matched by ISO code; 173 have both kinds of data.</p>
+      <h3>The panel</h3>
+      <p>For the question "does development come before democracy?", each observation is a country <var>i</var> in a year <var>t</var>, with the outcome <var>y</var><sub><var>it</var></sub> the democracy index and the explaining variable <var>x</var><sub><var>i</var>,<var>t</var>−<var>L</var></sub> the development measure <var>L</var> years earlier. The reverse question swaps them. Outcome years are every fifth year (1965, 1970, …), as in Acemoglu et al. (2008), or every year, within the chosen period. A country-year enters only if both values exist.</p>
+      <h3>The models</h3>
+      <p class="eq"><var>y</var><sub><var>it</var></sub> = <var>b</var> <var>x</var><sub><var>i</var>,<var>t</var>−<var>L</var></sub> [+ <var>r</var> <var>y</var><sub><var>i</var>,<var>t</var>−<var>L</var></sub>] [+ <var>γ</var><sub><var>t</var></sub>] [+ <var>α</var><sub><var>i</var></sub>] + <var>e</var><sub><var>it</var></sub></p>
+      <p>The year effects <var>γ</var><sub><var>t</var></sub> absorb anything every country shares in a period. The country effects <var>α</var><sub><var>i</var></sub> absorb anything constant within a country, so <var>b</var> is estimated only from changes within countries. The lagged outcome holds fixed where the outcome already was <var>L</var> years before; then <var>b</var> is a short-run association and <var>b</var> / (1 − <var>r</var>) the implied long-run one, with its standard error by the delta method.</p>
+      <p>The tool takes the intercept, country effects and year effects out of <var>y</var>, <var>x</var> and the lagged outcome before the regression (the Frisch-Waugh-Lovell theorem). Country effects are removed by subtracting each country's means. With both kinds of effect on an unbalanced panel, the demeaned year dummies <var>D̃</var> are then projected out exactly, using <var>D̃</var>′<var>D̃</var> = diag(counts) − Σ<sub><var>g</var></sub> <var>c</var><sub><var>g</var></sub><var>c</var><sub><var>g</var></sub>′ / <var>n</var><sub><var>g</var></sub>, where <var>c</var><sub><var>g</var></sub> marks the years country <var>g</var> is observed. This gives exactly the coefficients of a regression with a dummy for every country and year; the tests check it against such a regression, and against an independent fit in NumPy. Countries observed once are dropped when country effects are on, since they carry no within-country information. The chart plots the cleaned <var>x</var> against the cleaned <var>y</var>, and the slope of the line through those points is exactly <var>b</var>.</p>
+      <h3>Uncertainty</h3>
+      <p>Observations of one country are not independent, so standard errors are clustered by country:</p>
+      <p class="eq"><var>V</var> = <var>c</var> (<var>X̃</var>′<var>X̃</var>)<sup>−1</sup> [Σ<sub><var>g</var></sub> <var>X̃</var><sub><var>g</var></sub>′<var>e</var><sub><var>g</var></sub><var>e</var><sub><var>g</var></sub>′<var>X̃</var><sub><var>g</var></sub>] (<var>X̃</var>′<var>X̃</var>)<sup>−1</sup>, &nbsp; <var>c</var> = <var>G</var>/(<var>G</var> − 1) · (<var>N</var> − 1)/(<var>N</var> − <var>K</var>),</p>
+      <p>with <var>G</var> countries, <var>N</var> country-years and <var>K</var> coefficients other than the country effects. The interval is <var>b</var> ± 1.96 standard errors, a normal approximation that is reasonable with more than 150 clusters; the tool refuses fewer than 30. "Includes zero" and "above zero" refer to that interval.</p>
+      <h3>Units</h3>
+      <p>For a logged explaining variable the estimate is shown per doubling, <var>b</var> ln 2. For a logged outcome it is shown as the percentage change for 0.1 more on the democracy index, 100 (e<sup>0.1<var>b</var></sup> − 1). Life expectancy and the urban share are shown per year or percentage point (or, as outcomes, per 0.1 on the index).</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>What this cannot tell you</h2>
+      <ul>
+        <li><strong>Which way causation runs.</strong> A lag makes the explaining variable come first in the data, not in the world: expectations of change, and shocks that last for years, move both series. Associations in both directions, as the tool shows for several measures, are what feedback between them would produce.</li>
+        <li><strong>Whether an omitted cause drives both.</strong> Country effects remove only what never changes within a country and year effects only what every country shares; a civil war, a new leader or an oil discovery in one country can move democracy and development together.</li>
+        <li><strong>That the cross-country link is spurious.</strong> With country effects the estimate rests on within-country changes that are small over five years and partly measurement error, which pulls it towards zero. "Cannot tell from zero" is not "zero", and Benhabib et al. (2013) find the link survives when the bounded scale is modelled.</li>
+        <li><strong>An unbiased long-run effect.</strong> With country effects and a lagged outcome in a short panel the persistence is biased downwards (Nickell 1981), and the long-run figure computed from it is biased too. The GMM and instrumental-variables estimators that address this are not implemented here.</li>
+        <li><strong>Anything about countries outside the sample, or before 1960.</strong> The World Bank's series start in 1960 and many countries enter later, so the sample is not random. Countries follow V-Dem's units (V-Dem's Russia, for example, is one continuous series from 1789 that includes the Soviet years), while the World Bank publishes most successor states only from their independence.</li>
+        <li><strong>One country's story.</strong> Every estimate is an average over countries and decades; the relation can differ by region and era.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Improvements and extensions</h2>
+      <ul>
+        <li>Instrumental variables, such as the trade-weighted income of a country's partners that Acemoglu et al. (2008) used, to separate income's effect from reverse causality.</li>
+        <li>The Arellano-Bond or system GMM estimator for the dynamic models, which removes the Nickell bias.</li>
+        <li>Longer history from the Maddison Project's GDP estimates, to test the claim that the correlation was formed over centuries.</li>
+        <li>Transition models in the style of Przeworski and Limongi: the probability that a dictatorship becomes a democracy, or a democracy breaks down, as a function of income.</li>
+        <li>Tobit or fractional models for the bounded democracy scale, the route Benhabib et al. (2013) take.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Data and sources</h2>
+      <ul class="refs">
+        <li>Coppedge, M., Gerring, J., Knutsen, C. H., Lindberg, S. I., Teorell, J., et al. (2026). V-Dem Country-Year Dataset v16. Varieties of Democracy (V-Dem) Project. <a href="https://doi.org/10.23696/vdemds26">doi:10.23696/vdemds26</a>. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Variables v2x_polyarchy and v2x_libdem, as defined in the V-Dem Codebook v16, sections 2.1.1 and 2.1.2. Retrieved 11 December 2026.</li>
+        <li>World Bank, World Development Indicators: NY.GDP.PCAP.KD, SP.DYN.LE00.IN, SP.URB.TOTL.IN.ZS, SP.DYN.IMRT.IN. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Retrieved 11 December 2026.</li>
+        <li>Changes to both: the series are joined by country code and kept from 1960 to 2025, democracy scores are stored in thousandths, GDP is rounded to whole dollars and the other indicators to one decimal. Because it contains V-Dem data, the page's data file is shared under CC BY-SA 4.0.</li>
+        <li>Lipset, S. M. (1959). Some social requisites of democracy: economic development and political legitimacy. <em>American Political Science Review</em>, 53(1), 69-105.</li>
+        <li>Przeworski, A., and Limongi, F. (1997). Modernization: theories and facts. <em>World Politics</em>, 49(2), 155-183.</li>
+        <li>Boix, C., and Stokes, S. C. (2003). Endogenous democratization. <em>World Politics</em>, 55(4), 517-549.</li>
+        <li>Acemoglu, D., Johnson, S., Robinson, J. A., and Yared, P. (2008). Income and democracy. <em>American Economic Review</em>, 98(3), 808-842.</li>
+        <li>Benhabib, J., Corvalan, A., and Spiegel, M. M. (2013). Income and democracy: evidence from nonlinear estimations. <em>Economics Letters</em>, 118(3), 489-492.</li>
+        <li>Acemoglu, D., Naidu, S., Restrepo, P., and Robinson, J. A. (2019). Democracy does cause growth. <em>Journal of Political Economy</em>, 127(1), 47-100.</li>
+        <li>Nickell, S. (1981). Biases in dynamic models with fixed effects. <em>Econometrica</em>, 49(6), 1417-1426.</li>
+        <li>Cameron, A. C., and Miller, D. L. (2015). A practitioner's guide to cluster-robust inference. <em>Journal of Human Resources</em>, 50(2), 317-372.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../challenge-data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
