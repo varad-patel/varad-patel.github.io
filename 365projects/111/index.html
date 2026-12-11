@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Candidate Wealth and Winning · 365 projects</title>
+  <meta name="description" content="Pick an Indian state election and see how candidates' declared assets and declared pending criminal charges relate to winning, before and after holding party, sitting party, seat type and competitiveness fixed.">
+  <link rel="preload" href="../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    .d111-block { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding-top: 14px; border-top: 1px solid var(--grid); }
+    .tool .d111-block > h2 { font-size: 1.05rem; margin: 0; }
+    .d111-ctl { display: grid; gap: 2px; margin-top: 6px; }
+    .d111-ctl .hint { padding-left: 27px; }
+    .d111-off { opacity: 0.55; }
+    .d111-presets { gap: 6px 8px; }
+    .d111-presets .btn { white-space: normal; text-align: left; }
+    .d111-progress:empty { display: none; }
+    .d111-verdicts { margin: 0; padding-left: 1.2em; line-height: 1.5; }
+    .d111-verdicts li + li { margin-top: 4px; }
+    .d111-cover .note { overflow-wrap: anywhere; }
+    .d111-tblbox { container-type: inline-size; min-width: 0; display: grid; gap: 6px; }
+    .tbl.d111-rt th, .tbl.d111-rt td { white-space: normal; }
+    .d111-rt caption { text-align: left; font-weight: 600; font-size: 0.86rem; color: var(--slate); padding-bottom: 6px; }
+    .tbl.d111-rt tbody th[scope="row"] { font-weight: 600; border-bottom: 1px solid var(--grid); }
+    .d111-more summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; width: fit-content; padding: 4px 0; }
+    .d111-more[open] summary { margin-bottom: 8px; }
+    .d111-jump { gap: 2px 16px; }
+    .d111-jump a { padding: 6px 0; }
+    @media (min-width: 861px) { .d111-jump { display: none; } }
+    #d111-h-wealth, #d111-h-charge, #d111-h-model { scroll-margin-top: 12px; }
+    .d111-rt thead th { vertical-align: bottom; }
+    /* The tables need about 520 pixels; in a narrower box each row becomes a short list of labelled lines. */
+    @container (max-width: 520px) {
+      .d111-rt, .d111-rt tbody, .d111-rt tr, .d111-rt th, .d111-rt td, .d111-rt caption { display: block; }
+      .d111-rt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .d111-rt tr { padding: 6px 0; border-bottom: 1px solid var(--grid); }
+      .tbl.d111-rt th[scope="row"], .tbl.d111-rt td { border: 0; padding: 1px 0; text-align: left; }
+      .tbl.d111-rt td { display: flex; justify-content: space-between; gap: 0 14px; text-align: right; }
+      .d111-rt td::before { content: attr(data-label); color: var(--slate); text-align: left; font-weight: 400; }
+    }
+    .p-sec .eq { white-space: normal; overflow-wrap: anywhere; }
+    .p-sec .refs li { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body class="proj" data-day="111">
+  <main class="wrap">
+    <header class="p-head">
+      <h1>Candidate Wealth and Winning</h1>
+      <p class="lede">After a Supreme Court ruling in 2002, every candidate for an Indian state assembly must declare their assets and any pending criminal charges in a sworn affidavit. Pick a state and election and see how both relate to winning, and how much of that is really about party, incumbency, the kind of seat and how crowded the race was.</p>
+    </header>
+
+    <section class="tool" id="app" aria-label="Candidate wealth, criminal charges and winning explorer">
+      <noscript><p>This tool needs JavaScript to run.</p></noscript>
+    </section>
+
+    <section class="p-sec finding">
+      <h2>One finding</h2>
+      <p>With all 55 elections together and the records weighted to the official counts (the page as it opens), the richest tenth of candidates by declared assets won 31.7% of their races and the poorest tenth 0.5%. Press "Raw link": each tenth up the wealth ranking goes with 3.00 percentage points more chance of winning. Press "All four controls": holding party, sitting party, seat type and competitiveness fixed cuts that to 0.52 points, and party alone accounts for 2.28 of the 2.48-point drop. Candidates who declared a pending criminal charge, which is not a conviction, were 5.81 points likelier to win before the controls and 2.27 points after.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>The idea</h2>
+      <p>In May 2002 the Supreme Court of India held that voters have a right to know who they are voting for, and directed the Election Commission to require every candidate for Parliament or a state legislature to file, with the nomination, an affidavit stating whether the candidate had been convicted, acquitted or discharged of a criminal offence in the past, any pending case for an offence punishable with two or more years in prison in which a charge had been framed or a court had taken cognizance, the assets and liabilities of the candidate, spouse and dependants, and the candidate's education. Those affidavits turned two long-running complaints about Indian politics, money and "muscle", into numbers.</p>
+      <p>The numbers look damning at first sight. Rich candidates win far more often than poor ones, and candidates facing criminal charges win more often than those who face none. Milan Vaishnav's work and much commentary since has asked why parties pick such candidates and why voters elect them. But a raw comparison mixes many things. A party that expects to win can choose among many aspirants and may favour those who can pay for a campaign; a minor party or an independent rarely has that choice. The tool's question is how much of the raw link survives once candidates are compared with others like them: of the same party in the same election, in the same kind of seat, in races as crowded, or in the very same race.</p>
+      <p>That is the problem of <strong>confounding</strong>. If wealth goes with being a major-party nominee, and major-party nominees win, a comparison of rich and poor candidates partly measures party. Holding party fixed removes that, but it also removes any effect that runs through party, because money may be exactly how a candidate gets the nomination. Neither number is "the" effect of money. The page shows both, and splits the difference between them exactly.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>How it works</h2>
+      <h3>The data</h3>
+      <p>The records are the affidavit data in the SHRUG, Development Data Lab's open data platform for India. The Association for Democratic Reforms hand-entered the affidavits from the Election Commission's scanned documents; Prakash, Rockmore and Uppal compiled them; the SHRUG links each record to the official result for that candidate, compiled by the Trivedi Centre for Political Data from the Election Commission's reports. The tool uses general elections to state assemblies from 2008 to 2017. Earlier elections are left out because for 2004 to 2007 the file holds mostly winners and runners-up, re-entered by a different team that counted charges differently. Seven elections where the records cover fewer than half the candidates or fewer than 70% of the winners are left out too (Andhra Pradesh 2014, Gujarat 2017, Haryana 2014, Kerala 2011, Meghalaya 2008, Tamil Nadu 2011 and Tripura 2008), as are seats won unopposed.</p>
+      <p>Declared assets are the total the compilation records for each affidavit, stored to within 0.43%. Pending charges are the number of open charges listed in the affidavit as the compilation counts them. They are accusations before a court, not convictions, and a charge may be pending for years.</p>
+      <h3>Weighting back to the official count</h3>
+      <p>The records are incomplete, and not at random: they hold about 83% of winners and runners-up but about 60% of the other candidates, so an unweighted win rate is too high. For a record in election <var>e</var> whose candidate finished in group <var>g</var> (won, second, third, or fourth or lower), the weight is</p>
+      <p class="eq"><var>w</var> = <var>N</var><sub><var>e</var>,<var>g</var></sub> / <var>R</var><sub><var>e</var>,<var>g</var></sub></p>
+      <p>where <var>N</var> is the number of candidates in that group in the official results and <var>R</var> the number with a record. Weighted, the records add up to the official count of winners and losers in every election. This is right if, within an election and finishing group, the candidates with records are like those without. Untick the box to see the unweighted numbers.</p>
+      <h3>Tenths of declared wealth</h3>
+      <p>Candidates are ranked by declared assets within their own election, so a tenth means the same thing in a rich state and a poor one. With weights <var>w</var>, a candidate's mid-rank is</p>
+      <p class="eq"><var>p</var> = 100 × (<var>W</var><sub>below</sub> + <var>W</var><sub>equal</sub> / 2) / <var>W</var><sub>all</sub>,&nbsp;&nbsp; tenth = min(10, ⌊<var>p</var> / 10⌋ + 1)</p>
+      <p>where <var>W</var><sub>below</sub> is the total weight of candidates in the election with smaller declared assets and <var>W</var><sub>equal</sub> that of candidates with the same, so equal declarations always share a tenth.</p>
+      <h3>Win rates and their intervals</h3>
+      <p>A group's win rate is <var>r</var> = Σ<var>w</var><sub><var>i</var></sub><var>y</var><sub><var>i</var></sub> / Σ<var>w</var><sub><var>i</var></sub>, with <var>y</var> = 1 for a winner. Its 95% interval is Wilson's score interval computed on the effective sample size <var>n</var> = (Σ<var>w</var>)² / Σ<var>w</var>², with <var>z</var> = 1.96:</p>
+      <p class="eq">(<var>r</var> + <var>z</var>²/2<var>n</var> ± <var>z</var> √(<var>r</var>(1 − <var>r</var>)/<var>n</var> + <var>z</var>²/4<var>n</var>²)) / (1 + <var>z</var>²/<var>n</var>)</p>
+      <h3>The regression</h3>
+      <p>The tool fits a linear probability model by weighted least squares:</p>
+      <p class="eq"><var>y</var><sub><var>i</var></sub> = <var>b</var><sub>w</sub> · <var>p</var><sub><var>i</var></sub>/10 + <var>b</var><sub>c</sub> · <var>c</var><sub><var>i</var></sub> + <var>Z</var><sub><var>i</var></sub><var>γ</var> + <var>a</var><sub>election</sub> + <var>a</var><sub>party × election</sub> + <var>a</var><sub>race</sub> + <var>e</var><sub><var>i</var></sub></p>
+      <p>Here <var>c</var> is 1 for a candidate declaring at least one pending charge, so <var>b</var><sub>w</sub> is the change in the chance of winning for one tenth up the wealth ranking and <var>b</var><sub>c</sub> the difference for declaring a charge, both in percentage points. Each election always has its own baseline. The controls:</p>
+      <ul>
+        <li><strong>Party</strong>: a separate baseline for each party in each election (<var>a</var><sub>party × election</sub>); every party that won a seat or has at least five records keeps its own baseline, the rest share one, and independents share one. In Uttar Pradesh, where more parties than the data file can hold would qualify, the bar is ten records in 2012 and six in 2017; every party that won a seat keeps its own baseline.</li>
+        <li><strong>Sitting party</strong>: 1 if the candidate stands for the party that won the same constituency at the state's previous election. This is known only when both elections fall in the same delimitation period, since constituencies were redrawn from 2008. A candidate's own incumbency cannot be traced reliably, because the results spell the same person's name differently from one election to the next.</li>
+        <li><strong>Seat type</strong>: indicators for seats reserved for Scheduled Castes, Scheduled Tribes and, in Sikkim, Bhutia-Lepcha candidates.</li>
+        <li><strong>Competitiveness</strong>: the logarithm of the number of candidates, and the effective number of candidates, 1 / Σ<var>s</var><sub><var>j</var></sub>² over the candidates' vote shares <var>s</var><sub><var>j</var></sub> (Laakso and Taagepera's index).</li>
+        <li><strong>Same race only</strong>: a separate baseline for every constituency race (<var>a</var><sub>race</sub>), so candidates are compared only with their own rivals. It holds seat type and competitiveness fixed by construction.</li>
+      </ul>
+      <p>The baselines are removed by weighted alternating projections: subtract each group's weighted mean from every column, factor after factor, until a full sweep changes nothing by more than 10<sup>−10</sup>. With one factor this is exact in one sweep; by the Frisch-Waugh-Lovell theorem, least squares on what is left gives the same <var>b</var> as including every baseline as an indicator. The tests check this against explicit indicators.</p>
+      <h3>Intervals that allow for rivals and for statewide swings</h3>
+      <p>Candidates in one race are not independent (only one of them can win), and with several elections together the races of one state are not independent either: a statewide swing or a party's good year moves every seat at once. So with all the elections the 95% intervals use standard errors clustered by state (31 states), and with one election, which has a single state, they are clustered by race:</p>
+      <p class="eq"><var>V</var> = (<var>X</var>′<var>WX</var>)<sup>−1</sup> [Σ<sub><var>g</var></sub> <var>X</var><sub><var>g</var></sub>′<var>W</var><sub><var>g</var></sub><var>e</var><sub><var>g</var></sub><var>e</var><sub><var>g</var></sub>′<var>W</var><sub><var>g</var></sub><var>X</var><sub><var>g</var></sub>] (<var>X</var>′<var>WX</var>)<sup>−1</sup> × <var>G</var> / (<var>G</var> − 1)</p>
+      <p>with <var>X</var> the columns after the baselines are removed, <var>e</var> the residuals and <var>G</var> the number of clusters. The interval is <var>b</var> ± <var>t</var> √<var>V</var>, with <var>t</var> the 97.5% point of Student's <var>t</var> on <var>G</var> − 1 degrees of freedom (2.04 for 31 states; 1.96 for thousands of races), as Cameron and Miller advise when clusters are few. Clustering by state makes the intervals with every election two to five times wider than clustering by race would; none of the verdicts in the finding changes. With one election the intervals cannot allow for a swing that moved the whole state, so they are narrower than the uncertainty they describe. If the controls settle every result (in Sikkim 2009 the Sikkim Democratic Front won all 32 seats, so holding party fixed leaves nothing to explain), the tool says so rather than print an interval. A verdict ("higher", "lower", "no clear difference") is printed only from whether this interval lies above zero, below it, or across it.</p>
+      <h3>The confounding, split exactly</h3>
+      <p>Write <var>b</var><sub>base</sub> for the coefficient with only each election's baseline, and <var>b</var><sub>full</sub> for the coefficient with the controls. Following Gelbach (2016), the difference splits into one part per group of controls <var>k</var>:</p>
+      <p class="eq"><var>b</var><sub>base</sub> − <var>b</var><sub>full</sub> = Σ<sub><var>k</var></sub> <var>δ</var><sub><var>k</var></sub>,&nbsp;&nbsp; <var>δ</var><sub><var>k</var></sub> = (<var>X</var><sub>b</sub>′<var>WX</var><sub>b</sub>)<sup>−1</sup> <var>X</var><sub>b</sub>′<var>W</var> <var>h</var><sub><var>k</var></sub></p>
+      <p>where <var>X</var><sub>b</sub> holds the wealth and charge columns (after each election's baseline is removed) and <var>h</var><sub><var>k</var></sub> is group <var>k</var>'s fitted contribution in the full model: its columns times their coefficients, or for a set of baselines, the part of <var>y</var> − <var>Xb</var> that those baselines fit. <var>δ</var><sub><var>k</var></sub> is large when the control both matters for winning and goes with wealth. Unlike adding controls one at a time, the split does not depend on the order, and the parts add up exactly; the tests check the identity to 10<sup>−9</sup>.</p>
+      <h3>Long work</h3>
+      <p>With every election together the regression runs on 61,282 records, and two sets of baselines can take a few hundred sweeps. The work is cut into slices of about 12 milliseconds so the page never freezes, and any new choice cancels the work in progress.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>What this cannot tell you</h2>
+      <ul>
+        <li><strong>Whether money or a criminal case wins votes.</strong> These are comparisons, not experiments. Wealth goes with things the data do not record, such as a political family, local standing, caste and community networks, or simply being a better-known candidate. A link that survives every control may still be one of those.</li>
+        <li><strong>Which of the two numbers is right.</strong> Party is a confounder and a channel at once: if money buys the ticket of a winning party, holding party fixed hides that route. The raw link overstates what money does among comparable candidates, and the controlled link understates what money does overall.</li>
+        <li><strong>What candidates really own, or what they did.</strong> Assets are self-declared, often at book rather than market value, and include the spouse's and dependants'. A pending charge is an accusation; some are minor, some are filed for political reasons, and none is a conviction. The count is of charges as the compilation entered them.</li>
+        <li><strong>Anything about the candidates without records.</strong> About a third of candidates have no record. Weighting fixes the count of winners and losers but assumes that, within an election and finishing group, those without records are like those with them.</li>
+        <li><strong>A candidate's own incumbency.</strong> The sitting-party control is about the party, and only for elections whose previous contest used the same constituencies. A personal advantage of sitting members is not measured.</li>
+        <li><strong>Other elections.</strong> Only state assemblies from 2008 to 2017 are here: no Lok Sabha, no later elections, and seven elections left out for poor coverage. A linear probability model is also only an approximation for the rare event of winning.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Improvements and extensions</h2>
+      <ul>
+        <li>Compare candidates who barely won with those who barely lost, a regression discontinuity, as Prakash, Rockmore and Uppal do for criminally accused candidates, to ask what electing a rich or accused candidate changes afterwards.</li>
+        <li>Follow candidates across elections with a stable person identifier, such as the Trivedi Centre's, to measure personal incumbency and how sitting members' declared assets change, the question Fisman, Schulz and Vig asked.</li>
+        <li>Replace the linear model with a conditional logit within each race, which respects the rule that exactly one candidate wins.</li>
+        <li>Separate serious from minor charges using the offences listed, and add liabilities, income and education from the same affidavits.</li>
+        <li>Add Lok Sabha elections and the elections after 2017 if an openly licensed compilation of those affidavits becomes available.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Data and sources</h2>
+      <ul class="refs">
+        <li>Development Data Lab, the SHRUG (Socioeconomic High-resolution Rural-Urban Geographic Platform for India), Elections module: ADR candidate affidavits and Trivedi Centre election results. Harvard Dataverse, <a href="https://doi.org/10.7910/DVN/DPESAK">doi:10.7910/DVN/DPESAK</a>. Used under the SHRUG's licence, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> (non-commercial, share-alike; the Dataverse record itself lists CC0 1.0, and the stricter terms are followed). Retrieved 2 December 2026. Changes: general elections 2008 to 2017 only, seven elections and unopposed seats left out, "None of the above" removed and positions recounted, parties with few records pooled, assets rounded to within 0.43%, all packed into one file; the data file this page uses, and the tables and charts the page draws from it, are shared under the same licence. Nothing is taken from ADR's own website, whose terms do not allow redistribution.</li>
+        <li>Asher, S., Lunt, T., Matsuura, R., and Novosad, P. (2021). Development research at high geographic resolution: an analysis of night-lights, firms, and poverty in India using the SHRUG open data platform. <em>The World Bank Economic Review</em>, 35(4), 845-871.</li>
+        <li>Prakash, N., Rockmore, M., and Uppal, Y. (2019). Do criminally accused politicians affect economic outcomes? Evidence from India. <em>Journal of Development Economics</em>, 141, 102370.</li>
+        <li>Jensenius, F. R., and Verniers, G. (2017). Studying Indian politics with large-scale data: Indian election data 1961-today. <em>Studies in Indian Politics</em>, 5(2), 269-275.</li>
+        <li>Supreme Court of India, <em>Union of India v. Association for Democratic Reforms and another</em>, Civil Appeal No. 7178 of 2001 (with W.P. (C) No. 294 of 2001), judgment of 2 May 2002.</li>
+        <li>Vaishnav, M. (2017). <em>When Crime Pays: Money and Muscle in Indian Politics</em>. Yale University Press.</li>
+        <li>Fisman, R., Schulz, F., and Vig, V. (2014). The private returns to public office. <em>Journal of Political Economy</em>, 122(4), 806-862.</li>
+        <li>Gelbach, J. B. (2016). When do covariates matter? And which ones, and how much? <em>Journal of Labor Economics</em>, 34(2), 509-543.</li>
+        <li>Cameron, A. C., and Miller, D. L. (2015). A practitioner's guide to cluster-robust inference. <em>Journal of Human Resources</em>, 50(2), 317-372.</li>
+        <li>Laakso, M., and Taagepera, R. (1979). "Effective" number of parties: a measure with application to West Europe. <em>Comparative Political Studies</em>, 12(1), 3-27.</li>
+        <li>Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. <em>Journal of the American Statistical Association</em>, 22(158), 209-212.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../challenge-data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
