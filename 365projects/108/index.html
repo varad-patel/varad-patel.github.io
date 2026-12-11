@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backsliding Detector · 365 projects</title>
+  <meta name="description" content="Pick a country and see where its V-Dem democracy score shifted, found by PELT change-point detection that uses V-Dem's own uncertainty, and test the detector on simulated series with known shifts.">
+  <link rel="preload" href="../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    .d108-examples { gap: 6px 8px; align-items: center; }
+    .d108-examples .btn { white-space: normal; text-align: left; }
+    .d108-source { overflow-wrap: anywhere; padding-top: 10px; border-top: 1px solid var(--grid); }
+    .d108-years { gap: 0 14px; }
+    .d108-jump { gap: 2px 16px; margin-bottom: 8px; }
+    .d108-jump a { padding: 6px 0; }
+    @media (min-width: 861px) { .d108-jump { display: none; } }
+    .stat .v { font-size: 1.4rem; }
+    .d108-sim { margin-top: 18px; }
+    .d108-sim h2 { margin-top: 0; font-size: 1.15rem; }
+    .d108-simgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 0 18px; align-items: start; }
+    .d108-progress:empty { display: none; }
+    .d108-rt caption { text-align: left; font-weight: 600; font-size: 0.86rem; color: var(--slate); padding-bottom: 6px; }
+    .d108-rt th[scope="row"] { font-weight: 600; }
+    .d108-rt thead th { vertical-align: bottom; }
+    .tbl.d108-rt th, .tbl.d108-rt td { white-space: normal; }
+    /* Tables become labelled lines whenever their own box is narrower than they need. */
+    .d108-tbl { container: d108t / inline-size; }
+    @container d108t (max-width: 600px) {
+      .d108-rt, .d108-rt tbody, .d108-rt tr, .d108-rt th, .d108-rt td, .d108-rt caption { display: block; }
+      .d108-rt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .d108-rt tr { padding: 8px 0; border-bottom: 1px solid var(--grid); }
+      .d108-rt th[scope="row"], .d108-rt td { border: 0; padding: 1px 0; }
+      .d108-rt td, .d108-rt td.num { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 14px; text-align: right; white-space: normal; overflow-wrap: anywhere; }
+      .d108-rt td::before { content: attr(data-label); color: var(--slate); text-align: left; margin-right: auto; }
+    }
+    .p-sec .refs li { overflow-wrap: anywhere; }
+    @media (max-width: 600px) { .p-sec .eq { white-space: normal; } }
+  </style>
+</head>
+<body class="proj" data-day="108">
+  <main class="wrap">
+    <header class="p-head">
+      <h1>Backsliding Detector</h1>
+      <p class="lede">Pick a country and see the years in which its democracy score shifted, found by a stated change-point method that uses the uncertainty V-Dem publishes with every score. Then test the detector on simulated series whose shifts are known.</p>
+    </header>
+
+    <section class="tool" id="app" aria-label="Change points in a country's democracy score">
+      <noscript><p>This tool needs JavaScript to run.</p></noscript>
+    </section>
+
+    <section class="p-sec finding">
+      <h2>One finding</h2>
+      <p>The page opens on Chile's electoral democracy index with the default settings (level shifts, PELT, the BIC penalty, segments of at least one year, V-Dem's own standard deviations). From 1900 to 2025 the detector finds nine shifts, and every segment passes the fit check. The coup of 11 September 1973 shows as two falls: 0.27 in 1973, a year V-Dem scores as a day-weighted mean of the months before and after the coup (0.311), and 0.24 more in 1974, the first year scored wholly after it (0.071). The largest shift is the rise of 0.66 from 1990. All three are larger than V-Dem's uncertainty even if its yearly errors were fully correlated. Set the shortest segment to three years and 1973 has to join 1971 and 1972 (0.705 and 0.688): the fit check then finds that segment not level, with each of its three years more than four standard deviations from its mean of 0.433, so the shifts on either side of it, from 1971 and 1974, are not read. Press "Run the check" with the defaults (400 series, seed 1): with independent noise of Chile's size the detector finds a shift in 14 of the 200 series that have none (7.0%) and finds 393 of the 400 true shifts of 0.1. Set the noise correlation to 0.5 and run it again: 133 of the 200 series without a shift now show one (66.5%).</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>The idea</h2>
+      <p>"Democratic backsliding" became a common phrase in the 2010s. Nancy Bermeo defined it in 2016 as the state-led weakening or elimination of the institutions that sustain an existing democracy, and argued that its forms had changed since the Cold War: open-ended coups and blatant election-day fraud were declining, while executive aggrandisement and strategic manipulation of elections were rising. Change of the first kind is sudden. Change of the second kind is gradual, legal on paper and hard to date. Lührmann and Lindberg (2019) used V-Dem data to list every episode of autocratisation since 1900 and concluded that a third wave was under way, made up mostly of gradual setbacks under a legal façade, while noting that the declines were relatively mild and the share of democracies stayed close to its all-time high.</p>
+      <p>That turns a political question into a statistical one: in a noisy yearly series, when did the level really move? Eyeballing a chart invites seeing a decline wherever one is expected. A change-point method states in advance what counts as a shift, so two people with the same data and the same settings get the same years. It also forces the question of noise. Every V-Dem index score comes from a measurement model that combines several experts' ratings, and V-Dem publishes how uncertain each score is. A detector that ignores that width will mistake measurement wobble for political change.</p>
+      <p>The measures are themselves contested. Andrew Little and Anne Meng argued in 2024 that indicators which need no expert judgement, such as how often incumbents lose elections, show little sign of a global decline in the past decade, and that expert coders' changing standards could be part of what expert-coded indices record. Knutsen and colleagues, from the V-Dem team, replied in the same issue, taking up both the wider measurement debate and Little and Meng's data and conclusions. This page takes no side in that argument: it finds where the index moved, and every shift it reports is a statement about the index, not a verdict on a government.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>How it works</h2>
+      <h3>The model</h3>
+      <p>For a country and an index, the yearly scores <var>y</var><sub>1</sub>, …, <var>y</var><sub><var>n</var></sub> are modelled as a level that stays constant between change points <var>τ</var><sub>1</sub> &lt; … &lt; <var>τ</var><sub><var>m</var></sub>, plus noise:</p>
+      <p class="eq"><var>y</var><sub><var>t</var></sub> = <var>μ</var><sub><var>j</var></sub> + <var>ε</var><sub><var>t</var></sub> &nbsp; for <var>τ</var><sub><var>j</var></sub> ≤ <var>t</var> &lt; <var>τ</var><sub><var>j</var>+1</sub>, &nbsp; <var>ε</var><sub><var>t</var></sub> ~ N(0, <var>σ</var><sub><var>t</var></sub><sup>2</sup>) independent.</p>
+      <p>With "the level and the trend", each segment has its own straight line, <var>a</var><sub><var>j</var></sub> + <var>b</var><sub><var>j</var></sub><var>t</var>, so a break can be a step, a change of direction, or both.</p>
+      <h3>The noise comes from V-Dem</h3>
+      <p>V-Dem publishes, for each country-year score, the bounds of the interval holding 68% of its posterior distribution (<code>_codelow</code>, <code>_codehigh</code>) and the posterior standard deviation (<code>_sd</code>). The tool sets <var>σ</var><sub><var>t</var></sub> to that standard deviation (or to half the 68% interval where it is missing), never below 0.005 so that one very precise year cannot dominate. The alternative setting replaces it with one constant estimated from the series itself, 1.4826 × MAD(first differences) / √2, a robust estimate that ignores the few large jumps. The band on the chart is V-Dem's 68% interval.</p>
+      <h3>The cost and the penalty</h3>
+      <p>A segment's cost is its weighted sum of squared residuals, which is minus twice its Gaussian log-likelihood up to a constant:</p>
+      <p class="eq"><var>C</var>(<var>s</var>, <var>e</var>) = Σ<sub><var>t</var> = <var>s</var></sub><sup><var>e</var>−1</sup> <var>w</var><sub><var>t</var></sub> (<var>y</var><sub><var>t</var></sub> − <var>ŷ</var><sub><var>t</var></sub>)<sup>2</sup>, &nbsp; <var>w</var><sub><var>t</var></sub> = 1 / <var>σ</var><sub><var>t</var></sub><sup>2</sup>,</p>
+      <p>where <var>ŷ</var> is the weighted mean of the segment (or its weighted least-squares line). Prefix sums of <var>w</var>, <var>wt</var>, <var>wt</var><sup>2</sup>, <var>wy</var>, <var>wty</var> and <var>wy</var><sup>2</sup> make every segment's cost a constant-time calculation. The detector chooses the change points that minimise</p>
+      <p class="eq">Σ<sub><var>j</var></sub> <var>C</var>(<var>τ</var><sub><var>j</var></sub>, <var>τ</var><sub><var>j</var>+1</sub>) + <var>β</var> <var>m</var>, &nbsp; <var>β</var> = <var>c</var> (<var>k</var> + 1) ln <var>n</var>,</p>
+      <p>with <var>k</var> = 1 parameter per segment for a level and 2 for a line. With <var>c</var> = 1 this is the Schwarz (BIC) penalty as the changepoint package for R computes it: one parameter per new segment plus one for where the change falls. The slider multiplies it. Every segment must be at least the chosen number of years long.</p>
+      <h3>The shortest segment</h3>
+      <p>The default minimum is one year. V-Dem's yearly scores are day-weighted means (codebook section 1.5.2), so a year split by a sudden event usually lies between the levels before and after it. A longer minimum forces such a year in with its neighbours and leaves a segment that is not level; across every unit and both indices, with the default penalty, a three-year minimum does that in 150 of 366 series (see the fit check below). A one-year minimum has its own cost. A single unusual year, whether from an event or from one year's coding, can stand alone and be reported as two shifts, one in and one out, and the level of that one-year segment rests on one score, so its two z-scores say nearly the same thing. The penalty limits this: inside a long segment a lone year must lie about 4.4 of its standard deviations from the level before it pays for two shifts (its squared residual must exceed twice <var>β</var>, 2 × 9.67 for Chile). In the check below the false-alarm rate is about the same either way (seed 1: a false shift in 14 of 200 series with a one-year minimum, 11 with three years). In the level-and-trend model a segment of one or two years fits its line exactly, so the fit check cannot catch anything there.</p>
+      <h3>The search</h3>
+      <p><strong>PELT</strong> (Killick, Fearnhead and Eckley 2012) finds the exact minimum. Let <var>F</var>(<var>t</var>) be the lowest penalised cost of the first <var>t</var> years, with <var>F</var>(0) = −<var>β</var>. Then <var>F</var>(<var>t</var>) = min<sub><var>s</var></sub> [<var>F</var>(<var>s</var>) + <var>C</var>(<var>s</var>, <var>t</var>) + <var>β</var>], the minimum over earlier change points <var>s</var> at least the shortest segment before <var>t</var>, and the best <var>s</var> is remembered so the change points can be read back from the end. Because splitting a segment never raises its cost, any <var>s</var> with <var>F</var>(<var>s</var>) + <var>C</var>(<var>s</var>, <var>t</var>) &gt; <var>F</var>(<var>t</var>) can never again be the best last change point once the new segment is long enough, so it is dropped (the tool waits one shortest-segment length before dropping it, which keeps the search exact with a minimum segment length). The tests check PELT against optimal partitioning without pruning and against enumerating every possible segmentation of short series.</p>
+      <p><strong>Binary segmentation</strong> (in the tradition of Scott and Knott 1974) is the common shortcut: split the series where the split saves most cost, then split the pieces, as long as a split saves more than <var>β</var>. It is fast but can miss the best set of splits; the tool always reports whether the other method agrees.</p>
+      <h3>Reading a shift against V-Dem's uncertainty</h3>
+      <p>The model treats the yearly errors as independent. They are not: the same experts rate a country year after year, so V-Dem's errors are likely correlated over time. For each shift in levels the tool therefore gives two z-scores. Under independence a segment mean has standard error 1 / √(Σ<var>w</var><sub><var>t</var></sub>), and</p>
+      <p class="eq"><var>z</var><sub>indep</sub> = (<var>μ</var><sub>after</sub> − <var>μ</var><sub>before</sub>) / √(1/Σ<var>w</var><sub>before</sub> + 1/Σ<var>w</var><sub>after</sub>).</p>
+      <p>If instead the errors were perfectly correlated within a segment, its mean would be as uncertain as a single year, so the cautious version divides by √(<var>s̄</var><sub>before</sub><sup>2</sup> + <var>s̄</var><sub>after</sub><sup>2</sup>), where <var>s̄</var> = Σ<var>w</var><sub><var>t</var></sub><var>σ</var><sub><var>t</var></sub> / Σ<var>w</var><sub><var>t</var></sub> is the segment's weighted mean standard deviation. Correlation between the two segments' errors, if it is positive, only shrinks the uncertainty of the difference, so a shift with |<var>z</var><sub>corr</sub>| ≥ 1.96 is larger than V-Dem's uncertainty whatever the correlation between years, as long as it is not negative (the likely case when the same experts rate a country year after year); one with only |<var>z</var><sub>indep</sub>| ≥ 1.96 depends on the errors being independent. For trend breaks the tool reports the step between the last fitted value before the break and the first after, against the standard deviations of those two years, and the trend on either side.</p>
+      <h3>Checking each segment's fit</h3>
+      <p>A shift is read as the difference between two segment levels, which only makes sense if each segment is level (or, in the trend model, straight). After the search the tool checks every segment. For each year it takes the standardised residual <var>r</var><sub><var>t</var></sub> = (<var>y</var><sub><var>t</var></sub> − <var>ŷ</var><sub><var>t</var></sub>) / <var>σ</var><sub><var>t</var></sub>, with the same <var>σ</var><sub><var>t</var></sub> the detector used, and the segment fails if any |<var>r</var><sub><var>t</var></sub>| &gt; 3. Under the model a year lies that far from its segment's fit by chance about once in 370, so a failure means the series moves inside the segment. A shift next to a segment that fails is not read against the uncertainty, whatever its z-scores: the table says "segment not level" (or "not a straight line") and lists the years beyond the limit, and a note above the table says what to change. Across all 183 units and both indices, with the default penalty, 13 of the 366 series have a segment that fails with a one-year minimum; with a three-year minimum 150 do, and 324 of the 1,349 shifts whose z-scores alone would read as clear are not read. The check does not affect where the shifts are, only how they are read, so the simulation figures below do not depend on it.</p>
+      <h3>Testing the detector</h3>
+      <p>The check below the tool simulates series with the same length and yearly standard deviations as the chosen one. Half have no shift; half have two shifts of the chosen size, each up or down with equal chance, at random positions at least five years apart and from the ends. The noise is independent normal, or an AR(1) process <var>e</var><sub><var>t</var></sub> = <var>ρ</var><var>e</var><sub><var>t</var>−1</sub> + √(1 − <var>ρ</var><sup>2</sup>) <var>z</var><sub><var>t</var></sub> scaled by <var>σ</var><sub><var>t</var></sub>, which keeps each year's standard deviation but makes neighbouring years' errors move together. The detector runs with its current settings; a found shift within two years of a true one counts as a hit, each matched once. The run is seeded (the kit's mulberry32 generator), so the same seed reproduces the same series, and it runs in slices of about 30 milliseconds so the page stays responsive.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>What this cannot tell you</h2>
+      <ul>
+        <li><strong>Why the index moved.</strong> A shift says the series changed by more than its noise and the penalty allow. It does not say what happened, who was responsible or whether the change was legal, and the detector knows nothing about events.</li>
+        <li><strong>How much to trust the independence assumption.</strong> The check shows the cost of being wrong: with Chile's noise and the default settings, autocorrelated errors with <var>ρ</var> = 0.5 turn a 7.0% false-alarm rate into 66.5%. The public country-year file gives each year's standard deviation but not how the errors of different years are correlated, so that correlation cannot be estimated here; the cautious z-score is the guard.</li>
+        <li><strong>Anything the experts did not record.</strong> V-Dem's indices rest on expert judgements combined by a measurement model. If coders' standards drift over time, as Little and Meng (2024) suggest may happen, the index can shift without the institutions shifting, and no change-point method can tell the two apart.</li>
+        <li><strong>The exact date of a gradual change.</strong> Level shifts approximate a slow decline by a staircase, and different penalties put the steps in different years. Yearly scores are day-weighted means, so an event late in a year shows partly in that year and fully in the next. The shortest segment matters too: with a minimum above one year a partial year is grouped with its neighbours, as 1973 is with 1971 and 1972 in Chile at three years; the fit check then flags the segment, but it cannot say where inside it the change fell.</li>
+        <li><strong>One right penalty.</strong> The BIC penalty is a convention with good large-sample properties, not a law. Halving it finds more shifts and doubling it fewer; the slider is there so that a conclusion that depends on the choice is seen to depend on it.</li>
+        <li><strong>The future.</strong> The detector looks back over a finished series. A shift near the last years rests on few observations, and the next V-Dem release revises past scores.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Improvements and extensions</h2>
+      <ul>
+        <li>Model the yearly errors as an AR(1) process inside the cost, estimating <var>ρ</var> from the residuals, instead of only testing for it afterwards.</li>
+        <li>Use V-Dem's posterior draws, where the project releases them, to run the detector on each draw and report how often each year is chosen.</li>
+        <li>A Bayesian change-point model that gives a probability for a change in each year, rather than one best segmentation.</li>
+        <li>Detect shifts in the five subcomponents of the electoral index jointly, to see which institution moved first.</li>
+        <li>Compare the detected years with V-Dem's Episodes of Regime Transformation data, which date autocratisation and democratisation episodes by their own rules.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Data and sources</h2>
+      <ul class="refs">
+        <li>Coppedge, M., Gerring, J., Knutsen, C. H., Lindberg, S. I., Teorell, J., et al. (2026). V-Dem Country-Year Dataset v16. Varieties of Democracy (V-Dem) Project. <a href="https://doi.org/10.23696/vdemds26">doi:10.23696/vdemds26</a>. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Retrieved 11 December 2026 from the V-Dem Institute's vdemdata repository (v16 release). Changes: only v2x_polyarchy and v2x_libdem with their _codelow, _codehigh and _sd versions are kept, for 1900 to 2025, and packed two characters per value; no value is altered. The data file of this page is therefore shared under CC BY-SA 4.0 too.</li>
+        <li>Coppedge, M., Gerring, J., Knutsen, C. H., Lindberg, S. I., Teorell, J., et al. (2026). V-Dem Codebook v16. Varieties of Democracy (V-Dem) Project. Sections 1.4.3 (the 68% intervals and standard deviations), 1.5.2 (country-year aggregation by the day-weighted mean), 2.1.1 and 2.1.2 (the two indices).</li>
+        <li>Pemstein, D., Marquardt, K. L., Tzelgov, E., Wang, Y., Medzihorsky, J., Krusell, J., Miri, F., and von Römer, J. (2026). The V-Dem measurement model: latent variable analysis for cross-national and cross-temporal expert-coded data. V-Dem Working Paper No. 21, 11th edition.</li>
+        <li>Killick, R., Fearnhead, P., and Eckley, I. A. (2012). Optimal detection of changepoints with a linear computational cost. <em>Journal of the American Statistical Association</em>, 107(500), 1590-1598.</li>
+        <li>Killick, R., and Eckley, I. A. (2014). changepoint: an R package for changepoint analysis. <em>Journal of Statistical Software</em>, 58(3), 1-19.</li>
+        <li>Jackson, B., Scargle, J. D., Barnes, D., Arabhi, S., Alt, A., Gioumousis, P., Gwin, E., San, P., Tan, L., and Tsai, T. T. (2005). An algorithm for optimal partitioning of data on an interval. <em>IEEE Signal Processing Letters</em>, 12(2), 105-108.</li>
+        <li>Scott, A. J., and Knott, M. (1974). A cluster analysis method for grouping means in the analysis of variance. <em>Biometrics</em>, 30(3), 507-512.</li>
+        <li>Schwarz, G. (1978). Estimating the dimension of a model. <em>The Annals of Statistics</em>, 6(2), 461-464.</li>
+        <li>Truong, C., Oudre, L., and Vayatis, N. (2020). Selective review of offline change point detection methods. <em>Signal Processing</em>, 167, 107299.</li>
+        <li>Bermeo, N. (2016). On democratic backsliding. <em>Journal of Democracy</em>, 27(1), 5-19.</li>
+        <li>Lührmann, A., and Lindberg, S. I. (2019). A third wave of autocratization is here: what is new about it? <em>Democratization</em>, 26(7), 1095-1113.</li>
+        <li>Little, A. T., and Meng, A. (2024). Measuring democratic backsliding. <em>PS: Political Science and Politics</em>, 57(2), 149-161.</li>
+        <li>Knutsen, C. H., Marquardt, K. L., Seim, B., Coppedge, M., Edgell, A. B., Medzihorsky, J., Pemstein, D., Teorell, J., Gerring, J., and Lindberg, S. I. (2024). Conceptual and measurement issues in assessing democratic backsliding. <em>PS: Political Science and Politics</em>, 57(2), 162-177.</li>
+        <li>Office of the Historian, US Department of State. The Allende years and the Pinochet coup, 1969-1973 (for the date of the coup, 11 September 1973).</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../challenge-data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
