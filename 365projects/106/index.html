@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Democracy Indices Disagree · 365 projects</title>
+  <meta name="description" content="Pick a country and a year, see where eight openly licensed democracy indices rank it on one common scale, and trace the largest gap to the V-Dem components that cause it.">
+  <link rel="preload" href="../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    .d106-examples { gap: 6px 8px; align-items: center; }
+    .d106-examples .btn { white-space: normal; text-align: left; }
+    .d106-source { overflow-wrap: anywhere; padding-top: 10px; border-top: 1px solid var(--grid); }
+    .d106-pair { gap: 10px; padding-top: 12px; border-top: 1px solid var(--grid); }
+    .d106-grouphead { margin: 0; font-weight: 700; font-size: 0.95rem; }
+    .d106-jump { gap: 2px 16px; margin-bottom: 8px; }
+    .d106-jump a { padding: 6px 0; }
+    @media (min-width: 861px) { .d106-jump { display: none; } }
+    .stat .v { font-size: 1.35rem; }
+    /* The rank strip: one row per index, its rank range drawn on 0 to 100. */
+    .d106-strip { container: d106s / inline-size; margin: 6px 0 14px; }
+    .d106-row, .d106-axis { display: grid; grid-template-columns: 13em minmax(80px, 1fr) 8.5em; gap: 2px 12px; align-items: center; }
+    .d106-row { padding: 5px 0; border-bottom: 1px solid var(--grid); }
+    .d106-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; font-size: 0.9rem; overflow-wrap: anywhere; }
+    .d106-key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; flex: none; }
+    .d106-native { flex-basis: 100%; font-size: 0.78rem; color: var(--slate); }
+    .d106-pairtag { font-size: 0.74rem; font-weight: 700; color: var(--ink); }
+    .d106-track { position: relative; display: block; height: 14px; background: color-mix(in srgb, var(--ink) 6%, transparent); border-radius: 2px; }
+    .d106-track::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: color-mix(in srgb, var(--ink) 25%, transparent); }
+    .d106-range { position: absolute; top: 2px; bottom: 2px; border-radius: 2px; }
+    .d106-val { font-size: 0.82rem; text-align: right; }
+    .d106-a .d106-name, .d106-b .d106-name { font-weight: 700; }
+    .d106-axis { color: var(--slate); padding-top: 2px; }
+    .d106-ticks { position: relative; height: 1.3em; font-size: 0.76rem; }
+    .d106-ticks > span { position: absolute; top: 0; }
+    .d106-ticks > span:nth-child(1) { left: 0; }
+    .d106-ticks > span:nth-child(2) { left: 50%; transform: translateX(-50%); }
+    .d106-ticks > span:nth-child(3) { right: 0; }
+    @container d106s (max-width: 520px) {
+      .d106-row { grid-template-columns: minmax(0, 1fr) auto; }
+      .d106-row .d106-track { grid-column: 1 / -1; grid-row: 2; }
+      .d106-axis { grid-template-columns: minmax(0, 1fr); }
+      .d106-axis > span:first-child, .d106-axis > span:last-child { display: none; }
+    }
+    .d106-explain h2 { margin-top: 0; font-size: 1.12rem; }
+    .d106-explain p { overflow-wrap: anywhere; }
+    .d106-defs li { margin-bottom: 6px; }
+    .d106-bars { display: grid; gap: 4px; margin: 10px 0; container: d106b / inline-size; }
+    .d106-bar { display: grid; grid-template-columns: minmax(0, 16em) minmax(80px, 1fr) minmax(0, 10em); gap: 2px 12px; align-items: center; font-size: 0.86rem; }
+    .d106-barname { overflow-wrap: anywhere; }
+    .d106-tag { font-family: var(--mono, ui-monospace, monospace); font-size: 0.74rem; color: var(--slate); }
+    .d106-bartrack { position: relative; display: block; height: 12px; }
+    .d106-bartrack::before { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--slate); }
+    .d106-barfill { position: absolute; top: 1px; bottom: 1px; border-radius: 2px; }
+    .d106-barfill.pos { background: #2a78d6; }
+    .d106-barfill.neg { background: #e34948; }
+    .d106-barval { font-size: 0.8rem; }
+    @container d106b (max-width: 520px) {
+      .d106-bar { grid-template-columns: minmax(0, 1fr) auto; }
+      .d106-bar .d106-bartrack { grid-column: 1 / -1; grid-row: 2; }
+    }
+    .d106-explain .mono { overflow-wrap: anywhere; }
+    .d106-rt caption { text-align: left; font-weight: 600; font-size: 0.86rem; color: var(--slate); padding-bottom: 6px; }
+    .d106-rt th[scope="row"] { font-weight: 600; }
+    .d106-rt thead th { vertical-align: bottom; }
+    .tbl.d106-rt th, .tbl.d106-rt td { white-space: normal; overflow-wrap: anywhere; }
+    .tbl.d106-rt td.num { white-space: nowrap; overflow-wrap: normal; }
+    .tbl.d106-rt th.num { overflow-wrap: normal; }
+    .d106-tbl { margin-top: 18px; }
+    .d106-tbl h2 { font-size: 1.12rem; }
+    .d106-explain, .d106-tbl, .d106-parts { container: d106t / inline-size; }
+    @container d106t (max-width: 640px) {
+      .d106-rt, .d106-rt tbody, .d106-rt tr, .d106-rt th, .d106-rt td, .d106-rt caption { display: block; }
+      .d106-rt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .d106-rt tr { padding: 8px 0; border-bottom: 1px solid var(--grid); }
+      .d106-rt th[scope="row"], .d106-rt td { border: 0; padding: 1px 0; }
+      .d106-rt td, .d106-rt td.num { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 14px; text-align: right; white-space: normal; overflow-wrap: anywhere; }
+      .d106-rt td::before { content: attr(data-label); color: var(--slate); text-align: left; margin-right: auto; }
+    }
+    .d106-parts { margin-top: 14px; }
+    .p-sec .refs li { overflow-wrap: anywhere; }
+    @media (max-width: 600px) { .p-sec .eq { white-space: normal; } }
+  </style>
+</head>
+<body class="proj" data-day="106">
+  <main class="wrap">
+    <header class="p-head">
+      <h1>Democracy Indices Disagree</h1>
+      <p class="lede">Eight democracy indices, built on different ideas of democracy and different methods, often rank the same country differently. Pick a country and a year, see the indices on one common scale, and trace the largest gap to the parts that cause it.</p>
+    </header>
+
+    <section class="tool" id="app" aria-label="Comparing democracy indices for one country">
+      <noscript><p>This tool needs JavaScript to run.</p></noscript>
+    </section>
+
+    <section class="p-sec finding">
+      <h2>One finding</h2>
+      <p>The page opens on Singapore in 2020, the last year all eight indices cover, when 171 countries are rated by every one of them. V-Dem's participatory democracy index places Singapore at percentile 15 to 16 and its egalitarian democracy index at percentile 50 to 51: a gap of 33.9 points, the largest for Singapore. Moving each part of the participatory index to the value it would have at the bottom of the egalitarian range (percentile 49.7) closes the whole gap. Shared out by the Shapley rule described below, the largest share, 15.7 points, goes to the local government index, which V-Dem scores 0 for Singapore. Disagreement is common: across the 171 countries the median country's largest gap is 13.5 points, and 31 countries have a gap above 20.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>The idea</h2>
+      <p>"How democratic is this country?" has no single answer because "democratic" has no single meaning. A minimal definition asks whether rulers are chosen in competitive elections with wide suffrage. Fuller ones add the protection of individual rights and limits on the executive (liberal democracy), citizens' active part in decisions (participatory), public reasoning about the common good (deliberative), or equal access to power and resources (egalitarian). Coppedge and colleagues, who went on to lead the V-Dem project, argued in 2011 for measuring democracy in a way that is multidimensional and disaggregated; V-Dem now publishes an index for each of these five principles.</p>
+      <p>Indices also differ in how they measure. V-Dem combines thousands of country experts' ratings with a measurement model. The Lexical Index of Electoral Democracy codes observable facts about elections and stacks them in a fixed order. Boix, Miller and Rosato code each country-year as democracy or not. The World Bank's Voice and Accountability indicator averages perceptions from many surveys and expert sources. Munck and Verkuilen (2002) set out the choices an index makes at each stage (conceptualisation, measurement and aggregation) and found important weaknesses even in the best indices of the time, and Pemstein, Meserve and Melton (2010) argued for combining scales rather than picking one, because the choice between them is often arbitrary.</p>
+      <p>Disagreement is not just noise. When two indices rank a country far apart, it is usually because the country is strong on what one index measures and weak on what the other adds. Seeing which parts cause a gap tells you what the indices are really measuring, and which index fits the question you are asking.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>How it works</h2>
+      <h3>The eight indices</h3>
+      <ul>
+        <li><strong>V-Dem's five democracy indices</strong> (electoral <code>v2x_polyarchy</code>, liberal <code>v2x_libdem</code>, participatory <code>v2x_partipdem</code>, deliberative <code>v2x_delibdem</code>, egalitarian <code>v2x_egaldem</code>), each from 0 to 1, from the V-Dem Country-Year Dataset v16.</li>
+        <li><strong>The Lexical Index of Electoral Democracy</strong> (Skaaning, Gerring and Bartusevičius 2015; dataset v6.8), levels 0 to 6: no elections; no-party or one-party elections; multiparty elections for the legislature; for legislature and executive; minimally competitive elections; male or female suffrage; universal suffrage. To 2024.</li>
+        <li><strong>The Boix-Miller-Rosato coding</strong> (version 4), 1 if leaders are chosen in free and fair elections and suffrage reaches a minimal level, otherwise 0. To 2020.</li>
+        <li><strong>The World Bank's Voice and Accountability estimate</strong> (Worldwide Governance Indicators, 2026 update), on a scale of roughly −2.5 to 2.5, from 1996 (every other year until 2002). It is built partly from other indices, including V-Dem's clean-election indicators and its freedom of expression and association indices, Freedom House and the EIU, so it is not independent of them.</li>
+      </ul>
+      <h3>One common scale: percentile ranks with ties kept</h3>
+      <p>The indices have different units and shapes, and two are coarse, so their raw values cannot be compared. The tool converts each to a percentile rank within the year. For a year, the sample is every country that has a value on every ticked index with data that year. If <var>B</var> countries in a sample of <var>N</var> score below a country on an index and <var>E</var> (including itself) score the same, its rank is the range</p>
+      <p class="eq">[100 <var>B</var> / <var>N</var>, &nbsp;100 (<var>B</var> + <var>E</var>) / <var>N</var>].</p>
+      <p>For V-Dem and WGI the range is about one country wide. For the Lexical index every country at level 6 shares one wide range (in 2020, percentile 40 to 100), and for Boix-Miller-Rosato all democracies share another. Keeping the range, instead of the usual mid-rank, stops a coarse index from manufacturing gaps: Denmark is not "lower" on the Lexical index just because it ties with 102 other countries at the top. Rescaling each index to its theoretical range was rejected because a 0.5 on one index does not mean what 3 of 6 means on another, and z-scores are meaningless for a yes-or-no coding.</p>
+      <h3>The gap between two indices</h3>
+      <p>The gap is the distance between the two ranges: zero if they overlap, otherwise the distance from the top of the lower range to the bottom of the higher one, in percentile points. "Largest gap" is the largest over every pair of ticked indices, and the table under the tool ranks countries by it.</p>
+      <h3>Tracing a gap to V-Dem's components</h3>
+      <p>V-Dem publishes how each index is built (Codebook v16, sections 2.1 and 2.2). The electoral index combines five subcomponents:</p>
+      <p class="eq">EDI = 0.5 (<var>o</var> · <var>c</var> · <var>a</var> · <var>s</var> · <var>x</var>) + 0.5 (<var>o</var>/8 + <var>c</var>/4 + <var>a</var>/4 + <var>s</var>/8 + <var>x</var>/4),</p>
+      <p>with <var>o</var> elected officials, <var>c</var> clean elections, <var>a</var> freedom of association (thick), <var>s</var> the share of the population with suffrage and <var>x</var> freedom of expression and alternative sources of information. Each of the other four is</p>
+      <p class="eq">index = 0.25 EDI<sup>1.585</sup> + 0.25 <var>C</var> + 0.5 EDI<sup>1.585</sup> <var>C</var>,</p>
+      <p>where the component <var>C</var> is the mean of equality before the law, judicial constraints and legislative constraints (liberal; legislative constraints count as 0 where there is no legislature); the mean of civil society participation, the larger of local and regional government, and direct popular vote (participatory); the mean of equal protection, equal access and equal distribution of resources (egalitarian); or the deliberative component itself, which V-Dem builds from five expert-coded indicators by Bayesian factor analysis and which the tool therefore does not open further.</p>
+      <p>To explain a gap, the tool takes the V-Dem index of the pair (if both are V-Dem indices, the one that is not the electoral index, otherwise the second; "Swap" changes which) and moves each of its lowest-level parts to the value that part would have at the target rank: the nearest edge of the other index's range. The value at percentile <var>p</var> is read from the part's own distribution among the countries on the common scale that year, interpolating between the values' mid-rank positions 100 (<var>i</var> − ½)/<var>N</var>. The index is recomputed by the formulas, and the new score is placed among the other countries' published scores. Because V-Dem computes its published scores from posterior draws, the formula applied to the published parts differs slightly from the published index (by 0.008 on average across 1990 to 2025); the tool therefore adds the formula's change to the published score instead of replacing it.</p>
+      <p>With several parts moved at once their effects interact (the electoral formula multiplies), so the gap closed is shared out by Shapley values. Let <var>v</var>(<var>S</var>) be the gap closed when the parts in <var>S</var> are moved: the original gap minus the new one, where the new gap is counted as negative if the explained index has moved past the other index's range (so overshooting counts as closing more than the whole gap). With <var>n</var> parts,</p>
+      <p class="eq"><var>φ</var><sub><var>k</var></sub> = Σ<sub><var>S</var> ⊆ parts without <var>k</var></sub> |<var>S</var>|! (<var>n</var> − |<var>S</var>| − 1)! / <var>n</var>! · [<var>v</var>(<var>S</var> ∪ {<var>k</var>}) − <var>v</var>(<var>S</var>)].</p>
+      <p>Each part's share is its average contribution over every order in which the parts could be moved, and the shares add up exactly to the gap closed with every part moved. With at most nine parts there are at most 512 subsets, so the tool computes them all. A positive share closes the gap; a negative one means the part already sits beyond the target, so moving it widens the gap. What is left after every part is moved comes from the way the formula combines them.</p>
+      <p>When neither index of the pair is a V-Dem index there are no published component scores to move, and the tool says how the two indices are defined instead.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>What this cannot tell you</h2>
+      <ul>
+        <li><strong>Which index is right.</strong> A gap shows that two indices measure different things or measure them differently; it does not say which one describes the country better. That depends on the question.</li>
+        <li><strong>How far apart the scores are.</strong> Ranks throw away distances. A country can move several percentiles because others moved, and a small difference in score can be a large difference in rank where many countries are bunched together.</li>
+        <li><strong>A cause in the political sense.</strong> When the page says a part causes a gap, it means that moving the parts to the other index's rank, through V-Dem's formula, closes the gap and that part takes the largest Shapley share of what is closed. Parts that the formula combines (local and regional government enter through the larger of the two) share their effect, so a share is not what moving that part alone would do. It is an accounting statement about the indices, not a claim about what happened in the country.</li>
+        <li><strong>The uncertainty in each score.</strong> V-Dem publishes intervals around every index and component; a gap of a few percentile points can be within them. The ranks here use point estimates only.</li>
+        <li><strong>Every major index.</strong> Freedom House, Polity5 and the EIU Democracy Index are widely used but their terms do not allow republishing them on this page (see below). The Voice and Accountability indicator includes Freedom House and EIU data inside its composite, which is as close as this page can come to them.</li>
+        <li><strong>A fixed comparison over time.</strong> Each year's ranks are among the countries rated by every ticked index that year, so the sample changes when an index starts or stops (WGI from 1996, Boix-Miller-Rosato to 2020, the Lexical index to 2024).</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Improvements and extensions</h2>
+      <ul>
+        <li>Carry V-Dem's 68% intervals through to the ranks, and mark gaps that are smaller than the uncertainty.</li>
+        <li>Open the subcomponents one level further into V-Dem's expert-coded indicators, using the Bayesian factor analysis loadings.</li>
+        <li>Combine the indices into one latent score with an uncertainty, in the spirit of the Unified Democracy Scores of Pemstein, Meserve and Melton (2010).</li>
+        <li>Add V-Dem's Regimes of the World classification (Lührmann, Tannenberg and Lindberg 2018), which turns V-Dem indicators into four regime types by explicit rules.</li>
+        <li>Add Freedom House and Polity5 if their publishers grant permission to republish.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Data and sources</h2>
+      <ul class="refs">
+        <li>Coppedge, M., Gerring, J., Knutsen, C. H., Lindberg, S. I., Teorell, J., et al. (2026). V-Dem Country-Year Dataset v16. Varieties of Democracy (V-Dem) Project. <a href="https://doi.org/10.23696/vdemds26">doi:10.23696/vdemds26</a>. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Retrieved 11 December 2026 from the V-Dem Institute's vdemdata repository (v16 release). Changes: 27 variables kept for 1990 to 2025, legislative constraints set to 0 where V-Dem records no legislature (as the codebook does before averaging), values packed two characters each; no other value altered. The page's data file is shared under CC BY-SA 4.0.</li>
+        <li>Coppedge, M., Gerring, J., Knutsen, C. H., Lindberg, S. I., Teorell, J., et al. (2026). V-Dem Codebook v16. Varieties of Democracy (V-Dem) Project. Sections 2.1.1 to 2.1.5 (the five indices and their formulas), 2.2 (components and subcomponents), 9.2.1 (Boix-Miller-Rosato) and 9.5.1 (the Lexical index).</li>
+        <li>Pemstein, D., Marquardt, K. L., Tzelgov, E., Wang, Y., Medzihorsky, J., Krusell, J., Miri, F., and von Römer, J. (2026). The V-Dem measurement model: latent variable analysis for cross-national and cross-temporal expert-coded data. V-Dem Working Paper No. 21, 11th edition.</li>
+        <li>Skaaning, S.-E. (2025). Lexical Index of Electoral Democracy (LIED) dataset v6.8. Harvard Dataverse, <a href="https://doi.org/10.7910/DVN/WPKNIT">doi:10.7910/DVN/WPKNIT</a>. CC0 1.0. Used as reproduced in V-Dem v16 (e_lexical_index).</li>
+        <li>Skaaning, S.-E., Gerring, J., and Bartusevičius, H. (2015). A lexical index of electoral democracy. <em>Comparative Political Studies</em>, 48(12), 1491-1525.</li>
+        <li>Miller, M., Boix, C., and Rosato, S. (2022). Boix-Miller-Rosato Dichotomous Coding of Democracy, 1800-2020. Harvard Dataverse, <a href="https://doi.org/10.7910/DVN/FENWWR">doi:10.7910/DVN/FENWWR</a>. CC0 1.0. Used as reproduced in V-Dem v16 (e_boix_regime).</li>
+        <li>Boix, C., Miller, M., and Rosato, S. (2013). A complete data set of political regimes, 1800-2007. <em>Comparative Political Studies</em>, 46(12), 1523-1554.</li>
+        <li>World Bank (2026). Worldwide Governance Indicators, 2026 update: Voice and Accountability, governance estimate (GOV_WGI_VA.EST). <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Retrieved 11 December 2026. Changes: rounded to three decimals; the rows for Taiwan, which the World Bank lists as "Taiwan, China" without a country code, joined to V-Dem's Taiwan by name.</li>
+        <li>World Bank (2026). <em>The Worldwide Governance Indicators: Methodology for Measuring Governance Using Perception Data</em>. September 2026. (The sources behind Voice and Accountability, including the V-Dem, Freedom House and EIU data it draws on.)</li>
+        <li>Kaufmann, D., Kraay, A., and Mastruzzi, M. (2011). The Worldwide Governance Indicators: methodology and analytical issues. <em>Hague Journal on the Rule of Law</em>, 3(2), 220-246.</li>
+        <li>Coppedge, M., Gerring, J., Altman, D., Bernhard, M., Fish, S., Hicken, A., Kroenig, M., Lindberg, S. I., McMann, K., Paxton, P., Semetko, H. A., Skaaning, S.-E., Staton, J., and Teorell, J. (2011). Conceptualizing and measuring democracy: a new approach. <em>Perspectives on Politics</em>, 9(2), 247-267.</li>
+        <li>Teorell, J., Coppedge, M., Lindberg, S., and Skaaning, S.-E. (2019). Measuring polyarchy across the globe, 1900-2017. <em>Studies in Comparative International Development</em>, 54(1), 71-95.</li>
+        <li>Munck, G. L., and Verkuilen, J. (2002). Conceptualizing and measuring democracy: evaluating alternative indices. <em>Comparative Political Studies</em>, 35(1), 5-34.</li>
+        <li>Pemstein, D., Meserve, S. A., and Melton, J. (2010). Democratic compromise: a latent variable analysis of ten measures of regime type. <em>Political Analysis</em>, 18(4), 426-449.</li>
+        <li>Lührmann, A., Tannenberg, M., and Lindberg, S. I. (2018). Regimes of the World (RoW): opening new avenues for the comparative study of political regimes. <em>Politics and Governance</em>, 6(1), 60-77.</li>
+        <li>Shapley, L. S. (1953). A value for n-person games. In H. W. Kuhn and A. W. Tucker (eds.), <em>Contributions to the Theory of Games, Volume II</em> (Annals of Mathematics Studies 28). Princeton University Press.</li>
+        <li><strong>Not included, and why.</strong> Freedom House permits noncommercial use of its content with a citation but requires prior approval for any commercial use (freedomhouse.org, "Content permissions"); that is not an open licence, and this site bundles only openly licensed data. The Center for Systemic Peace states that reproduction or redistribution of Polity5 without its prior written permission is prohibited (systemicpeace.org, "INSCR data page"). The EIU Democracy Index is sold under the Economist Intelligence Unit's own terms, and Our World in Data, which shows it, marks its copy as not redistributable. Our World in Data's CC BY licence covers only data it produces itself; republished third-party data stays under the original provider's terms. The V-Dem file also carries Freedom House and Polity scores, which are not used.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../challenge-data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
