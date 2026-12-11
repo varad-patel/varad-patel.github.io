@@ -2020,7 +2020,18 @@ window.CHALLENGE = {
    "concept": "Money in politics",
    "skills": "Correlation, confounding",
    "section": 4,
-   "date": "2027-01-28"
+   "date": "2027-01-28",
+   "built": "2026-10-29",
+   "question": "How do candidates' declared assets and declared pending criminal charges relate to winning Indian state elections, and how much of that link is party, incumbency, seat type and competitiveness?",
+   "finding": "Across 55 state elections from 2008 to 2017, weighted to the official counts, the richest tenth of candidates won 31.7% of their races and the poorest tenth 0.5%; each tenth of declared wealth goes with 3.00 more percentage points of winning, falling to 0.52 once party, sitting party, seat type and competitiveness are held fixed, with party accounting for 2.28 points of the drop.",
+   "limit": "These are comparisons, not experiments: wealth and pending charges travel with things the affidavits do not record, and holding party fixed also removes any effect money has through winning a party's ticket.",
+   "sources": [
+    "SHRUG (Development Data Lab, CC BY-NC-SA 4.0)",
+    "Association for Democratic Reforms affidavit data (via the SHRUG)",
+    "Trivedi Centre for Political Data (via the SHRUG)"
+   ],
+   "img": "img/111.jpg",
+   "url": "111/"
   },
   {
    "id": 112,
@@ -2048,7 +2059,17 @@ window.CHALLENGE = {
    "concept": "Policy diffusion",
    "skills": "Logistic curve fitting",
    "section": 4,
-   "date": "2027-01-30"
+   "date": "2027-01-30",
+   "built": "2026-10-29",
+   "question": "When a policy spreads across the US states, does the timing show states following their neighbours, or only an S-shaped curve that independent decisions or a common shock could also produce?",
+   "finding": "For state lotteries (44 states, 1964 to 2013) a logistic S-curve and a cumulative normal curve with no imitation fit the adoption dates almost equally well (R² 0.985 and 0.983), but adopting states had 45.7% of their neighbours ahead of them against 31.3% for states still waiting, a gap no reshuffle out of 1,999 matched, and a state whose neighbours had all adopted had 10.2 times the odds of adopting that year of a state whose neighbours had none.",
+   "limit": "A fitted S-curve cannot distinguish diffusion from independent adoption or a common shock, and a neighbour effect may reflect causes that neighbouring states share rather than copying.",
+   "sources": [
+    "State Policy Innovation and Diffusion (SPID) Database",
+    "US Census Bureau"
+   ],
+   "img": "img/113.jpg",
+   "url": "113/"
   },
   {
    "id": 114,
@@ -2057,7 +2078,14 @@ window.CHALLENGE = {
    "concept": "Framing, direct democracy",
    "skills": "Simulation, A/B logic",
    "section": 4,
-   "date": "2027-01-31"
+   "date": "2027-01-31",
+   "built": "2026-10-29",
+   "question": "When the same referendum question is worded two ways, how far must the wording move voters before it decides the result, and why does answering both versions yourself hide the effect?",
+   "finding": "In a simulated electorate split 50:50, a wording that moves every voter by 0.3 of the spread of attitudes gives 55.3% against 44.7%, enough to decide the result and detectable with 344 respondents per version (80% power at the 5% level), while the shift behind Tversky and Kahneman's 72% and 22% would make half the voters switch if asked afresh but only one in five when 60% of second answers copy the first.",
+   "limit": "The framing sensitivity, the noise in answering and the pull to repeat are set by hand, not estimated from any electorate, and one person answering both versions cannot show a wording effect.",
+   "sources": [],
+   "img": "img/114.jpg",
+   "url": "114/"
   },
   {
    "id": 115,
