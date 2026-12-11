@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P-Hacking Game · 365 projects</title>
+  <meta name="description" content="Analyse an experiment of pure noise as many ways as you like, see how often something comes out significant, then switch on a correction for multiple comparisons.">
+  <link rel="preload" href="../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    .ph-top { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: end; justify-content: space-between; }
+    .ph-alpha { min-width: min(100%, 260px); }
+    .ph-jump { gap: 2px 18px; }
+    .ph-jump a { padding: 6px 0; }
+    .ph-part { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 22px; border-top: 1px solid var(--rule); scroll-margin-top: 12px; }
+    .tool h2.ph-h2 { font: 600 1.15rem/1.25 var(--serif); }
+    .tool h3.ph-h3 { margin-bottom: 2px; }
+    .tool p.ph-story { line-height: 1.5; }
+    .ph-msg:empty { display: none; }
+    .ph-result { display: grid; gap: 8px; }
+    .ph-result p, .ph-result .note, .ph-story, .ph-logwrap p { overflow-wrap: anywhere; }
+    .ph-logwrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding-top: 14px; border-top: 1px solid var(--grid); }
+    .ph-logscroll { max-height: 340px; overflow: auto; border: 1px solid var(--grid); background: #fff; }
+    .ph-logscroll:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .ph-logscroll .tbl th[scope="row"] { font-weight: 400; white-space: normal; }
+    /* Fixed column widths: a list of 240 analyses then lays out in a fraction of the time. */
+    .tbl.ph-log { table-layout: fixed; min-width: 520px; }
+    .tbl.ph-log thead th { white-space: normal; vertical-align: bottom; }
+    .tbl.ph-log th:nth-child(1) { width: 3.2em; }
+    .tbl.ph-log th:nth-child(3) { width: 7.5em; }
+    .tbl.ph-log th:nth-child(4) { width: 4.6em; }
+    .tbl.ph-log th:nth-child(5):not(:last-child) { width: 8.5em; }
+    .tbl.ph-log th:last-child { width: 8.2em; }
+    .tbl.ph-log td { white-space: normal; }
+    .tbl.ph-log.ph-noadj .ph-adj { display: none; }
+    .ph-logscroll thead th { position: sticky; top: 0; background: #fff; z-index: 1; }
+    .tbl tr.ph-sig > * { background: color-mix(in srgb, var(--warn) 10%, transparent); }
+    .tbl tr.ph-sig td:last-child { font-weight: 700; }
+    .ph-rtbox .tbl th[scope="row"] { white-space: normal; }
+    .ph-rtbox .tbl td, .ph-rtbox .tbl th { white-space: normal; }
+    .ph-rtbox .tbl thead th { vertical-align: bottom; }
+    /* Tables that turn into labelled lines when their box is narrow. */
+    .ph-logscroll, .ph-rtbox { container-type: inline-size; }
+    @container (max-width: 620px) {
+      .ph-rt, .ph-rt tbody, .ph-rt tr, .ph-rt th, .ph-rt td, .ph-rt caption { display: block; }
+      .ph-rt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .ph-rt tr { padding: 8px 10px; border-bottom: 1px solid var(--grid); }
+      .tbl.ph-rt th[scope="row"], .tbl.ph-rt td { border: 0; padding: 1px 0; text-align: left; white-space: normal; min-width: 0; }
+      .tbl.ph-rt th[scope="row"] { font-weight: 700; }
+      .tbl.ph-rt td::before { content: attr(data-label) ": "; color: var(--slate); }
+    }
+    .ph-bars { display: grid; gap: 4px; min-width: 0; }
+    .ph-blist { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 10px; }
+    .ph-blist li { display: grid; grid-template-columns: minmax(150px, 34%) minmax(0, 1fr); gap: 4px 14px; align-items: center; }
+    @media (max-width: 560px) { .ph-blist li { grid-template-columns: minmax(0, 1fr); } }
+    .ph-bl { display: grid; font-size: 0.86rem; line-height: 1.3; }
+    .ph-bk { color: var(--slate); font-size: 0.8rem; }
+    .ph-yours .ph-bname { font-weight: 700; }
+    .ph-bpair { display: grid; gap: 3px; }
+    .ph-brow { display: grid; grid-template-columns: minmax(0, 1fr) 3.6em; gap: 8px; align-items: center; }
+    .ph-track { position: relative; height: 12px; background: color-mix(in srgb, var(--ink) 6%, transparent); }
+    .ph-track::after { content: ""; position: absolute; top: -3px; bottom: -3px; left: var(--alpha); border-left: 1.5px dashed var(--ink); }
+    .ph-fill { display: block; height: 100%; }
+    .ph-bv { font-size: 0.84rem; font-variant-numeric: tabular-nums; text-align: right; }
+    .tool p.ph-progress:empty { display: none; }
+  </style>
+</head>
+<body class="proj" data-day="116">
+  <main class="wrap">
+    <header class="p-head">
+      <h1>P-Hacking Game</h1>
+      <p class="lede">You are a researcher with an experiment, a deadline and a dataset that is pure noise. See how many defensible ways there are to analyse it, how often one of them comes out "significant", and what a correction for multiple comparisons does to the result.</p>
+    </header>
+
+    <section class="tool" id="app" aria-label="P-hacking game and multiple comparisons simulator">
+      <noscript><p>This tool needs JavaScript to run.</p></noscript>
+    </section>
+
+    <section class="p-sec finding">
+      <h2>One finding</h2>
+      <p>Study number 116, the one the page opens with, is pure noise, and its preregistered analysis gives p = 0.126. Press "Try all 240 analyses" and 23 of them come out below 0.05, the smallest at p = 0.0036. Choose Bonferroni, Holm or Benjamini–Hochberg above the list and none of the 23 survives.</p>
+      <p>Part 2 repeats the experiment 2,000 times (seed 116). The preregistered analysis finds an effect in 5.1% of the studies, as a test at 0.05 should. A researcher who takes all six forks finds one in 87.3%. A Bonferroni correction over the 240 analyses brings that down to 6.6%, not to 5%: dropping outliers and then running an ordinary t-test makes even the single preregistered analysis come out significant in 9.5% of the studies, and Bonferroni can only keep a promise that each test keeps.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>The idea</h2>
+      <p>A p-value answers a narrow question: if there were no effect at all, and the test's assumptions held, how often would a result at least this extreme turn up? Call a result significant when p is below 0.05 and a single test of a hypothesis that is false will mislead you one time in twenty. That promise is about one test, chosen before the data were seen.</p>
+      <p>Real analyses are full of choices. Which outcome counts? Which groups are compared? Should more participants be recruited when the first batch is inconclusive? Is an odd score an outlier? Does the effect differ for men and women? Each choice is defensible on its own. Together they multiply, and a researcher who tries several and reports the one that works has quietly run many tests and kept the best. Simmons, Nelson and Simonsohn (2011) showed with computer simulations and two real experiments that this flexibility in collecting, analysing and reporting data "dramatically increases actual false-positive rates", to the point where a researcher can be more likely to find false evidence for an effect than to correctly find none. The practice has come to be called p-hacking.</p>
+      <p>The game has three parts. In the first you are the researcher, working on one study whose scores are random numbers. In the second the same study is run thousands of times so the false-positive rate of each habit can be measured. The third strips the problem down to its textbook form, many independent hypotheses tested at once, where the formulas are exact and the corrections can be compared with theory.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>How it works</h2>
+      <h3>The study</h3>
+      <p>There are 90 students in three groups of 30: no walk, a 10-minute walk and a 20-minute walk before two tests. The first 20 in each group are recruited at the start; the last 10 only if the researcher decides to recruit more. Each student has a gender, decided by a fair coin, and two scores drawn from a normal distribution with mean 50 and standard deviation 10. The two scores are correlated at 0.5, as two tests taken by the same person usually are. Nothing depends on the group, so every hypothesis about the walk is false, and every significant result is a false positive. The study number is the seed of the kit's random-number generator (mulberry32), so the same number always gives the same students.</p>
+      <h3>The test</h3>
+      <p>Each analysis is an ordinary least-squares regression of the chosen score on a walk variable, coded 0 and 1 when two groups are compared, or −1, 0 and 1 for a trend across all three. Adjusting for gender adds gender coded −1 and 1; the interaction adds the product of the two, which makes the walk coefficient the average of its value among women and among men. The null hypothesis is that the walk coefficient is zero: the two groups compared have the same mean score, or for the trend, the mean does not change in a straight line with the length of the walk. It is tested two-sided with</p>
+      <p class="eq"><var>t</var> = <var>b</var> / se(<var>b</var>), &nbsp; <var>p</var> = <var>I</var><sub><var>ν</var>/(<var>ν</var> + <var>t</var>²)</sub>(<var>ν</var>/2, 1/2)</p>
+      <p>where <var>ν</var> is the number of students used minus the number of coefficients and <var>I</var> is the regularised incomplete beta function, computed by a continued fraction. With no adjustment this is exactly Student's two-sample t-test with a pooled variance. The outlier rule removes, once and before the test, every score more than two sample standard deviations from its own group's mean. The rule is fixed and blind to the walk, but it still breaks the t-test, which treats the scores that are left as an ordinary sample: cutting off the most extreme scores makes them look less spread out than the process that produced them, while the mean of what is left varies more, not less, than an ordinary mean. The standard error comes out too small, and the test rejects too often; part 2 shows 9.5% instead of 5% for the preregistered analysis with outliers dropped. "Women only" and "men only" fit the same model to one gender; an analysis is skipped when a group has fewer than two students left or the model cannot be fitted.</p>
+      <p>Three outcomes, four comparisons, two sample sizes, five combinations of who is analysed and what is adjusted for (an adjustment for gender needs both genders), and two outlier rules make 3 × 4 × 2 × 5 × 2 = 240 analyses of the same 90 students.</p>
+      <h3>The forks</h3>
+      <p>In part 2 each fork lets the simulated researcher vary one of those choices. A study counts as a finding if any analysis the forks allow has p below α, which is the same as trying them one by one and stopping at the first success. "Recruit 10 more" therefore means testing at 20 per group and, if that fails, at 30. Each study is drawn from its own seed, taken from a master generator started at the seed you give, and every one of the 240 analyses is run on it once; changing the forks or α only re-counts. The rate comes with a 95% Wilson interval. The Bonferroni column tests every analysis the forks allow at α divided by their number (in the rare study where an analysis cannot be fitted, the number that could).</p>
+      <h3>Many independent hypotheses</h3>
+      <p>In part 3 each hypothesis is a separate experiment with <var>n</var> students in each of two groups, tested with Student's two-sample t-test against the null hypothesis that the two groups have the same mean. A share of the hypotheses can be given a real effect of <var>d</var> standard deviations; the rest are pure noise. Instead of drawing every student, the simulation draws the two numbers the test uses from their exact distributions: the difference in means, normal with mean <var>d</var> and variance 2/<var>n</var>, and the pooled variance, an independent chi-squared variable with 2<var>n</var> − 2 degrees of freedom divided by its degrees of freedom (drawn as a gamma variable by the method of Marsaglia and Tsang, 2000). That gives the same t statistic as a full simulation at a fraction of the cost.</p>
+      <p>With <var>k</var><sub>0</sub> true null hypotheses, each tested at level α, the chance of at least one false positive and the expected number of them are</p>
+      <p class="eq">P(at least one) = 1 − (1 − α)<sup><var>k</var><sub>0</sub></sup>, &nbsp; E(false positives) = <var>k</var><sub>0</sub>α</p>
+      <p>With 20 hypotheses and no real effects that is 1 − 0.95<sup>20</sup> = 64%. The chance of finding a real effect, the power, is the chance that a noncentral t variable with 2<var>n</var> − 2 degrees of freedom and noncentrality <var>δ</var> = <var>d</var>√(<var>n</var>/2) lands beyond the critical value <var>c</var>:</p>
+      <p class="eq">power = E<sub><var>S</var></sub>[1 − Φ(<var>cS</var> − <var>δ</var>) + Φ(−<var>cS</var> − <var>δ</var>)], &nbsp; <var>S</var> = √(χ²<sub><var>ν</var></sub>/<var>ν</var>)</p>
+      <p>The average over <var>S</var> is taken by Simpson's rule on the logarithm of <var>S</var>. It agrees with SciPy's noncentral t distribution to about one part in a hundred million; the tests pin several values.</p>
+      <h3>The corrections</h3>
+      <p>Sort the <var>k</var> p-values so that <var>p</var><sub>(1)</sub> ≤ … ≤ <var>p</var><sub>(<var>k</var>)</sub>. A hypothesis is significant after correction when its adjusted p-value is below α.</p>
+      <ul>
+        <li><strong>Bonferroni</strong> (Dunn, 1961) multiplies every p-value by <var>k</var>. Because the chance that any of <var>k</var> events happens is at most the sum of their chances, the chance of any false positive stays at or below α, whatever the dependence between the tests, provided each test is valid on its own.</li>
+        <li><strong>Holm</strong> (1979) steps down: the adjusted value of <var>p</var><sub>(<var>i</var>)</sub> is the largest of (<var>k</var> − <var>j</var> + 1)<var>p</var><sub>(<var>j</var>)</sub> for <var>j</var> ≤ <var>i</var>, capped at 1. It controls the same error as Bonferroni and rejects everything Bonferroni rejects, and sometimes more.</li>
+        <li><strong>Benjamini–Hochberg</strong> (1995) steps up: the adjusted value of <var>p</var><sub>(<var>i</var>)</sub> is the smallest of <var>k</var><var>p</var><sub>(<var>j</var>)</sub>/<var>j</var> for <var>j</var> ≥ <var>i</var>. It controls a different quantity, the false discovery rate: the expected share of false results among those declared significant. For independent tests that share is at most (<var>k</var><sub>0</sub>/<var>k</var>)α. When there are no real effects every discovery is false, and the procedure finds something with probability exactly α (Simes, 1986).</li>
+      </ul>
+      <p>In part 1 the list counts each distinct analysis once, in the order run, and the correction uses their number.</p>
+    </section>
+
+    <section class="p-sec">
+      <h2>What this cannot tell you</h2>
+      <ul>
+        <li><strong>How common p-hacking is.</strong> The game shows what flexible analysis can do to a false-positive rate, not how often researchers do it or how much of any literature it explains.</li>
+        <li><strong>How much the forks matter in a real field.</strong> The inflation depends on how many choices there are and how strongly the analyses agree with each other. Real studies have other choices, such as transformations, exclusions for attention or covariates other than gender, and real scores are rarely exactly normal.</li>
+        <li><strong>What happens when effects are real.</strong> Every hypothesis in parts 1 and 2 is false by construction. When some are true, flexible analysis also exaggerates the size of the effects it finds; project 117 follows that through to a published literature.</li>
+        <li><strong>Whether one significant result is true.</strong> A p-value is computed as if there were no effect. The chance that a significant result reflects a real effect also depends on how many of the hypotheses tested were true to begin with, which no single test can tell you.</li>
+        <li><strong>Exact guarantees for the corrections in part 1.</strong> The 240 analyses share students, so they are strongly dependent. Bonferroni and Holm still hold for valid tests; the Benjamini–Hochberg guarantee is proved for independent tests and some kinds of positive dependence (Benjamini and Yekutieli, 2001).</li>
+        <li><strong>That a correction undoes p-hacking.</strong> A correction keeps its promise only if it counts every analysis that was tried, and every one that would have been tried had the data come out differently. A researcher who picks the next analysis after seeing the last result has no fixed number to divide by, and a reader can count only the analyses that were reported. Part 2 can count all 240 because its forks are fixed in advance and every analysis is run; even then Bonferroni overshoots α when a single test is not valid on its own, as with the outlier rule, and is stricter than it needs to be when the analyses overlap. Deciding the analysis before seeing the data, or reporting every analysis tried, does what a correction cannot.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Improvements and extensions</h2>
+      <ul>
+        <li>Add more forks: a log transformation, other outlier thresholds, a rank test, or recruiting in smaller steps and testing after each one.</li>
+        <li>Let a share of the studies in part 2 carry a real effect, and show how the forks change the estimated size of that effect as well as the false-positive rate.</li>
+        <li>Draw the distribution of the significant p-values. Only real effects are expected to give more of them near 0.01 than near 0.04 (Simonsohn, Nelson and Simmons, 2014), and the hacked results of part 2 could be checked against that.</li>
+        <li>Offer a correction that uses the correlation between the 240 analyses, such as a permutation test of the smallest p-value, which is less harsh than Bonferroni when the analyses agree.</li>
+        <li>Show every one of the 240 estimates for a study, sorted, as a specification curve, so the spread of defensible answers is visible at a glance.</li>
+      </ul>
+    </section>
+
+    <section class="p-sec">
+      <h2>Sources</h2>
+      <p>The data are simulated in your browser; nothing is downloaded.</p>
+      <ul class="refs">
+        <li>Simmons, J. P., Nelson, L. D., and Simonsohn, U. (2011). False-positive psychology: undisclosed flexibility in data collection and analysis allows presenting anything as significant. <em>Psychological Science</em>, 22(11), 1359-1366. <a href="https://doi.org/10.1177/0956797611417632">doi:10.1177/0956797611417632</a>. The quotation is from the abstract.</li>
+        <li>Dunn, O. J. (1961). Multiple comparisons among means. <em>Journal of the American Statistical Association</em>, 56(293), 52-64. <a href="https://doi.org/10.1080/01621459.1961.10482090">doi:10.1080/01621459.1961.10482090</a>.</li>
+        <li>Holm, S. (1979). A simple sequentially rejective multiple test procedure. <em>Scandinavian Journal of Statistics</em>, 6, 65-70.</li>
+        <li>Benjamini, Y., and Hochberg, Y. (1995). Controlling the false discovery rate: a practical and powerful approach to multiple testing. <em>Journal of the Royal Statistical Society, Series B</em>, 57(1), 289-300. <a href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x">doi:10.1111/j.2517-6161.1995.tb02031.x</a>.</li>
+        <li>Simes, R. J. (1986). An improved Bonferroni procedure for multiple tests of significance. <em>Biometrika</em>, 73(3), 751-754. <a href="https://doi.org/10.1093/biomet/73.3.751">doi:10.1093/biomet/73.3.751</a>.</li>
+        <li>Benjamini, Y., and Yekutieli, D. (2001). The control of the false discovery rate in multiple testing under dependency. <em>The Annals of Statistics</em>, 29(4), 1165-1188. <a href="https://doi.org/10.1214/aos/1013699998">doi:10.1214/aos/1013699998</a>.</li>
+        <li>Simonsohn, U., Nelson, L. D., and Simmons, J. P. (2014). P-curve: a key to the file-drawer. <em>Journal of Experimental Psychology: General</em>, 143(2), 534-547. <a href="https://doi.org/10.1037/a0033242">doi:10.1037/a0033242</a>.</li>
+        <li>Marsaglia, G., and Tsang, W. W. (2000). A simple method for generating gamma variables. <em>ACM Transactions on Mathematical Software</em>, 26(3), 363-372. <a href="https://doi.org/10.1145/358407.358414">doi:10.1145/358407.358414</a>. The gamma draws in part 3.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../challenge-data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
