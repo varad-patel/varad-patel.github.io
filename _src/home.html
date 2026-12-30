@@ -1,0 +1,21 @@
+<script>{const h=new Date().getHours();document.documentElement.dataset.sky=h<5||h>19?"night":h<8?"dawn":h<17?"day":"dusk"}</script>
+<main id="main">
+<section class="hero">
+<div class="sky" aria-hidden="true"></div>
+<p class="hello">Hi, I'm Varad. I'm making 365 projects about philosophy, politics, economics and the maths underneath. {{progress}}</p>
+<h1 class="name"><span>Varad</span> <span>Patel</span></h1>
+<div class="town" aria-hidden="true">
+{{town}}
+</div>
+</section>
+{{street}}
+<section class="everything" aria-labelledby="all-title">
+<div class="wrap"><h2 id="all-title">All of them</h2>
+<p>{{key}} <a href="365projects/">The full list says what each one does.</a></p></div>
+<ul class="names">{{names}}</ul>
+</section>
+<section class="other wrap" aria-labelledby="other-title">
+<h2 id="other-title">Other stuff I made</h2>
+<ul class="works">{{work}}</ul>
+</section>
+</main>

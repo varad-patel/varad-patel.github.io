@@ -1,5 +1,6 @@
 {
-  "start": "2026-10-10",
+  "description": "I'm Varad. I'm making 365 projects about philosophy, politics, economics and the maths underneath them.",
   "repo": "https://github.com/varad-patel/varad-patel.github.io",
-  "branch": "main"
+  "branch": "main",
+  "fronts": []
 }

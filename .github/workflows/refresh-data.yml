@@ -1,5 +1,6 @@
 name: refresh data
 
+# Keeps two pages of the first edition current for as long as they are served.
 # Day 31 (What Is Driving Inflation?) and day 32 read consumer prices from a snapshot, 365projects/data/prices.js,
 # and day 61 (Gold Price Forecaster) reads the World Bank's monthly gold price from 365projects/61/data.js.
 # Eurostat publishes the full HICP around the 17th of each month and the ONS publishes the CPI around the third
@@ -28,7 +29,6 @@ jobs:
           node-version: "22"
       - run: python scripts/data/prices.py
       - run: node --test "365projects/**/*.test.mjs"
-      - run: pip install pytest && python scripts/build_data.py && pytest -q
       - name: Commit the new snapshot if it changed
         id: commit
         run: |
@@ -59,7 +59,7 @@ jobs:
       - name: Test with the new gold prices
         id: gold_test
         if: ${{ !cancelled() && steps.gold_refresh.outcome == 'success' }}
-        run: node --test "365projects/**/*.test.mjs" && pip install pytest && python scripts/build_data.py && pytest -q
+        run: node --test "365projects/**/*.test.mjs"
       - name: Commit the new gold snapshot if it changed
         id: gold
         if: ${{ !cancelled() && steps.gold_test.outcome == 'success' }}

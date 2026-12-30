@@ -2,15 +2,19 @@
   "name": "varad-patel-site",
   "private": true,
   "type": "module",
-  "description": "Dev tooling only. The site itself has no build step and no runtime dependencies.",
+  "description": "Dev tooling only. The site is static files with no runtime dependencies.",
   "scripts": {
-    "test": "node --test \"365projects/**/*.test.mjs\"",
-    "kit": "node scripts/kit-check.mjs --browser all",
-    "smoke": "node scripts/smoke.mjs --browser all",
-    "gallery": "node scripts/smoke-gallery.mjs --browser all"
+    "build": "esbuild _src/home.js --bundle --minify --format=esm --target=es2022 --legal-comments=eof --outfile=assets/home.js && node scripts/build.mjs",
+    "test": "node --test \"tests/*.test.mjs\" \"365projects/**/*.test.mjs\"",
+    "check": "node scripts/check.mjs",
+    "check:first": "node scripts/smoke.mjs"
   },
   "devDependencies": {
+    "@fontsource-variable/anek-latin": "^6.0.1",
+    "@fontsource/shrikhand": "^6.0.0",
     "axe-core": "^4.14.0",
+    "esbuild": "^0.28.2",
+    "gsap": "^3.15.1",
     "playwright-core": "^1.64.0"
   }
 }

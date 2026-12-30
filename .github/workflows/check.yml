@@ -5,21 +5,11 @@ on:
   pull_request:
 
 jobs:
-  data:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - run: pip install pytest
-      - run: pytest -q
-
-  projects:
+  site:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: "22"
-      - run: node --test "365projects/**/*.test.mjs"
+      - run: npm test

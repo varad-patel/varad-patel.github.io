@@ -1,0 +1,15 @@
+<main id="main" class="board">
+<div class="wrap board-head">
+<h1>All 365</h1>
+<p>{{progress}}</p>
+</div>
+<form class="sift" role="search" data-sift><div class="wrap">
+<label><span class="sr-only">Search</span><input type="search" name="q" placeholder="Search names, ideas, methods" autocomplete="off" spellcheck="false"></label>
+<label class="pick"><span class="sr-only">Part</span><select name="part"><option value="">All thirteen parts</option>{{options}}</select></label>
+<label class="tick"><input type="checkbox" name="done"> Open now</label>
+<output data-count></output>
+</div></form>
+<div class="wrap">
+{{parts}}
+<p class="none" data-none hidden>Nothing matches that. <button type="button" data-clear>Clear the search</button></p></div>
+</main>
